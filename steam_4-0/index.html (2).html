@@ -85,9 +85,8 @@
   <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
   <main class="flex-1 w-full">
 
-    <!-- ETAPA 0: HOME (IDENTIDADE VISUAL STEAM 4.0) -->
+    <!-- ETAPA 0: HOME -->
     <section id="step-0" class="fade-in">
-      <!-- HERO SECTION -->
       <div class="bg-gradient-to-br from-[#4F46E5] via-indigo-600 to-violet-700 text-white py-12 sm:py-16 px-4 shadow-inner">
         <div class="max-w-3xl mx-auto text-center space-y-5">
           <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-white text-xs font-semibold">
@@ -97,76 +96,53 @@
             Crie aulas dinâmicas e alinhadas à BNCC em menos de 2 minutos
           </h2>
           <p class="text-indigo-100 text-base sm:text-lg max-w-2xl mx-auto">
-            Aulas com gancho inicial de 60 segundos para prender a atenção dos alunos, projetos Maker, Gamificação e STEAM usando apenas os materiais que você tem na escola.
+            Informe o assunto e os recursos da sua escola e receba o plano completo, material concreto pronto para recortar/aplicar, missões gamificadas (Minecraft Education, Wordwall, Kahoot) e gancho de 60 segundos.
           </p>
           <div class="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
             <button type="button" onclick="iniciarExperimenteGratis()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-sm tracking-wide shadow-lg shadow-orange-950/25 transition transform hover:-translate-y-0.5">
               GERAR PRIMEIRA AULA GRÁTIS
             </button>
             <button type="button" onclick="preencherExemploRapido()" class="w-full sm:w-auto px-6 py-4 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-sm transition">
-              Testar Exemplo (Sistema Solar)
+              Testar Exemplo (Rochas + Minecraft)
             </button>
           </div>
           <p class="text-xs sm:text-sm text-indigo-100 font-medium">4 aulas gratuitas por mês • Sem cadastro obrigatório para testar</p>
         </div>
       </div>
 
-      <!-- RECURSOS / CHIPS -->
       <div class="max-w-4xl mx-auto px-4 py-10 space-y-12">
         <div class="flex flex-wrap justify-center gap-2.5">
           <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 font-semibold text-xs">🧸 Educação Infantil</span>
           <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 font-semibold text-xs">📚 Fundamental I e II</span>
           <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 font-semibold text-xs">🎓 Ensino Médio</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 font-semibold text-xs">⛏️ Minecraft Education</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 font-semibold text-xs">🃏 Material Pronto</span>
           <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 font-semibold text-xs">⚡ Gancho 60s</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 font-semibold text-xs">📘 BNCC</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 font-semibold text-xs">🏆 Gamificação</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 font-semibold text-xs">🛠️ Maker & Sucata</span>
-          <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 font-semibold text-xs">🤖 IA</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 font-semibold text-xs">📘 BNCC Explicada</span>
         </div>
 
         <!-- EXEMPLO DE AULA GERADA -->
         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-md p-6 sm:p-7">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
-            <h3 class="text-lg sm:text-xl font-bold text-slate-900">📚 Exemplo de Aula Gerada</h3>
-            <span class="text-xs px-3 py-1 rounded-full bg-indigo-50 text-[#4F46E5] font-bold">5º Ano • Ciências</span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">📚 Exemplo de Aula Gerada por Assunto</h3>
+            <span class="text-xs px-3 py-1 rounded-full bg-indigo-50 text-[#4F46E5] font-bold">6º Ano • Ciências</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-slate-700">
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-              <strong class="block text-slate-900 text-xs uppercase tracking-wider mb-1">Tema</strong>
-              <span class="font-semibold text-slate-800">Sistema Solar</span>
+              <strong class="block text-slate-900 text-xs uppercase tracking-wider mb-1">Assunto & Plataforma Sugerida</strong>
+              <span class="font-semibold text-slate-800">Tipos de Rochas (Ígneas, Sedimentares e Metamórficas) com Minecraft Education</span>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-              <strong class="block text-slate-900 text-xs uppercase tracking-wider mb-1">BNCC</strong>
-              <span class="font-semibold text-[#4F46E5]">EF05CI10</span>
+              <strong class="block text-slate-900 text-xs uppercase tracking-wider mb-1">BNCC (Habilidade Aplicada)</strong>
+              <span class="font-semibold text-[#4F46E5]">EF06CI12 — Identificar diferentes tipos de rocha e sua formação</span>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-              <strong class="block text-slate-900 text-xs uppercase tracking-wider mb-1">Projeto Maker</strong>
-              <span>Construção do Sistema Solar com materiais recicláveis.</span>
+              <strong class="block text-slate-900 text-xs uppercase tracking-wider mb-1">Recursos Informados</strong>
+              <span>Computadores do laboratório + Folhas para fichas de campo</span>
             </div>
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
-              <strong class="block text-slate-900 text-xs uppercase tracking-wider mb-1">Recursos</strong>
-              <span>Papelão + Garrafa PET + Lanterna do celular</span>
-            </div>
-            <div class="sm:col-span-2 p-4 rounded-xl bg-indigo-50/70 border border-indigo-100 space-y-2">
-              <div class="flex items-center justify-between">
-                <strong class="text-[#4F46E5] text-xs uppercase tracking-wider">🏆 Desafio Gamificado: Missão Astronauta</strong>
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-[#4F46E5] border border-indigo-200">+600 XP Total</span>
-              </div>
-              <p class="text-xs sm:text-sm text-slate-700">Os alunos atuam como tripulantes da <strong>Agência Espacial Escolar</strong> para mapear órbitas e construir a maquete do Sistema Solar:</p>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-xs">
-                <div class="p-2.5 rounded-lg bg-white border border-indigo-100">
-                  <span class="font-bold text-slate-900 block">Nível 1 • Cadete (+100 XP)</span>
-                  <span class="text-slate-600">Gancho visual com lanterna simulando dia e noite na Terra.</span>
-                </div>
-                <div class="p-2.5 rounded-lg bg-white border border-indigo-100">
-                  <span class="font-bold text-slate-900 block">Nível 2 • Engenheiro (+200 XP)</span>
-                  <span class="text-slate-600">Montagem do protótipo Maker com papelão e materiais recicláveis.</span>
-                </div>
-                <div class="p-2.5 rounded-lg bg-white border border-indigo-100">
-                  <span class="font-bold text-slate-900 block">Nível 3 • Comandante (+300 XP)</span>
-                  <span class="text-slate-600">Apresentação relâmpago de 1 minuto e conquista da <em>Medalha Explorador Cósmico</em>.</span>
-                </div>
-              </div>
+              <strong class="block text-slate-900 text-xs uppercase tracking-wider mb-1">Material Específico Criado</strong>
+              <span>Fichas de Geólogo (Granito, Basalto, Calcário, Mármore) + Missão de Mineração no Minecraft</span>
             </div>
           </div>
         </div>
@@ -176,41 +152,34 @@
           <h3 class="text-2xl font-extrabold text-slate-900 mb-6 text-center">Por que usar o STEAM 4.0?</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-sm flex items-start gap-3.5">
-              <div class="w-10 h-10 rounded-xl bg-indigo-50 text-[#4F46E5] flex items-center justify-center shrink-0 font-bold">⏱️</div>
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 text-[#4F46E5] flex items-center justify-center shrink-0 font-bold">⛏️</div>
               <div>
-                <h4 class="text-base font-bold text-slate-900">Economize Tempo</h4>
-                <p class="text-xs sm:text-sm text-slate-600 mt-1">Crie em 2 minutos o que normalmente levaria horas.</p>
+                <h4 class="text-base font-bold text-slate-900">Aulas Sob Medida por Assunto</h4>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">Adapta ferramentas reais ao tema (ex: Minecraft Education para Rochas, Wordwall para Alfabetização).</p>
+              </div>
+            </div>
+            <div class="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-sm flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 text-[#4F46E5] flex items-center justify-center shrink-0 font-bold">🃏</div>
+              <div>
+                <h4 class="text-base font-bold text-slate-900">Material Específico da Aula</h4>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">Cria cartas, fichas de investigação, perguntas e moldes prontos para recortar ou projetar.</p>
               </div>
             </div>
             <div class="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-sm flex items-start gap-3.5">
               <div class="w-10 h-10 rounded-xl bg-indigo-50 text-[#4F46E5] flex items-center justify-center shrink-0 font-bold">🎓</div>
               <div>
-                <h4 class="text-base font-bold text-slate-900">BNCC Automática</h4>
-                <p class="text-xs sm:text-sm text-slate-600 mt-1">Habilidades sugeridas e validadas automaticamente.</p>
-              </div>
-            </div>
-            <div class="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-sm flex items-start gap-3.5">
-              <div class="w-10 h-10 rounded-xl bg-indigo-50 text-[#4F46E5] flex items-center justify-center shrink-0 font-bold">🧩</div>
-              <div>
-                <h4 class="text-base font-bold text-slate-900">Projetos Maker</h4>
-                <p class="text-xs sm:text-sm text-slate-600 mt-1">Atividades usando os recursos disponíveis na sua sala.</p>
+                <h4 class="text-base font-bold text-slate-900">BNCC Detalhada na Aula</h4>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">Mostra exatamente qual habilidade e objeto de conhecimento está sendo trabalhado.</p>
               </div>
             </div>
             <div class="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-sm flex items-start gap-3.5">
               <div class="w-10 h-10 rounded-xl bg-indigo-50 text-[#4F46E5] flex items-center justify-center shrink-0 font-bold">🏅</div>
               <div>
                 <h4 class="text-base font-bold text-slate-900">Gamificação & Ritmo</h4>
-                <p class="text-xs sm:text-sm text-slate-600 mt-1">Gancho inicial de 60 segundos, missões e medalhas prontas.</p>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">Gancho inicial de 60 segundos, missões cronometradas e medalhas prontas.</p>
               </div>
             </div>
           </div>
-        </div>
-
-        <!-- DEPOIMENTO -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 text-center max-w-xl mx-auto">
-          <p class="text-xl mb-2">⭐⭐⭐⭐⭐</p>
-          <p class="text-sm sm:text-base font-medium text-slate-800">"Economizei mais de 2 horas por semana no planejamento."</p>
-          <p class="text-xs text-slate-500 mt-2 font-semibold">Professora dos Anos Iniciais</p>
         </div>
 
         <!-- PLANOS -->
@@ -223,7 +192,7 @@
                 <p class="text-3xl font-extrabold text-emerald-600 mt-1">R$ 0<span class="text-xs font-normal text-slate-500">/mês</span></p>
                 <ul class="mt-5 space-y-2.5 text-sm text-slate-700">
                   <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> 4 aulas por mês</li>
-                  <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> BNCC básica</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Material específico + BNCC</li>
                   <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Exportação PDF A4</li>
                 </ul>
               </div>
@@ -239,9 +208,9 @@
                 <p class="text-3xl font-extrabold text-emerald-600 mt-1">R$ 19,90<span class="text-xs font-normal text-slate-600">/mês</span></p>
                 <ul class="mt-5 space-y-2.5 text-sm text-slate-800">
                   <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Aulas ilimitadas</li>
-                  <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> PDF profissional</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> PDF profissional limpo</li>
                   <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Infantil ao Ensino Médio</li>
-                  <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Gamificação e Feiras de Ciências</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Materiais prontos, sites e figuras</li>
                 </ul>
               </div>
               <button type="button" onclick="abrirModalAssinatura()" class="mt-6 w-full py-3 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-xs font-bold text-white shadow-sm transition">
@@ -250,21 +219,13 @@
             </div>
           </div>
         </div>
-
-        <!-- CTA FINAL -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm space-y-4">
-          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Pronto para transformar suas aulas?</h3>
-          <button type="button" onclick="iniciarExperimenteGratis()" class="px-8 py-3.5 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
-            COMEÇAR AGORA
-          </button>
-        </div>
       </div>
     </section>
 
     <!-- CONTAINER DO FLUXO DE CRIAÇÃO -->
     <div id="fluxoContainer" class="hidden max-w-3xl mx-auto px-4 py-6 space-y-6">
 
-      <!-- ETAPA 1: EXPERIMENTE GRÁTIS (CADASTRO, LOGIN E RECUPERAÇÃO DE SENHA) -->
+      <!-- ETAPA 1: CADASTRO / LOGIN -->
       <section id="step-1" class="hidden fade-in">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 max-w-xl mx-auto">
           <div class="mb-5">
@@ -273,17 +234,14 @@
             <p id="subtituloAuth" class="text-xs text-slate-600 mt-1">Cadastre-se para utilizar <strong>4 aulas gratuitas por mês</strong> e salvar seu histórico.</p>
           </div>
 
-          <!-- Abas Login / Cadastro / Recuperar -->
           <div class="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-xl mb-5 text-xs font-semibold">
             <button type="button" id="tabAuthCadastro" onclick="alternarModoAuth('cadastro')" class="py-2 rounded-lg bg-white text-[#4F46E5] shadow-sm">Criar Conta</button>
             <button type="button" id="tabAuthLogin" onclick="alternarModoAuth('login')" class="py-2 rounded-lg text-slate-600 hover:text-slate-900">Entrar</button>
             <button type="button" id="tabAuthRecuperar" onclick="alternarModoAuth('recuperar')" class="py-2 rounded-lg text-slate-600 hover:text-slate-900">Recuperar</button>
           </div>
 
-          <!-- Mensagem de Confirmação / Alerta Auth -->
           <div id="boxFeedbackAuth" class="hidden mb-4 p-3 rounded-xl text-xs font-medium border"></div>
 
-          <!-- FORMULÁRIO CADASTRO -->
           <form id="formCadastro" class="space-y-4">
             <div>
               <label for="profNome" class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo *</label>
@@ -310,7 +268,6 @@
               <p id="erroProfSenha" class="hidden text-xs text-rose-600 font-semibold mt-1">Senha fraca: mínimo 8 caracteres, 1 maiúscula e 1 número.</p>
             </div>
 
-            <!-- Consentimento LGPD -->
             <div class="pt-1">
               <label class="flex items-start gap-2 cursor-pointer text-xs text-slate-600">
                 <input type="checkbox" id="checkLgpd" class="mt-0.5 rounded border-slate-300 text-[#4F46E5] focus:ring-[#4F46E5]" />
@@ -334,7 +291,6 @@
             </div>
           </form>
 
-          <!-- FORMULÁRIO LOGIN -->
           <form id="formLogin" class="hidden space-y-4">
             <div>
               <label for="loginEmail" class="block text-xs font-semibold text-slate-700 mb-1">E-mail *</label>
@@ -352,7 +308,6 @@
             </button>
           </form>
 
-          <!-- FORMULÁRIO RECUPERAÇÃO DE SENHA -->
           <form id="formRecuperar" class="hidden space-y-4">
             <div>
               <label for="recEmail" class="block text-xs font-semibold text-slate-700 mb-1">E-mail cadastrado *</label>
@@ -383,7 +338,7 @@
               <h2 class="text-xl font-extrabold text-slate-900">Criar Aula STEAM</h2>
             </div>
             <button type="button" onclick="preencherExemploRapido(false)" class="px-3.5 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-xs font-bold text-[#4F46E5] transition">
-              ✨ Preencher Exemplo
+              ✨ Exemplo (Rochas + Minecraft)
             </button>
           </div>
 
@@ -445,9 +400,9 @@
           </div>
 
           <div>
-            <label for="tema" class="block text-xs font-semibold text-slate-700 mb-1">Tema da Aula * <span class="text-[11px] font-normal text-slate-500">(até 500 caracteres)</span></label>
-            <input type="text" id="tema" maxlength="500" placeholder="Ex: Sistema Solar, Ciclo da Água, Energia Renovável, Frações..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-indigo-100" />
-            <p id="erroTema" class="hidden text-xs text-rose-600 font-semibold mt-1">Informe o tema da aula.</p>
+            <label for="tema" class="block text-xs font-semibold text-slate-700 mb-1">Assunto / Tema da Aula * <span class="text-[11px] font-normal text-slate-500">(até 500 caracteres)</span></label>
+            <input type="text" id="tema" maxlength="500" placeholder="Ex: Rochas e Minerais, Alfabetização (Formação de Palavras), Sistema Solar, Frações..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-indigo-100" />
+            <p id="erroTema" class="hidden text-xs text-rose-600 font-semibold mt-1">Informe o assunto da aula.</p>
           </div>
 
           <div>
@@ -459,7 +414,7 @@
           <!-- Coleção BNCC -->
           <div class="pt-4 border-t border-slate-100 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <label class="text-xs font-bold text-slate-800">📘 Habilidades BNCC (bncc_collection)</label>
+              <label class="text-xs font-bold text-slate-800">📘 Habilidades BNCC (Segmento + Matéria)</label>
               <div class="flex items-center gap-2">
                 <input type="text" id="buscaBncc" oninput="renderizarListaBncc()" placeholder="Filtrar código ou descrição..." class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs text-slate-900 focus:border-[#4F46E5]" />
                 <button type="button" onclick="toggleBoxImportarBncc()" class="px-2.5 py-1 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-xs font-bold text-[#4F46E5]">
@@ -468,10 +423,9 @@
               </div>
             </div>
 
-            <!-- Box importar JSON BNCC -->
             <div id="boxImportarBncc" class="hidden p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-              <p class="text-[11px] font-medium text-slate-600">Cole um objeto JSON no formato <code>{"codigo":"EF05CI10","descricao":"..."}</code>:</p>
-              <textarea id="inputJsonBncc" rows="2" placeholder='{"codigo":"EF05CI10","descricao":"Analisar movimentos da Terra..."}' class="w-full rounded-lg border border-slate-300 p-2 text-xs font-mono text-slate-900"></textarea>
+              <p class="text-[11px] font-medium text-slate-600">Cole um objeto JSON no formato <code>{"codigo":"EF06CI12","descricao":"..."}</code>:</p>
+              <textarea id="inputJsonBncc" rows="2" placeholder='{"codigo":"EF06CI12","descricao":"Identificar diferentes tipos de rocha..."}' class="w-full rounded-lg border border-slate-300 p-2 text-xs font-mono text-slate-900"></textarea>
               <div class="flex justify-end gap-2">
                 <button type="button" onclick="toggleBoxImportarBncc()" class="px-3 py-1 rounded-lg border border-slate-300 text-xs text-slate-700">Cancelar</button>
                 <button type="button" onclick="adicionarBnccViaJson()" class="px-3 py-1 rounded-lg bg-[#4F46E5] text-white text-xs font-semibold">Adicionar à Coleção</button>
@@ -499,18 +453,18 @@
             <div>
               <span class="text-xs font-bold uppercase tracking-wider text-[#4F46E5]">Etapa 4 de 7 • Realidade da Sala de Aula</span>
               <h2 class="text-xl font-extrabold text-slate-900">Quais recursos você tem disponíveis?</h2>
-              <p class="text-xs text-slate-600 mt-0.5">Escreva os materiais que você realmente tem na escola ou sala. A IA criará uma aula diferenciada usando apenas eles.</p>
+              <p class="text-xs text-slate-600 mt-0.5">Conte o que você tem na sala (ex: computadores com Minecraft Education, papel cartão, massinha, sucata). O app cria o material concreto da aula + missão no jogo/site adequado ao assunto.</p>
             </div>
           </div>
 
           <div>
             <label for="recursosDigitados" class="block text-xs font-semibold text-slate-700 mb-1.5">
-              Materiais e Recursos Disponíveis na sua Escola / Sala *
+              Materiais, Tecnologias ou Ideias Disponíveis *
             </label>
             <textarea
               id="recursosDigitados"
               rows="5"
-              placeholder="Digite livremente os materiais que você tem disponíveis (Infantil ao Médio). Ex: Massinha, rolinho de papel, tinta guache, papelão, garrafa PET, LEGO, Arduino, celular ou apenas quadro e papel..."
+              placeholder="Ex: Temos computadores e podemos usar Minecraft Education para explorar os tipos de rochas... ou: Papel cartão, massinha e projetor..."
               class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-slate-900 focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-indigo-100"
             ></textarea>
             <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
@@ -527,7 +481,7 @@
               Voltar
             </button>
             <button type="button" onclick="iniciarGeracaoPlano()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#4F46E5] to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs font-extrabold tracking-wide shadow-md transition">
-              ✨ GERAR PLANO STEAM COM IA
+              ✨ GERAR PLANO + MATERIAL DA AULA
             </button>
           </div>
         </div>
@@ -537,8 +491,8 @@
       <section id="step-4" class="hidden fade-in space-y-4">
         <div id="loadingPlano" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-12 text-center space-y-3">
           <div class="w-10 h-10 border-4 border-[#4F46E5] border-t-transparent rounded-full animate-spin mx-auto"></div>
-          <p class="text-base font-bold text-slate-900">Gerando plano de aula STEAM dinâmico com IA...</p>
-          <p class="text-xs text-slate-500">Criando gancho de 60 segundos, micro-missões e alinhando à BNCC.</p>
+          <p class="text-base font-bold text-slate-900">Criando plano e material específico para sua aula...</p>
+          <p class="text-xs text-slate-500">Adaptando ao assunto, montando fichas/atividades prontas, sites/jogos educativos e detalhando a BNCC.</p>
         </div>
 
         <div id="areaExportacaoPDF" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-9 space-y-5">
@@ -561,7 +515,10 @@
             <div id="docRecursosChips" class="flex flex-wrap gap-1.5"></div>
           </div>
 
-          <!-- Conteúdo das 6 Seções -->
+          <!-- Cartões Visuais de Apoio (BNCC Trabalhada + Material Específico + Sites + Figuras) -->
+          <div id="cardsApoioVisualContainer" class="space-y-4"></div>
+
+          <!-- Conteúdo das Seções -->
           <div id="planoConteudoRenderizado" class="text-xs sm:text-sm text-slate-800 leading-relaxed space-y-2"></div>
         </div>
 
@@ -579,7 +536,7 @@
               Salvar Aula
             </button>
             <button type="button" onclick="exportarPDF()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white shadow-sm">
-              📄 Exportar PDF (A4)
+              📄 Exportar PDF + Material (A4)
             </button>
           </div>
         </div>
@@ -632,7 +589,7 @@
         <div class="p-4 rounded-xl border border-indigo-200 bg-[#EEF2FF]">
           <p class="text-2xl font-extrabold text-emerald-600">R$ 19,90 <span class="text-xs font-normal text-slate-600">/ mês</span></p>
           <ul class="mt-3 space-y-2 text-slate-800 font-medium">
-            <li>✓ Geração ilimitada de planos de aula STEAM</li>
+            <li>✓ Geração ilimitada de planos + materiais prontos</li>
             <li>✓ Exportação em PDF A4 profissional</li>
             <li>✓ Infantil ao Ensino Médio com recursos personalizados</li>
             <li>✓ Cancele quando quiser</li>
@@ -757,49 +714,51 @@
 
     const bncc_collection_inicial = [
       // Educação Infantil
-      { codigo: "EI02ET01", etapa: "Educação Infantil", serie: "Creche (0 a 3 anos)", disciplina: "Ciências", descricao: "Explorar e descrever semelhanças e diferenças entre as características e propriedades dos objetos (textura, massa, tamanho)." },
-      { codigo: "EI02TS02", etapa: "Educação Infantil", serie: "Creche (0 a 3 anos)", disciplina: "Artes", descricao: "Utilizar materiais variados com possibilidades de manipulação (argila, massa de modelar), explorando cores, texturas, superfícies, planos, formas e volumes." },
-      { codigo: "EI03ET02", etapa: "Educação Infantil", serie: "Pré-escola (4 a 5 anos)", disciplina: "Ciências", descricao: "Observar e descrever mudanças em diferentes materiais, resultantes de ações sobre eles, em experimentos envolvendo fenômenos naturais e artificiais." },
-      { codigo: "EI03ET07", etapa: "Educação Infantil", serie: "Pré-escola (4 a 5 anos)", disciplina: "Matemática", descricao: "Relacionar números às suas respectivas quantidades e identificar o antes, o depois e o entre em uma sequência." },
-      { codigo: "EI03TS02", etapa: "Educação Infantil", serie: "Pré-escola (4 a 5 anos)", disciplina: "Artes", descricao: "Expressar-se livremente por meio de desenho, pintura, colagem, dobradura e escultura, criando produções bidimensionais e tridimensionais." },
-      { codigo: "EI03EF01", etapa: "Educação Infantil", serie: "Pré-escola (4 a 5 anos)", disciplina: "Português", descricao: "Expressar ideias, desejos e sentimentos sobre suas vivências, por meio da linguagem oral e escrita (escrita espontânea), de fotos, desenhos e outras formas de expressão." },
+      { codigo: "EI02ET01", etapa: "Educação Infantil", serie: "Creche (0 a 3 anos)", disciplina: "Ciências", objeto: "Propriedades e características dos objetos", descricao: "Explorar e descrever semelhanças e diferenças entre as características e propriedades dos objetos (textura, massa, tamanho)." },
+      { codigo: "EI02TS02", etapa: "Educação Infantil", serie: "Creche (0 a 3 anos)", disciplina: "Artes", objeto: "Manipulação de materiais, cores e formas", descricao: "Utilizar materiais variados com possibilidades de manipulação (argila, massa de modelar), explorando cores, texturas, superfícies, planos, formas e volumes." },
+      { codigo: "EI03ET02", etapa: "Educação Infantil", serie: "Pré-escola (4 a 5 anos)", disciplina: "Ciências", objeto: "Transformação de materiais e fenômenos naturais", descricao: "Observar e descrever mudanças em diferentes materiais, resultantes de ações sobre eles, em experimentos envolvendo fenômenos naturais e artificiais." },
+      { codigo: "EI03ET07", etapa: "Educação Infantil", serie: "Pré-escola (4 a 5 anos)", disciplina: "Matemática", objeto: "Contagem, quantidade e sequência numérica", descricao: "Relacionar números às suas respectivas quantidades e identificar o antes, o depois e o entre em uma sequência." },
+      { codigo: "EI03TS02", etapa: "Educação Infantil", serie: "Pré-escola (4 a 5 anos)", disciplina: "Artes", objeto: "Criação visual bidimensional e tridimensional", descricao: "Expressar-se livremente por meio de desenho, pintura, colagem, dobradura e escultura, criando produções bidimensionais e tridimensionais." },
+      { codigo: "EI03EF01", etapa: "Educação Infantil", serie: "Pré-escola (4 a 5 anos)", disciplina: "Português", objeto: "Oralidade, expressão de ideias e registros", descricao: "Expressar ideias, desejos e sentimentos sobre suas vivências, por meio da linguagem oral e escrita (escrita espontânea), de fotos, desenhos e outras formas de expressão." },
 
       // Ensino Fundamental I (1º ao 5º Ano)
-      { codigo: "EF01CI01", etapa: "Ensino Fundamental I", serie: "1º Ano", disciplina: "Ciências", descricao: "Comparar características de diferentes materiais presentes em objetos de uso cotidiano, discutindo sua origem e como podem ser usados de forma mais consciente." },
-      { codigo: "EF01MA01", etapa: "Ensino Fundamental I", serie: "1º Ano", disciplina: "Matemática", descricao: "Utilizar números naturais como indicador de quantidade ou de ordem em diferentes situações cotidianas." },
-      { codigo: "EF01LP02", etapa: "Ensino Fundamental I", serie: "1º Ano", disciplina: "Português", descricao: "Escrever, espontaneamente ou por ditado, palavras e frases de forma alfabética – usando letras/grafemas que representem fonemas." },
-      { codigo: "EF02CI02", etapa: "Ensino Fundamental I", serie: "2º Ano", disciplina: "Ciências", descricao: "Propor o uso de diferentes materiais para a construção de objetos de uso cotidiano, tendo em vista propriedades como flexibilidade, dureza e transparência." },
-      { codigo: "EF02MA06", etapa: "Ensino Fundamental I", serie: "2º Ano", disciplina: "Matemática", descricao: "Resolver e elaborar problemas de adição e de subtração, envolvendo números de até três ordens, com os significados de juntar, acrescentar, separar e retirar." },
-      { codigo: "EF03CI03", etapa: "Ensino Fundamental I", serie: "3º Ano", disciplina: "Ciências", descricao: "Discutir hábitos necessários para a manutenção da saúde auditiva e visual considerando as condições do ambiente em termos de som e luz." },
-      { codigo: "EF03MA17", etapa: "Ensino Fundamental I", serie: "3º Ano", disciplina: "Matemática", descricao: "Reconhecer que o resultado de uma medida depende da unidade de medida utilizada." },
-      { codigo: "EF04CI04", etapa: "Ensino Fundamental I", serie: "4º Ano", disciplina: "Ciências", descricao: "Analisar e construir cadeias alimentares simples, reconhecendo a posição ocupada pelos seres vivos e o papel do Sol como fonte primária de energia." },
-      { codigo: "EF04GE04", etapa: "Ensino Fundamental I", serie: "4º Ano", disciplina: "Geografia", descricao: "Reconhecer especificidades e analisar a interdependência do campo e da cidade, considerando fluxos econômicos, de informações, de ideias e de pessoas." },
-      { codigo: "EF05CI10", etapa: "Ensino Fundamental I", serie: "5º Ano", disciplina: "Ciências", descricao: "Identificar algumas constelações no céu e os movimentos de rotação e translação da Terra." },
-      { codigo: "EF05CI02", etapa: "Ensino Fundamental I", serie: "5º Ano", disciplina: "Ciências", descricao: "Aplicar os conhecimentos sobre as mudanças de estado físico da água para explicar o ciclo hidrológico e a geração de energia." },
-      { codigo: "EF05MA07", etapa: "Ensino Fundamental I", serie: "5º Ano", disciplina: "Matemática", descricao: "Resolver e elaborar problemas de adição e subtração com números naturais e com números racionais, cuja representação decimal seja finita." },
-      { codigo: "EF05HI01", etapa: "Ensino Fundamental I", serie: "5º Ano", disciplina: "História", descricao: "Identificar os processos de formação das culturas e dos povos, relacionando-os com o espaço geográfico ocupado." },
-      { codigo: "EF05GE05", etapa: "Ensino Fundamental I", serie: "5º Ano", disciplina: "Geografia", descricao: "Identificar e comparar as mudanças dos tipos de trabalho e desenvolvimento tecnológico na agropecuária, na indústria, no comércio e nos serviços." },
-      { codigo: "EF05LP09", etapa: "Ensino Fundamental I", serie: "5º Ano", disciplina: "Português", descricao: "Ler e compreender, com autonomia, textos instrucionais de regras de jogo, dentre outros gêneros do campo da vida cotidiana." },
-      { codigo: "EF15AR04", etapa: "Ensino Fundamental I", serie: "5º Ano", disciplina: "Artes", descricao: "Experimentar diferentes formas de expressão artística (desenho, pintura, colagem, dobradura, escultura, modelagem), fazendo uso sustentável de materiais." },
+      { codigo: "EF01CI01", etapa: "Ensino Fundamental I", serie: "1º Ano", disciplina: "Ciências", objeto: "Características e uso consciente dos materiais", descricao: "Comparar características de diferentes materiais presentes em objetos de uso cotidiano, discutindo sua origem e como podem ser usados de forma mais consciente." },
+      { codigo: "EF01MA01", etapa: "Ensino Fundamental I", serie: "1º Ano", disciplina: "Matemática", objeto: "Contagem de rotina e números naturais", descricao: "Utilizar números naturais como indicador de quantidade ou de ordem em diferentes situações cotidianas." },
+      { codigo: "EF01LP02", etapa: "Ensino Fundamental I", serie: "1º Ano", disciplina: "Português", objeto: "Correspondência fonema-grafema e escrita inicial", descricao: "Escrever, espontaneamente ou por ditado, palavras e frases de forma alfabética – usando letras/grafemas que representem fonemas." },
+      { codigo: "EF02CI02", etapa: "Ensino Fundamental I", serie: "2º Ano", disciplina: "Ciências", objeto: "Propriedades físicas dos materiais (flexibilidade, dureza, transparência)", descricao: "Propor o uso de diferentes materiais para a construção de objetos de uso cotidiano, tendo em vista propriedades como flexibilidade, dureza e transparência." },
+      { codigo: "EF02MA06", etapa: "Ensino Fundamental I", serie: "2º Ano", disciplina: "Matemática", objeto: "Problemas de adição e subtração", descricao: "Resolver e elaborar problemas de adição e de subtração, envolvendo números de até três ordens, com os significados de juntar, acrescentar, separar e retirar." },
+      { codigo: "EF03CI09", etapa: "Ensino Fundamental I", serie: "3º Ano", disciplina: "Ciências", objeto: "Características da Terra, solos e rochas", descricao: "Comparar diferentes amostras de solo do entorno da escola com base em características como cor, textura, cheiro, tamanho das partículas e permeabilidade." },
+      { codigo: "EF03CI03", etapa: "Ensino Fundamental I", serie: "3º Ano", disciplina: "Ciências", objeto: "Produção de som, luz e saúde auditiva/visual", descricao: "Discutir hábitos necessários para a manutenção da saúde auditiva e visual considerando as condições do ambiente em termos de som e luz." },
+      { codigo: "EF03MA17", etapa: "Ensino Fundamental I", serie: "3º Ano", disciplina: "Matemática", objeto: "Significado de medida e unidade de medida", descricao: "Reconhecer que o resultado de uma medida depende da unidade de medida utilizada." },
+      { codigo: "EF04CI04", etapa: "Ensino Fundamental I", serie: "4º Ano", disciplina: "Ciências", objeto: "Cadeias alimentares simples e fluxo de energia", descricao: "Analisar e construir cadeias alimentares simples, reconhecendo a posição ocupada pelos seres vivos e o papel do Sol como fonte primária de energia." },
+      { codigo: "EF04GE04", etapa: "Ensino Fundamental I", serie: "4º Ano", disciplina: "Geografia", objeto: "Relação campo e cidade", descricao: "Reconhecer especificidades e analisar a interdependência do campo e da cidade, considerando fluxos econômicos, de informações, de ideias e de pessoas." },
+      { codigo: "EF05CI10", etapa: "Ensino Fundamental I", serie: "5º Ano", disciplina: "Ciências", objeto: "Constelações e movimentos da Terra (rotação e translação)", descricao: "Identificar algumas constelações no céu e os movimentos de rotação e translação da Terra." },
+      { codigo: "EF05CI02", etapa: "Ensino Fundamental I", serie: "5º Ano", disciplina: "Ciências", objeto: "Ciclo hidrológico e mudanças de estado físico da água", descricao: "Aplicar os conhecimentos sobre as mudanças de estado físico da água para explicar o ciclo hidrológico e a geração de energia." },
+      { codigo: "EF05MA07", etapa: "Ensino Fundamental I", serie: "5º Ano", disciplina: "Matemática", objeto: "Operações com números naturais e racionais decimais", descricao: "Resolver e elaborar problemas de adição e subtração com números naturais e com números racionais, cuja representação decimal seja finita." },
+      { codigo: "EF05HI01", etapa: "Ensino Fundamental I", serie: "5º Ano", disciplina: "História", objeto: "O que forma um povo: do nomadismo aos primeiros povos sedentarizados", descricao: "Identificar os processos de formação das culturas e dos povos, relacionando-os com o espaço geográfico ocupado." },
+      { codigo: "EF05GE05", etapa: "Ensino Fundamental I", serie: "5º Ano", disciplina: "Geografia", objeto: "Trabalho e inovação tecnológica", descricao: "Identificar e comparar as mudanças dos tipos de trabalho e desenvolvimento tecnológico na agropecuária, na indústria, no comércio e nos serviços." },
+      { codigo: "EF05LP09", etapa: "Ensino Fundamental I", serie: "5º Ano", disciplina: "Português", objeto: "Compreensão de leitura de textos instrucionais e regras de jogo", descricao: "Ler e compreender, com autonomia, textos instrucionais de regras de jogo, dentre outros gêneros do campo da vida cotidiana." },
+      { codigo: "EF15AR04", etapa: "Ensino Fundamental I", serie: "5º Ano", disciplina: "Artes", objeto: "Materialidades e criação artística sustentável", descricao: "Experimentar diferentes formas de expressão artística (desenho, pintura, colagem, dobradura, escultura, modelagem), fazendo uso sustentável de materiais." },
 
       // Ensino Fundamental II (6º ao 9º Ano)
-      { codigo: "EF06CI11", etapa: "Ensino Fundamental II", serie: "6º Ano", disciplina: "Ciências", descricao: "Identificar as diferentes camadas que estruturam o planeta Terra (da estrutura interna à atmosfera) e suas principais características." },
-      { codigo: "EF06MA11", etapa: "Ensino Fundamental II", serie: "6º Ano", disciplina: "Matemática", descricao: "Resolver e elaborar problemas com números racionais positivos na representação decimal, envolvendo as quatro operações fundamentais e a potenciação." },
-      { codigo: "EF07CI06", etapa: "Ensino Fundamental II", serie: "7º Ano", disciplina: "Ciências", descricao: "Discutir e avaliar mudanças econômicas, culturais e sociais decorrentes do desenvolvimento de novos materiais e tecnologias." },
-      { codigo: "EF07GE06", etapa: "Ensino Fundamental II", serie: "7º Ano", disciplina: "Geografia", descricao: "Discutir em que medida a produção, a circulação e o consumo de mercadorias provocam impactos ambientais." },
-      { codigo: "EF08CI05", etapa: "Ensino Fundamental II", serie: "8º Ano", disciplina: "Ciências", descricao: "Propor ações coletivas para otimizar o uso de energia elétrica em sua escola e/ou comunidade, com base na seleção de equipamentos sustentáveis." },
-      { codigo: "EF08HI03", etapa: "Ensino Fundamental II", serie: "8º Ano", disciplina: "História", descricao: "Analisar os impactos da Revolução Industrial na produção e circulação de povos, produtos e culturas." },
-      { codigo: "EF09CI14", etapa: "Ensino Fundamental II", serie: "9º Ano", disciplina: "Ciências", descricao: "Descrever a composição e a estrutura do Sistema Solar (Sol, planetas rochosos, planetas gigantes gasosos e corpos menores)." },
-      { codigo: "EF09LP01", etapa: "Ensino Fundamental II", serie: "9º Ano", disciplina: "Português", descricao: "Analisar o fenômeno da disseminação de notícias falsas nas redes sociais e desenvolver estratégias para reconhecimento delas." },
+      { codigo: "EF06CI12", etapa: "Ensino Fundamental II", serie: "6º Ano", disciplina: "Ciências", objeto: "Tipos de rochas (ígneas, sedimentares e metamórficas) e fósseis", descricao: "Identificar diferentes tipos de rocha, relacionando a formação de fósseis a rochas sedimentares em diferentes períodos geológicos." },
+      { codigo: "EF06CI11", etapa: "Ensino Fundamental II", serie: "6º Ano", disciplina: "Ciências", objeto: "Forma, estrutura e movimentos da Terra", descricao: "Identificar as diferentes camadas que estruturam o planeta Terra (da estrutura interna à atmosfera) e suas principais características." },
+      { codigo: "EF06MA11", etapa: "Ensino Fundamental II", serie: "6º Ano", disciplina: "Matemática", objeto: "Operações com números racionais na representação decimal", descricao: "Resolver e elaborar problemas com números racionais positivos na representação decimal, envolvendo as quatro operações fundamentais e a potenciação." },
+      { codigo: "EF07CI06", etapa: "Ensino Fundamental II", serie: "7º Ano", disciplina: "Ciências", objeto: "História dos combustíveis, máquinas térmicas e novas tecnologias", descricao: "Discutir e avaliar mudanças econômicas, culturais e sociais decorrentes do desenvolvimento de novos materiais e tecnologias." },
+      { codigo: "EF07GE06", etapa: "Ensino Fundamental II", serie: "7º Ano", disciplina: "Geografia", objeto: "Produção, circulação e consumo de mercadorias", descricao: "Discutir em que medida a produção, a circulação e o consumo de mercadorias provocam impactos ambientais." },
+      { codigo: "EF08CI05", etapa: "Ensino Fundamental II", serie: "8º Ano", disciplina: "Ciências", objeto: "Uso consciente de energia elétrica e circuitos", descricao: "Propor ações coletivas para otimizar o uso de energia elétrica em sua escola e/ou comunidade, com base na seleção de equipamentos sustentáveis." },
+      { codigo: "EF08HI03", etapa: "Ensino Fundamental II", serie: "8º Ano", disciplina: "História", objeto: "Revolução Industrial e seus impactos na produção", descricao: "Analisar os impactos da Revolução Industrial na produção e circulação de povos, produtos e culturas." },
+      { codigo: "EF09CI14", etapa: "Ensino Fundamental II", serie: "9º Ano", disciplina: "Ciências", objeto: "Composição, estrutura e localização do Sistema Solar no Universo", descricao: "Descrever a composição e a estrutura do Sistema Solar (Sol, planetas rochosos, planetas gigantes gasosos e corpos menores)." },
+      { codigo: "EF09LP01", etapa: "Ensino Fundamental II", serie: "9º Ano", disciplina: "Português", objeto: "Reconstrução do contexto de produção e checagem de fatos", descricao: "Analisar o fenômeno da disseminação de notícias falsas nas redes sociais e desenvolver estratégias para reconhecimento delas." },
 
       // Ensino Médio (1ª a 3ª Série EM)
-      { codigo: "EM13CNT101", etapa: "Ensino Médio", serie: "1ª Série EM", disciplina: "Física", descricao: "Analisar e representar, com ou sem o uso de dispositivos digitais, as transformações e conservações em sistemas que envolvam matéria, energia e movimento." },
-      { codigo: "EM13CNT104", etapa: "Ensino Médio", serie: "1ª Série EM", disciplina: "Química", descricao: "Avaliar os benefícios e os riscos à saúde e ao ambiente, considerando a composição, a toxicidade e a reatividade de diferentes materiais e produtos." },
-      { codigo: "EM13CNT202", etapa: "Ensino Médio", serie: "2ª Série EM", disciplina: "Biologia", descricao: "Analisar as diversas formas de manifestação da vida em seus diferentes níveis de organização, bem como as condições ambientais favoráveis e os fatores limitantes." },
-      { codigo: "EM13MAT301", etapa: "Ensino Médio", serie: "1ª Série EM", disciplina: "Matemática", descricao: "Resolver e elaborar problemas do cotidiano, da Matemática e de outras áreas do conhecimento, que envolvam equações lineares simultâneas." },
-      { codigo: "EM13CHS301", etapa: "Ensino Médio", serie: "2ª Série EM", disciplina: "Geografia", descricao: "Problematizar hábitos e práticas individuais e coletivos de produção, reaproveitamento e descarte de resíduos em metrópoles, áreas urbanas e rurais." },
-      { codigo: "EM13CHS102", etapa: "Ensino Médio", serie: "3ª Série EM", disciplina: "História", descricao: "Identificar, analisar e discutir as circunstâncias históricas, geográficas, políticas, econômicas, sociais, ambientais e culturais de matrizes conceituais." },
-      { codigo: "EM13LGG703", etapa: "Ensino Médio", serie: "3ª Série EM", disciplina: "Português", descricao: "Utilizar diferentes linguagens, mídias e ferramentas digitais em processos de produção coletiva, colaborativa e projetos autorais em ambientes digitais." }
+      { codigo: "EM13CNT101", etapa: "Ensino Médio", serie: "1ª Série EM", disciplina: "Física", objeto: "Matéria, energia, conservação e transformações", descricao: "Analisar e representar, com ou sem o uso de dispositivos digitais, as transformações e conservações em sistemas que envolvam matéria, energia e movimento." },
+      { codigo: "EM13CNT104", etapa: "Ensino Médio", serie: "1ª Série EM", disciplina: "Química", objeto: "Composição, toxicidade e reatividade de materiais", descricao: "Avaliar os benefícios e os riscos à saúde e ao ambiente, considerando a composição, a toxicidade e a reatividade de diferentes materiais e produtos." },
+      { codigo: "EM13CNT202", etapa: "Ensino Médio", serie: "2ª Série EM", disciplina: "Biologia", objeto: "Níveis de organização da vida e condições ambientais", descricao: "Analisar as diversas formas de manifestação da vida em seus diferentes níveis de organização, bem como as condições ambientais favoráveis e os fatores limitantes." },
+      { codigo: "EM13MAT301", etapa: "Ensino Médio", serie: "1ª Série EM", disciplina: "Matemática", objeto: "Sistemas de equações lineares e modelagem", descricao: "Resolver e elaborar problemas do cotidiano, da Matemática e de outras áreas do conhecimento, que envolvam equações lineares simultâneas." },
+      { codigo: "EM13CHS301", etapa: "Ensino Médio", serie: "2ª Série EM", disciplina: "Geografia", objeto: "Produção, reaproveitamento e descarte de resíduos", descricao: "Problematizar hábitos e práticas individuais e coletivos de produção, reaproveitamento e descarte de resíduos em metrópoles, áreas urbanas e rurais." },
+      { codigo: "EM13CHS102", etapa: "Ensino Médio", serie: "3ª Série EM", disciplina: "História", objeto: "Matrizes conceituais e processos históricos", descricao: "Identificar, analisar e discutir as circunstâncias históricas, geográficas, políticas, econômicas, sociais, ambientais e culturais de matrizes conceituais." },
+      { codigo: "EM13LGG703", etapa: "Ensino Médio", serie: "3ª Série EM", disciplina: "Português", objeto: "Produção autoral e colaboração em ambientes digitais", descricao: "Utilizar diferentes linguagens, mídias e ferramentas digitais em processos de produção coletiva, colaborativa e projetos autorais em ambientes digitais." }
     ];
 
     let bncc_collection = [...bncc_collection_inicial];
@@ -982,6 +941,7 @@
           etapa: el("etapaEnsino").value,
           serie: el("serie").value,
           disciplina: el("disciplina").value,
+          objeto: obj.objeto || `Conteúdo de ${el("disciplina").value} (${el("serie").value})`,
           descricao: String(obj.descricao).trim()
         };
         bncc_collection.unshift(novoItem);
@@ -1006,7 +966,6 @@
       const discAtual = el("disciplina") ? el("disciplina").value : "Ciências";
       const busca = el("buscaBncc") ? el("buscaBncc").value.trim().toLowerCase() : "";
 
-      // Filtra estritamente pelo segmento (etapa/série) e disciplina selecionados
       let filtradas = bncc_collection.filter(item => {
         const mesmaEtapa = !item.etapa || item.etapa === etapaAtual;
         const mesmaSerie = !item.serie || item.serie === serieAtual;
@@ -1015,7 +974,6 @@
         return mesmaEtapa && mesmaSerie && mesmaDisc && matchTexto;
       });
 
-      // Se não houver habilidade exata para aquela série dentro da etapa, mostra apenas da mesma Etapa + Disciplina
       if (filtradas.length === 0) {
         filtradas = bncc_collection.filter(item => {
           const mesmaEtapa = !item.etapa || item.etapa === etapaAtual;
@@ -1025,7 +983,6 @@
         });
       }
 
-      // Mantém marcadas apenas habilidades compatíveis com o segmento/matéria atual
       const codigosVisiveis = new Set(filtradas.map(f => f.codigo));
       bnccSelecionadas.forEach(cod => {
         if (!codigosVisiveis.has(cod)) bnccSelecionadas.delete(cod);
@@ -1035,7 +992,7 @@
         container.innerHTML = `
           <div class="p-3.5 rounded-xl border border-indigo-100 bg-indigo-50/60 text-xs text-slate-700">
             <strong class="text-[#4F46E5] block mb-1">Alinhamento Automático BNCC (${etapaAtual} • ${serieAtual} • ${discAtual})</strong>
-            A IA aplicará automaticamente a habilidade oficial da BNCC correspondente a <strong>${discAtual}</strong> no <strong>${serieAtual}</strong>, ou clique em <strong>+ JSON</strong> para adicionar um código específico.
+            A IA aplicará automaticamente a habilidade oficial da BNCC correspondente ao assunto em <strong>${discAtual}</strong> (${serieAtual}), mostrando o objeto de conhecimento trabalhado.
           </div>
         `;
         return;
@@ -1049,6 +1006,7 @@
             <div>
               <span class="font-bold text-[#4F46E5]">${item.codigo}</span>
               <span class="text-[11px] text-slate-500 ml-1">(${item.serie || etapaAtual} • ${item.disciplina || discAtual})</span>
+              ${item.objeto ? `<span class="block text-[11px] font-semibold text-slate-800 mt-0.5">Objeto trabalhado: ${item.objeto}</span>` : ""}
               <p class="text-slate-700 mt-0.5 leading-snug">${item.descricao}</p>
             </div>
           </label>
@@ -1071,25 +1029,25 @@
     }
 
     function preencherExemploRapido(irParaRecursos = true) {
-      el("etapaEnsino").value = "Ensino Fundamental I";
+      el("etapaEnsino").value = "Ensino Fundamental II";
       atualizarSeriesPorEtapa();
-      el("serie").value = "5º Ano";
+      el("serie").value = "6º Ano";
       el("disciplina").value = "Ciências";
       el("quantidadeAulas").value = "2";
-      el("tema").value = "Sistema Solar";
-      el("objetivo").value = "Compreender os movimentos de rotação e translação da Terra e construir um modelo escalonado do Sistema Solar.";
-      bnccSelecionadas = new Set(["EF05CI10"]);
+      el("tema").value = "Tipos de Rochas (Ígneas, Sedimentares e Metamórficas)";
+      el("objetivo").value = "Identificar e classificar os principais tipos de rochas e compreender como elas se formam na crosta terrestre.";
+      bnccSelecionadas = new Set(["EF06CI12"]);
       renderizarListaBncc();
 
       if (el("recursosDigitados")) {
-        el("recursosDigitados").value = "Papelão, garrafa PET, tampinhas coloridas, tinta guache e lanterna do celular";
+        el("recursosDigitados").value = "Computadores do laboratório com Minecraft Education e papel cartão para fichas de geólogo";
       }
 
       if (irParaRecursos) {
         irParaPasso(3);
-        mostrarToast("Exemplo 'Sistema Solar (5º Ano)' carregado!");
+        mostrarToast("Exemplo 'Rochas com Minecraft Education' carregado!");
       } else {
-        mostrarToast("Campos preenchidos com o exemplo oficial.");
+        mostrarToast("Campos preenchidos com o exemplo de Rochas.");
       }
     }
 
@@ -1121,19 +1079,291 @@
     function obterDadosAulaAtual() {
       const textoRecursos = el("recursosDigitados") ? el("recursosDigitados").value.trim() : "";
       const listaRecursos = textoRecursos
-        ? textoRecursos.split(/[,;\n]+/).map(r => r.trim()).filter(Boolean)
+        ? textoRecursos.split(/[,;\n.]+/).map(r => r.trim()).filter(Boolean)
         : ["Materiais disponíveis na sala de aula"];
       return {
         etapa: el("etapaEnsino") ? el("etapaEnsino").value : "Ensino Fundamental I",
         serie: el("serie") ? el("serie").value : "5º Ano",
         disciplina: el("disciplina") ? el("disciplina").value : "Ciências",
-        tema: el("tema") ? el("tema").value.trim() : "Sistema Solar",
+        tema: el("tema") ? el("tema").value.trim() : "Rochas e Minerais",
         objetivo: el("objetivo") ? el("objetivo").value.trim() : "Compreender os conceitos fundamentais do tema.",
         quantidadeAulas: el("quantidadeAulas") ? Number(el("quantidadeAulas").value) || 1 : 1,
         recursosTexto: textoRecursos || listaRecursos.join(", "),
         recursos: listaRecursos,
         bncc: bncc_collection.filter(b => bnccSelecionadas.has(b.codigo))
       };
+    }
+
+    // ==================== GERADOR INTELIGENTE POR ASSUNTO + MATERIAL + SITES + FIGURAS ====================
+    function gerarCuradoriaVisualESites(dados) {
+      const textoBusca = `${dados.recursosTexto} ${dados.tema} ${dados.objetivo} ${dados.disciplina}`.toLowerCase();
+      const temaEncoded = encodeURIComponent(`${dados.tema} ${dados.serie} ${dados.disciplina}`);
+      const imgEncoded = encodeURIComponent(`${dados.tema} esquema visual tipos exemplos ${dados.serie}`);
+
+      const usaDigital = /(computador|pc|notebook|tablet|celular|smartphone|internet|projetor|tv|lousa|digital|game|jogo|gamific|minecraft)/i.test(textoBusca);
+      const usaMinecraft = /(minecraft)/i.test(textoBusca);
+      const usaGamificacao = /(gamific|jogo|quiz|desafio|compet|pontua|kahoot|wordwall|brincadeira|minecraft)/i.test(textoBusca);
+      const usaCartas = /(carta|cartão|cartao|baralho|memória|memoria|fichas|papel cartão|papel cartao)/i.test(textoBusca);
+      const usaMaker = /(papel|massinha|sucata|garrafa|papelão|tinta|lego|arduino|robô|maquete|argila|tesoura|cola)/i.test(textoBusca);
+
+      // Detecção temática do assunto
+      const temaRochas = /(rocha|mineral|minério|geologia|solo|vulcão|vulcao|magma|sedimentar|ígnea|ignea|metamórfica|metamorfica|fóssil|fossil|granito|basalto)/i.test(textoBusca);
+      const temaAlfabetizacao = /(palavra|sílaba|silaba|alfabet|leitura|escrita|letra|vogal|consoante|ortografia)/i.test(textoBusca);
+      const temaMatematica = /(fração|fracao|número|numero|soma|subtração|multiplicação|geometria|equação|matemática)/i.test(textoBusca);
+      const temaSistemaSolar = /(sistema solar|planeta|terra|rotação|translação|astronomia|lua|sol|galáxia)/i.test(textoBusca);
+
+      // 1. MATERIAL ESPECÍFICO CRIADO PARA A AULA (ADAPTADO AO ASSUNTO)
+      let materialEspecifico = {
+        titulo: `Kit Prático da Aula: ${dados.tema}`,
+        instrucaoUso: "",
+        itensProntos: []
+      };
+
+      if (temaRochas) {
+        materialEspecifico.titulo = usaDigital || usaMinecraft
+          ? "Missão Geólogo no Minecraft Education + Fichas de Classificação de Rochas"
+          : "Fichas de Campo do Geólogo: Classificação de Rochas (Pronto para Aplicar)";
+        materialEspecifico.instrucaoUso = usaDigital || usaMinecraft
+          ? "Abra o Minecraft Education no Modo Criativo/Exploração (ou use o bioma de montanhas e cavernas). Os alunos devem minerar/encontrar os 4 blocos reais abaixo, construir um Museu de Rochas com placas explicativas e preencher cada ficha:"
+          : "Entregue ou projete as 4 Fichas de Campo abaixo. Cada equipe analisa as características (cor, textura, origem) para classificar as rochas:";
+        materialEspecifico.itensProntos = [
+          { tag: "Rocha 01 • Ígnea (Magmática)", frente: "GRANITO & BASALTO (Bloco no Minecraft: Granite / Basalt)", verso: "Origem: resfriamento do magma/lava. Onde achar no jogo: cavernas profundas e vales de basalto." },
+          { tag: "Rocha 02 • Ígnea Vítrea", frente: "OBSIDIANA (Bloco no Minecraft: Obsidian)", verso: "Origem: lava resfriada bruscamente na água. Característica: muito dura, escura e brilhante." },
+          { tag: "Rocha 03 • Sedimentar", frente: "ARENITO & CALCÁRIO (Bloco no Minecraft: Sandstone / Dripstone)", verso: "Origem: acúmulo de sedimentos em camadas ao longo de milhões de anos (guarda fósseis)." },
+          { tag: "Rocha 04 • Metamórfica", frente: "MÁRMORE & ARDÓSIA (Bloco no Minecraft: Quartz / Deepslate)", verso: "Origem: rochas transformadas por alta pressão e temperatura no interior da Terra." }
+        ];
+      } else if (temaAlfabetizacao) {
+        materialEspecifico.titulo = usaCartas
+          ? "Baralho Silábico & Desafio de Formação de Palavras (Pronto para Recortar no Papel Cartão)"
+          : "Banco de Sílabas, Palavras-Chave & Desafio Relâmpago (Pronto para Aplicar)";
+        materialEspecifico.instrucaoUso = usaCartas
+          ? "Recorte o papel cartão em 24 fichas retangulares (6x8 cm) e escreva as sílabas abaixo. Os alunos sorteiam 3 cartas e têm 45 segundos para montar uma palavra real e digitá-la no computador!"
+          : "Projete ou escreva os blocos de sílabas abaixo para a dinâmica de formação de palavras em duplas.";
+        materialEspecifico.itensProntos = [
+          { tag: "Carta / Bloco 1", frente: "CA • SA • BO • LA", verso: "Palavras possíveis: CASA, BOLA, BOCA, SALA" },
+          { tag: "Carta / Bloco 2", frente: "PA • TO • MA • LA", verso: "Palavras possíveis: PATO, MALA, MATO, PALA" },
+          { tag: "Carta / Bloco 3", frente: "GA • TO • RA • DO", verso: "Palavras possíveis: GATO, RATO, DADO, GORA" },
+          { tag: "Carta / Bloco 4", frente: "PI • PO • CA • VA", verso: "Palavras possíveis: PIPOCA, PIPA, VACA, CAPA" },
+          { tag: "Desafio Bônus (PC)", frente: "Missão Digital: Caça-Sílabas", verso: "Digitar 4 palavras formadas com as cartas e ilustrar 1 delas" },
+          { tag: "Carta Coringa", frente: "SÍLABA LIVRE (★)", verso: "Substitui qualquer sílaba para completar uma palavra nova (+50 XP)" }
+        ];
+      } else if (temaSistemaSolar) {
+        materialEspecifico.titulo = "Cartas dos Planetas & Missão Espacial (Pronto para Aplicar)";
+        materialEspecifico.instrucaoUso = "Cada equipe recebe 1 carta de planeta/movimento e deve representar sua órbita, tamanho relativo e curiosidade em 60 segundos.";
+        materialEspecifico.itensProntos = [
+          { tag: "Carta 01 • Rotação", frente: "Giro da Terra em torno de si mesma (24h)", verso: "Consequência principal: sucessão dos dias e das noites" },
+          { tag: "Carta 02 • Translação", frente: "Volta completa da Terra ao redor do Sol (365 dias)", verso: "Consequência principal: estações do ano (com a inclinação do eixo)" },
+          { tag: "Carta 03 • Rochosos", frente: "Mercúrio, Vênus, Terra e Marte", verso: "Planetas menores, mais próximos do Sol e com superfície sólida" },
+          { tag: "Carta 04 • Gasosos", frente: "Júpiter, Saturno, Urano e Netuno", verso: "Gigantes compostos principalmente por gases e com sistemas de anéis" }
+        ];
+      } else if (temaMatematica) {
+        materialEspecifico.titulo = "Cartas-Desafio & Tabuleiro Rápido de Cálculo (Pronto para Aplicar)";
+        materialEspecifico.instrucaoUso = "Use o papel disponível ou o quadro para montar estações de desafio rápido sobre o assunto. Cada equipe resolve uma carta antes de validar no computador ou na lousa.";
+        materialEspecifico.itensProntos = [
+          { tag: "Desafio 01 (Fácil)", frente: `Problema rápido de ${dados.tema} (Nível 1)`, verso: "Meta: resolver em 60s e explicar o raciocínio para a dupla" },
+          { tag: "Desafio 02 (Médio)", frente: `Situação-problema do cotidiano envolvendo ${dados.tema}`, verso: "Meta: representar com desenho ou esquema visual" },
+          { tag: "Desafio 03 (Mestre)", frente: `Desafio relâmpago em equipe (+200 XP)`, verso: "Meta: criar um problema novo para a equipe vizinha resolver" }
+        ];
+      } else {
+        materialEspecifico.titulo = usaCartas
+          ? `Baralho de Cartas-Missão: ${dados.tema} (Pronto para Papel Cartão)`
+          : `Roteiro de Cartões de Investigação & Quiz: ${dados.tema}`;
+        materialEspecifico.instrucaoUso = `Prepare 4 cartões de desafio sobre "${dados.tema}" usando ${dados.recursos.join(", ")}. Cada equipe sorteia um cartão, investiga o assunto e valida sua resposta.`;
+        materialEspecifico.itensProntos = [
+          { tag: "Cartão 01 • Mistério", frente: `O que acontece quando mudamos uma condição em ${dados.tema}?`, verso: "Hipótese da equipe + comprovação prática usando os recursos da sala" },
+          { tag: "Cartão 02 • Mão na Massa", frente: `Construa ou simule uma parte essencial de ${dados.tema}`, verso: "Apresentar em 45 segundos como funciona para a turma" },
+          { tag: "Cartão 03 • Quiz Relâmpago", frente: `Pergunta-chave sobre ${dados.tema} (${dados.serie})`, verso: "Vale +150 XP se a equipe justificar com argumentos científicos" },
+          { tag: "Cartão 04 • Conexão Real", frente: `Onde encontramos ${dados.tema} fora da escola?`, verso: "Dar 2 exemplos reais do dia a dia da comunidade" }
+        ];
+      }
+
+      // 2. SITES E PLATAFORMAS RECOMENDADAS POR ASSUNTO E RECURSO
+      const sites = [];
+
+      if (temaRochas) {
+        if (usaDigital || usaMinecraft) {
+          sites.push({
+            nome: "Minecraft Education — Lições de Ciências & Geologia (Rochas)",
+            url: "https://education.minecraft.net/pt-br/lessons",
+            comoUsar: "Busque por 'Rocks' ou 'Geology' na biblioteca de lições: os alunos exploram camadas da crosta, mineram granito, basalto e obsidiana e constroem um museu geológico."
+          });
+        }
+        sites.push({
+          nome: "Wordwall — Classificação de Rochas (Ígneas, Sedimentares e Metamórficas)",
+          url: `https://wordwall.net/pt-br/community/${encodeURIComponent("tipos de rochas")}`,
+          comoUsar: "Jogo interativo de arrastar cada rocha (granito, mármore, calcário, basalto) para sua categoria correta."
+        });
+        sites.push({
+          nome: "Museu de Geociências USP — Coleção Virtual de Rochas e Minerais",
+          url: "https://igc.usp.br/museu/",
+          comoUsar: "Mostre fotos reais em alta definição das rochas brasileiras para comparar com os blocos do Minecraft ou com as fichas da aula."
+        });
+      } else if (temaAlfabetizacao) {
+        sites.push({
+          nome: "Wordwall — Jogos de Formação de Palavras e Sílabas",
+          url: `https://wordwall.net/pt-br/community/${encodeURIComponent("formação de palavras")}`,
+          comoUsar: "Jogos interativos prontos de arrastar sílabas, caça-palavras e roleta para os alunos jogarem nos computadores."
+        });
+        sites.push({
+          nome: "Escola Games — Jogos Educativos de Língua Portuguesa",
+          url: "https://www.escolagames.com.br/jogos/lingua-portuguesa",
+          comoUsar: "Plataforma brasileira gratuita com jogos gamificados de alfabetização, separação silábica e formação de palavras."
+        });
+      } else if (usaGamificacao || usaDigital) {
+        sites.push({
+          nome: `Wordwall — Jogos Interativos sobre "${dados.tema}"`,
+          url: `https://wordwall.net/pt-br/community?query=${encodeURIComponent(dados.tema)}`,
+          comoUsar: `Abra jogos prontos de quiz, associação ou abre-caixas sobre "${dados.tema}" para jogar nos computadores ou projetar na sala.`
+        });
+        sites.push({
+          nome: `Kahoot! — Quiz Gamificado sobre "${dados.tema}"`,
+          url: `https://create.kahoot.it/discover?query=${encodeURIComponent(dados.tema)}`,
+          comoUsar: "Use um quiz cronometrado com ranking ao vivo para prender a atenção da turma logo nos primeiros minutos."
+        });
+      }
+
+      if (/(ciências|física|química|biologia|matemática|sistema solar|água|energia)/i.test(textoBusca) && !temaRochas) {
+        sites.push({
+          nome: "PhET Simulações Interativas (Universidade do Colorado)",
+          url: "https://phet.colorado.edu/pt_BR/simulations/filter?locale=pt_BR",
+          comoUsar: "Simulações virtuais gratuitas em português onde os alunos manipulam variáveis na tela e veem o fenômeno acontecer."
+        });
+      }
+
+      if (usaMaker || usaCartas || !usaDigital) {
+        sites.push({
+          nome: "Canva Educação (Cartões, Infográficos e Moldes)",
+          url: "https://www.canva.com/pt_br/educacao/",
+          comoUsar: "Baixe infográficos visuais, cartões de desafio ou moldes prontos para imprimir e usar na atividade."
+        });
+      }
+
+      sites.push({
+        nome: "Nova Escola — Planos e Sequências BNCC",
+        url: `https://novaescola.org.br/busca?q=${temaEncoded}`,
+        comoUsar: "Consulte atividades complementares, imagens de apoio e rubricas alinhadas à BNCC para enriquecer sua aula."
+      });
+
+      // 3. FIGURAS E RECURSOS VISUAIS ESPECÍFICOS DO ASSUNTO
+      const figuras = [
+        {
+          titulo: temaRochas
+            ? "Ciclo das Rochas & Amostras Reais (Granito, Basalto, Calcário e Mármore)"
+            : temaAlfabetizacao
+              ? `Cartões Ilustrados de Sílabas e Figuras (${dados.tema})`
+              : `Infográfico / Esquema Visual de "${dados.tema}"`,
+          descricao: temaRochas
+            ? "Projete o esquema do Ciclo das Rochas no início da aula para mostrar como o magma vira rocha ígnea e como surgem os fósseis nas sedimentares."
+            : "Ideal para projetar no início da aula (Gancho de 60s) ou imprimir como cartaz visual de apoio da turma.",
+          linkBusca: `https://www.google.com/search?tbm=isch&q=${imgEncoded}`
+        },
+        {
+          titulo: temaRochas
+            ? "Comparativo: Rochas Reais vs. Blocos do Minecraft Education"
+            : `Exemplos Práticos e Atividades Visuais (${dados.serie})`,
+          descricao: "Referências visuais para mostrar aos alunos antes da atividade prática.",
+          linkBusca: `https://www.pinterest.com/search/pins/?q=${temaEncoded}`
+        }
+      ];
+
+      // 4. DETALHAMENTO BNCC POR ASSUNTO E SÉRIE
+      let habilidadesAtivas = dados.bncc;
+      if (habilidadesAtivas.length === 0) {
+        if (temaRochas) {
+          habilidadesAtivas = bncc_collection.filter(b => b.codigo === "EF06CI12" || b.codigo === "EF03CI09");
+        } else if (temaAlfabetizacao) {
+          habilidadesAtivas = bncc_collection.filter(b => b.codigo === "EF01LP02");
+        } else {
+          habilidadesAtivas = bncc_collection.filter(b => b.etapa === dados.etapa && b.disciplina === dados.disciplina).slice(0, 1);
+        }
+      }
+
+      const bnccDetalhada = habilidadesAtivas.length > 0
+        ? habilidadesAtivas.map(h => ({
+            codigo: h.codigo,
+            objeto: h.objeto || `${dados.tema} em ${dados.disciplina}`,
+            descricao: h.descricao,
+            naPratica: `Nesta aula de ${dados.disciplina} (${dados.serie}), os alunos trabalham "${dados.tema}" na prática utilizando ${dados.recursos.join(", ")}.`
+          }))
+        : [{
+            codigo: `BNCC • ${dados.serie}`,
+            objeto: `${dados.tema} (${dados.disciplina})`,
+            descricao: dados.objetivo,
+            naPratica: `Trabalho prático e investigativo sobre "${dados.tema}" adequado ao ${dados.serie}, conectando teoria e ação.`
+          }];
+
+      return { materialEspecifico, sites, figuras, bnccDetalhada };
+    }
+
+    function renderizarCardsApoioVisual(dados) {
+      const container = el("cardsApoioVisualContainer");
+      if (!container) return;
+      const curadoria = gerarCuradoriaVisualESites(dados);
+
+      const htmlBncc = curadoria.bnccDetalhada.map(b => `
+        <div class="p-3.5 rounded-xl bg-white border border-indigo-200 space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-[#4F46E5] text-white text-[11px] font-extrabold">${b.codigo}</span>
+            <span class="text-xs font-bold text-slate-900">O que está sendo trabalhado: ${b.objeto}</span>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed"><strong>Habilidade oficial:</strong> ${b.descricao}</p>
+          <p class="text-xs text-indigo-800 bg-indigo-50/70 px-2.5 py-1.5 rounded-lg"><strong>Na prática desta aula:</strong> ${b.naPratica}</p>
+        </div>
+      `).join("");
+
+      const htmlMaterialItens = curadoria.materialEspecifico.itensProntos.map(item => `
+        <div class="p-3 rounded-xl bg-white border-2 border-dashed border-emerald-300 space-y-1">
+          <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase">${item.tag}</span>
+          <p class="text-xs font-bold text-slate-900">${item.frente}</p>
+          <p class="text-[11px] text-slate-600">${item.verso}</p>
+        </div>
+      `).join("");
+
+      const htmlSites = curadoria.sites.map(s => `
+        <div class="p-3 rounded-xl bg-white border border-slate-200 flex flex-col justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold text-slate-900">${s.nome}</p>
+            <p class="text-[11px] text-slate-600 mt-1 leading-snug">${s.comoUsar}</p>
+          </div>
+          <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-[#4F46E5] hover:underline no-print">
+            Abrir site / buscar atividades ↗
+          </a>
+        </div>
+      `).join("");
+
+      const htmlFiguras = curadoria.figuras.map(f => `
+        <div class="p-3 rounded-xl bg-amber-50/60 border border-amber-200/80 flex flex-col justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold text-slate-900">🖼️ ${f.titulo}</p>
+            <p class="text-[11px] text-slate-600 mt-1 leading-snug">${f.descricao}</p>
+          </div>
+          <a href="${f.linkBusca}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800 hover:underline no-print">
+            Ver figuras e esquemas visuais ↗
+          </a>
+        </div>
+      `).join("");
+
+      container.innerHTML = `
+        <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-3">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700">Material Específico Gerado para o Assunto</span>
+            <h3 class="text-sm font-extrabold text-slate-900">🃏 ${curadoria.materialEspecifico.titulo}</h3>
+            <p class="text-xs text-slate-700 mt-1">${curadoria.materialEspecifico.instrucaoUso}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${htmlMaterialItens}</div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-200/80 space-y-3">
+          <h3 class="text-sm font-extrabold text-[#4F46E5] flex items-center gap-1.5">📘 BNCC na Prática — O que está sendo trabalhado</h3>
+          <div class="space-y-2.5">${htmlBncc}</div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+          <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">🌐 Jogos, Plataformas & Figuras para "${dados.tema}"</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${htmlSites}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">${htmlFiguras}</div>
+        </div>
+      `;
     }
 
     function preencherCabecalhoDocumento(dados) {
@@ -1147,6 +1377,7 @@
       if (el("docRecursosChips")) {
         el("docRecursosChips").innerHTML = dados.recursos.map(r => `<span class="px-2.5 py-0.5 rounded-full border border-indigo-200 bg-white text-[#4F46E5] text-[11px] font-semibold">${r}</span>`).join("");
       }
+      renderizarCardsApoioVisual(dados);
     }
 
     function converterMarkdownParaHTML(md) {
@@ -1223,7 +1454,7 @@
 
     function iniciarExperimenteGratis() {
       irParaPasso(2);
-      mostrarToast("Preencha o tema da aula e gere gratuitamente!");
+      mostrarToast("Preencha o assunto da aula e gere gratuitamente!");
     }
 
     el("formCadastro").addEventListener("submit", async (e) => {
@@ -1354,43 +1585,67 @@
     }
 
     function gerarPlanoFallbackLocal(dados) {
-      const listaBnccTexto = dados.bncc.length > 0
-        ? dados.bncc.map(b => `- **${b.codigo}**: ${b.descricao}`).join("\n")
-        : `- **Habilidade BNCC (${dados.serie} - ${dados.disciplina})**: Investigar, experimentar e propor soluções criativas relacionadas a ${dados.tema}.`;
+      const curadoria = gerarCuradoriaVisualESites(dados);
+      const recursosFormatados = dados.recursos.join(" e ");
+
+      const listaBnccTexto = curadoria.bnccDetalhada
+        .map(b => `- **${b.codigo} — ${b.objeto}:** ${b.descricao}\n  - *Como aparece nesta aula:* ${b.naPratica}`)
+        .join("\n");
+
+      const listaMaterialTexto = curadoria.materialEspecifico.itensProntos
+        .map(m => `- **${m.tag} — ${m.frente}:** ${m.verso}`)
+        .join("\n");
+
+      const listaSitesTexto = curadoria.sites
+        .map(s => `- **${s.nome}** (${s.url}): ${s.comoUsar}`)
+        .join("\n");
+
+      const listaFigurasTexto = curadoria.figuras
+        .map(f => `- **${f.titulo}:** ${f.descricao}`)
+        .join("\n");
 
       let etapasAulas = "";
       for (let i = 1; i <= dados.quantidadeAulas; i++) {
-        etapasAulas += `### Aula ${i} (50 min • Ritmo Dinâmico)\n- **⚡ Gancho de 60 Segundos (0 a 3 min):** Desafio visual ou pergunta-mistério imediata sobre **${dados.tema}** antes de qualquer explicação teórica.\n- **🔍 Micro-Missão 1 — Descoberta Rápida (10 min):** Exploração ativa em duplas/grupos com pergunta disparadora e troca relâmpago de ideias.\n- **🛠️ Micro-Missão 2 — Mão na Massa Cronometrada (25 min):** Construção do protótipo utilizando exclusivamente **${dados.recursos.join(", ")}** com checkpoints a cada 8 minutos.\n- **🎤 Show de 1 Minuto & Fechamento (12 min):** Cada equipe apresenta sua criação em até 60 segundos (formato pitch/vídeo curto).\n\n`;
+        etapasAulas += `### Aula ${i} (50 min • Ritmo Dinâmico)\n- **Gancho de 60 Segundos (0 a 3 min):** Desafio visual ou pergunta-mistério imediata sobre **${dados.tema}** antes de qualquer explicação teórica.\n- **Micro-Missão 1 — Exploração Visual & Descoberta (10 min):** Apresentação de figura/infográfico sobre **${dados.tema}** com troca relâmpago em duplas.\n- **Micro-Missão 2 — Mão na Massa / Desafio Gamificado (25 min):** Aplicação prática sobre **${dados.tema}** utilizando **${recursosFormatados}** com checkpoints a cada 8 minutos.\n- **Show de 1 Minuto & Fechamento (12 min):** Cada equipe demonstra seu resultado em até 60 segundos.\n\n`;
       }
 
       return `## 1. Gancho de 60 Segundos (Prenda a Atenção no 1º Minuto)
-- **Quebra de Padrão ("Efeito Vídeo Curto"):** Comece a aula sem abrir o livro ou quadro. Mostre um objeto, desafio prático ou pergunta provocadora ligada a **${dados.tema}** (*"Vocês têm 60 segundos para descobrir como resolver isso usando apenas ${dados.recursos[0] || "o que está na mesa"}!"*).
+- **Quebra de Padrão ("Efeito Vídeo Curto"):** Comece a aula sem abrir o livro ou copiar no quadro. Projete uma imagem impactante ou mostre as fichas do assunto e lance um desafio relâmpago sobre **${dados.tema}** (*"Vocês têm 60 segundos para descobrir o desafio oculto usando ${recursosFormatados}!"*).
 - **Objetivo Geral:** ${dados.objetivo}
-- **Objetivos Específicos (${dados.etapa} • ${dados.serie}):** Investigar fenômenos ligados a **${dados.tema}** em **${dados.disciplina}**, prototipar em equipe e comunicar descobertas de forma ativa.
+- **Objetivos Específicos (${dados.etapa} • ${dados.serie}):** Investigar conceitos de **${dados.tema}** em **${dados.disciplina}**, aplicar o raciocínio STEAM e apresentar soluções criativas.
 
-## 2. BNCC
+## 2. BNCC (O que está sendo trabalhado na aula)
 ${listaBnccTexto}
 
-## 3. STEAM
+## 3. Material Específico Criado para a Aula (${curadoria.materialEspecifico.titulo})
+- **Como preparar e aplicar:** ${curadoria.materialEspecifico.instrucaoUso}
+${listaMaterialTexto}
+
+## 4. Sugestões de Jogos, Sites e Figuras para o Assunto
+### Jogos e Plataformas Recomendadas
+${listaSitesTexto}
+
+### Sugestões de Figuras / Recursos Visuais
+${listaFigurasTexto}
+
+## 5. STEAM & Metodologia Ativa
 - **S — Ciência (Science):** Investigação prática, formulação de hipóteses e observação sobre **${dados.tema}**.
-- **T — Tecnologia (Technology):** Uso intencional dos recursos disponíveis (**${dados.recursos.join(", ")}**) como ferramentas de experimentação e solução.
-- **E — Engenharia (Engineering):** Planejamento rápido, testes de tentativa e erro e construção estrutural da solução.
-- **A — Artes (Arts):** Expressão criativa, estética, narrativa visual e comunicação do protótipo.
-- **M — Matemática (Mathematics):** Contagem, medidas, proporções, padrões ou análise de resultados adequados ao nível **${dados.serie}**.
+- **T — Tecnologia (Technology):** Uso intencional dos recursos informados (**${recursosFormatados}**) para explorar, simular ou gamificar o conteúdo.
+- **E — Engenharia (Engineering):** Planejamento rápido, resolução de problemas e construção do material, mundo virtual ou protótipo.
+- **A — Artes (Arts):** Expressão visual, design dos cartões/construções e comunicação criativa.
+- **M — Matemática (Mathematics):** Contagem, pontuação gamificada, escalas ou análise de dados adequados ao **${dados.serie}**.
 
-## 4. Maker (Roteiro em Blocos Curtos)
-- **Desafio Mão na Massa:** Criar um protótipo, experimento ou encenação funcional sobre **${dados.tema}** usando estritamente **${dados.recursos.join(", ")}**.
+## 6. Roteiro Mão na Massa & Gamificação
 ${etapasAulas}
-## 5. Gamificação & Cartão de Missão da Turma
-- **🎴 Cartão de Missão (Leia ou Projete para os Alunos):** *"Atenção, Exploradores do ${dados.serie}! Hoje nossa missão é desvendar **${dados.tema}**. Vocês têm tempo cronometrado e apenas **${dados.recursos.join(", ")}** para criar uma solução incrível. Quem aceita o desafio?"*
-- **Fases e Recompensas:**
-  - **Fase 1 — Olhar de Detetive (+100 XP):** Observar o mistério inicial e levantar hipóteses em 5 minutos.
-  - **Fase 2 — Oficina Criativa (+200 XP):** Construir o protótipo em equipe usando os materiais da sala.
-  - **Fase 3 — Desafio 60 Segundos (+300 XP + Medalha Criador STEAM):** Demonstrar o resultado para a turma em 1 minuto.
+- **Cartão de Missão (Leia ou Projete para os Alunos):** *"Atenção, Exploradores do ${dados.serie}! Hoje nossa missão é dominar **${dados.tema}**. Usando **${recursosFormatados}**, vocês vão superar 3 fases cronometradas. Quem aceita o desafio?"*
+- **Fases e Pontuação:**
+  - **Fase 1 — Olhar de Detetive (+100 XP):** Analisar a figura/simulação inicial e levantar hipóteses em 5 minutos.
+  - **Fase 2 — Arena Prática / Gamificada (+200 XP):** Executar a atividade com o material específico do assunto.
+  - **Fase 3 — Desafio 60 Segundos (+300 XP + Medalha Criador STEAM):** Apresentar a descoberta para a turma em 1 minuto.
 
-## 6. Avaliação
-- **Observação Ativa (Durante as Micro-Missões):** Engajamento, curiosidade, colaboração em equipe e uso criativo de **${dados.recursos.join(", ")}**.
-- **Check-out Rápido (2 min finais):** Cada aluno responde em 1 frase ou gesto o que descobriu hoje sobre **${dados.tema}**.`;
+## 7. Avaliação
+- **Observação Ativa (Durante as Micro-Missões):** Participação, raciocínio investigativo, colaboração e uso dos recursos (**${recursosFormatados}**).
+- **Check-out Rápido (2 min finais):** Cada aluno resume em 1 frase o que aprendeu hoje sobre **${dados.tema}**.`;
     }
 
     function sanitizarRecursosNaoSelecionados(texto) {
@@ -1400,7 +1655,7 @@ ${etapasAulas}
     function validarCodigosBnccNoTexto(texto) {
       const codigosValidos = new Set(bncc_collection.map(b => b.codigo.toUpperCase()));
       return texto.replace(/\b(EI\d{2}[A-Z]{2}\d{2}|EF\d{2}[A-Z]{2}\d{2}|EM13[A-Z]{3}\d{3})\b/g, (match) => {
-        return codigosValidos.has(match.toUpperCase()) ? match : "EF05CI10";
+        return codigosValidos.has(match.toUpperCase()) ? match : "EF06CI12";
       });
     }
 
@@ -1439,8 +1694,8 @@ ${etapasAulas}
 
       const bnccPermitida = bncc_collection.map(b => `${b.codigo} (${b.descricao})`).join("; ");
       const bnccPrompt = dados.bncc.length > 0
-        ? dados.bncc.map(b => `${b.codigo}: ${b.descricao}`).join("; ")
-        : `Escolher APENAS dentre estes códigos válidos: ${bnccPermitida}`;
+        ? dados.bncc.map(b => `${b.codigo} [Objeto: ${b.objeto || dados.tema}]: ${b.descricao}`).join("; ")
+        : `Escolher APENAS dentre estes códigos válidos para ${dados.serie} (${dados.disciplina}): ${bnccPermitida}`;
 
       let textoGerado = "";
 
@@ -1492,7 +1747,7 @@ ${etapasAulas}
       el("loadingPlano").classList.add("hidden");
       el("areaExportacaoPDF").classList.remove("hidden");
       renderizarStepper();
-      mostrarToast("Plano STEAM 4.0 gerado com sucesso!");
+      mostrarToast("Plano e material específico da aula gerados com sucesso!");
     }
 
     function copiarTextoPlano() {
@@ -1565,6 +1820,16 @@ ${etapasAulas}
       mostrarToast("Aula removida.");
     }
 
+    function limparTextoParaPDF(str) {
+      return String(str || "")
+        .replace(/\*\*/g, "")
+        .replace(/\*/g, "")
+        .replace(/•/g, "-")
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+    }
+
     function exportarPDF() {
       if (!planoGeradoOk || !ultimoPlanoMarkdown) {
         mostrarToast("Gere o plano antes de exportar o PDF.");
@@ -1572,9 +1837,9 @@ ${etapasAulas}
       }
 
       const dados = obterDadosAulaAtual();
-      const tituloAtual = (el("docTituloTema") ? el("docTituloTema").textContent.trim() : "") || dados.tema || "Plano STEAM";
-      const metaAtual = (el("docMetaInfo") ? el("docMetaInfo").textContent.trim() : "") || `${dados.etapa} • ${dados.serie} • ${dados.disciplina}`;
-      const profAtual = (el("docProfessorInfo") ? el("docProfessorInfo").textContent.trim() : "") || "Professor(a): Docente STEAM 4.0";
+      const tituloAtual = limparTextoParaPDF((el("docTituloTema") ? el("docTituloTema").textContent : "") || dados.tema || "Plano STEAM");
+      const metaAtual = limparTextoParaPDF((el("docMetaInfo") ? el("docMetaInfo").textContent : "") || `${dados.etapa} - ${dados.serie} - ${dados.disciplina}`);
+      const profAtual = limparTextoParaPDF((el("docProfessorInfo") ? el("docProfessorInfo").textContent : "") || "Professor(a): Docente STEAM 4.0");
 
       const temaLimpo = tituloAtual.replace(/[^a-zA-Z0-9À-ÿ_-]/g, "_");
       const nomeArquivo = `STEAM_4_0_${temaLimpo}.pdf`;
@@ -1604,7 +1869,7 @@ ${etapasAulas}
           doc.setTextColor(255, 255, 255);
           doc.setFont("helvetica", "bold");
           doc.setFontSize(9);
-          doc.text("STEAM 4.0 • PLANEJAMENTO INTELIGENTE DE AULAS STEAM COM IA", margin + 4, y + 6.5);
+          doc.text("STEAM 4.0 - PLANEJAMENTO INTELIGENTE DE AULAS STEAM COM IA", margin + 4, y + 6.5);
 
           doc.setFontSize(14);
           const tituloCortado = doc.splitTextToSize(tituloAtual, maxLineWidth - 8)[0];
@@ -1612,7 +1877,7 @@ ${etapasAulas}
 
           doc.setFont("helvetica", "normal");
           doc.setFontSize(9);
-          doc.text(`${metaAtual}   |   Alinhado à BNCC`, margin + 4, y + 20.5);
+          doc.text(`${metaAtual}   |   Alinhado a BNCC`, margin + 4, y + 20.5);
 
           y += 29;
 
@@ -1623,7 +1888,7 @@ ${etapasAulas}
           y += 6;
 
           doc.setFillColor(238, 242, 255);
-          const textoRecursos = `Recursos Selecionados: ${dados.recursos.join(", ")}`;
+          const textoRecursos = limparTextoParaPDF(`Recursos Informados: ${dados.recursos.join(", ")}`);
           const linhasRecursos = doc.splitTextToSize(textoRecursos, maxLineWidth - 8);
           const alturaBoxRec = linhasRecursos.length * 5 + 5;
           doc.rect(margin, y, maxLineWidth, alturaBoxRec, "F");
@@ -1641,7 +1906,8 @@ ${etapasAulas}
               return;
             }
 
-            const textoLimpo = linha.replace(/\*\*/g, "").replace(/\*/g, "");
+            const textoLimpo = limparTextoParaPDF(linha);
+            if (!textoLimpo) return;
 
             if (linha.startsWith("## ")) {
               verificarQuebraPagina(12);
@@ -1664,7 +1930,7 @@ ${etapasAulas}
               doc.text(subtitulo, margin, y);
               y += 5;
             } else if (linha.startsWith("- ")) {
-              const itemTexto = "• " + textoLimpo.replace(/^-\s*/, "");
+              const itemTexto = "- " + textoLimpo.replace(/^-\s*/, "");
               doc.setFont("helvetica", "normal");
               doc.setFontSize(9.8);
               doc.setTextColor(30, 41, 59);
@@ -1694,7 +1960,7 @@ ${etapasAulas}
             doc.setFontSize(8.5);
             doc.setTextColor(100, 116, 139);
             doc.text(
-              `STEAM 4.0 — Planejamento Inteligente de Aulas STEAM com IA   |   Página ${i} de ${totalPaginas}`,
+              `STEAM 4.0 - Planejamento Inteligente de Aulas STEAM com IA   |   Pagina ${i} de ${totalPaginas}`,
               pageWidth / 2,
               pageHeight - 8,
               { align: "center" }
