@@ -389,11 +389,11 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="etapaEnsino" class="block text-xs font-semibold text-slate-700 mb-1">Etapa de Ensino</label>
+              <label for="etapaEnsino" class="block text-xs font-semibold text-slate-700 mb-1">Etapa de Ensino (Foco Anos Iniciais)</label>
               <select id="etapaEnsino" onchange="atualizarSeriesPorEtapa()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 bg-white focus:outline-none focus:border-[#4F46E5]">
                 <option value="Educação Infantil">Educação Infantil</option>
-                <option value="Ensino Fundamental I" selected>Ensino Fundamental I</option>
-                <option value="Ensino Fundamental II">Ensino Fundamental II</option>
+                <option value="Ensino Fundamental I" selected>Ensino Fundamental I (Anos Iniciais • 1º ao 5º Ano)</option>
+                <option value="Ensino Fundamental II">Ensino Fundamental II (6º ao 9º Ano)</option>
                 <option value="Ensino Médio">Ensino Médio</option>
               </select>
             </div>
@@ -468,16 +468,17 @@
               </div>
             </div>
 
-            <div id="boxImportarBncc" class="hidden p-3.5 rounded-xl border border-indigo-200 bg-indigo-50/50 space-y-2">
-              <p class="text-[11px] text-slate-600">Cole um objeto JSON no formato <code>{"codigo":"EF05CI10","descricao":"..."}</code>:</p>
-              <textarea id="inputJsonBncc" rows="2" placeholder='{"codigo":"EF05CI11","descricao":"Associar o movimento diário do Sol..."}' class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white"></textarea>
+            <!-- Box importar JSON BNCC -->
+            <div id="boxImportarBncc" class="hidden p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <p class="text-[11px] font-medium text-slate-600">Cole um objeto JSON no formato <code>{"codigo":"EF05CI10","descricao":"..."}</code>:</p>
+              <textarea id="inputJsonBncc" rows="2" placeholder='{"codigo":"EF05CI10","descricao":"Analisar movimentos da Terra..."}' class="w-full rounded-lg border border-slate-300 p-2 text-xs font-mono text-slate-900"></textarea>
               <div class="flex justify-end gap-2">
-                <button type="button" onclick="toggleBoxImportarBncc()" class="px-2.5 py-1 text-xs text-slate-600">Cancelar</button>
-                <button type="button" onclick="adicionarBnccViaJson()" class="px-3 py-1 rounded-lg bg-[#4F46E5] text-white text-xs font-semibold">Salvar na Coleção</button>
+                <button type="button" onclick="toggleBoxImportarBncc()" class="px-3 py-1 rounded-lg border border-slate-300 text-xs text-slate-700">Cancelar</button>
+                <button type="button" onclick="adicionarBnccViaJson()" class="px-3 py-1 rounded-lg bg-[#4F46E5] text-white text-xs font-semibold">Adicionar à Coleção</button>
               </div>
             </div>
 
-            <div id="listaBnccContainer" class="max-h-48 overflow-y-auto space-y-2 pr-1"></div>
+            <div id="listaBnccContainer" class="max-h-44 overflow-y-auto space-y-2 pr-1"></div>
           </div>
 
           <div class="pt-4 flex items-center justify-between border-t border-slate-100">
@@ -485,30 +486,35 @@
               Voltar
             </button>
             <button type="button" onclick="avancarParaRecursos()" class="px-6 py-3 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
-              Próximo: Selecionar Recursos →
+              Próximo: Informar Recursos →
             </button>
           </div>
         </div>
       </section>
 
-      <!-- ETAPA 3: SELECIONAR RECURSOS -->
+      <!-- ETAPA 3: INFORMAR RECURSOS DISPONÍVEIS (CAMPO LIVRE PARA ANOS INICIAIS) -->
       <section id="step-3" class="hidden fade-in">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-[#4F46E5]">Etapa 4 de 7 • Materiais Disponíveis</span>
-              <h2 class="text-xl font-extrabold text-slate-900">Selecionar Recursos da Escola</h2>
-              <p class="text-xs text-slate-600 mt-0.5">A IA utilizará estritamente os materiais marcados abaixo.</p>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#4F46E5]">Etapa 4 de 7 • Realidade da Sala de Aula</span>
+              <h2 class="text-xl font-extrabold text-slate-900">Quais recursos você tem disponíveis?</h2>
+              <p class="text-xs text-slate-600 mt-0.5">Escreva os materiais que você realmente tem na escola ou sala. A IA criará uma aula diferenciada usando apenas eles.</p>
             </div>
-            <span id="contadorRecursos" class="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-bold text-[#4F46E5]">0 selecionado(s)</span>
           </div>
 
-          <div class="flex gap-2">
-            <button type="button" onclick="selecionarTodosRecursos(true)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Marcar todos</button>
-            <button type="button" onclick="selecionarTodosRecursos(false)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Limpar seleção</button>
+          <div>
+            <label for="recursosDigitados" class="block text-xs font-semibold text-slate-700 mb-1.5">
+              Materiais e Recursos Disponíveis na sua Escola / Sala *
+            </label>
+            <textarea
+              id="recursosDigitados"
+              rows="5"
+              placeholder="Digite livremente os materiais que você tem disponíveis para esta aula. Ex: Massinha de modelar, rolinho de papel higiênico, tinta guache, tampinhas de garrafa, cartolina, tesoura sem ponta, cola e 1 celular..."
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-slate-900 focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-indigo-100"
+            ></textarea>
+            <p id="erroRecursos" class="hidden text-xs text-rose-600 font-semibold mt-1">Informe pelo menos um material ou recurso disponível para a aula.</p>
           </div>
-
-          <div id="gridRecursos" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
 
           <div class="pt-4 flex items-center justify-between border-t border-slate-100">
             <button type="button" onclick="irParaPasso(2)" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">
@@ -743,11 +749,12 @@
       "Ensino Médio": ["1ª Série EM", "2ª Série EM", "3ª Série EM"]
     };
 
-    const RECURSOS_ORIGINAIS = [
-      "Papelão", "Garrafa PET", "Tampinhas", "Palitos de picolé",
-      "LEGO", "Arduino", "Micro:bit", "Sensores",
-      "LEDs", "Smartphone", "Tablet", "Notebook",
-      "Internet", "Óculos VR", "Realidade Aumentada"
+    const SUGESTOES_ANOS_INICIAIS = [
+      "Papelão", "Garrafa PET", "Tampinhas", "Rolinho de papel",
+      "Palitos de picolé", "Massinha de modelar", "Tinta guache",
+      "Papel colorido / Cartolina", "Cola e tesoura sem ponta",
+      "Barbante", "Blocos de montar / LEGO", "Tablet / Celular",
+      "Notebook / Projetor", "Óculos VR", "Micro:bit"
     ];
 
     const bncc_collection_inicial = [
@@ -766,9 +773,6 @@
 
     let bncc_collection = [...bncc_collection_inicial];
     let bnccSelecionadas = new Set(["EF05CI10"]);
-
-    let recursosSelecionados = {};
-    RECURSOS_ORIGINAIS.forEach(r => { recursosSelecionados[r] = false; });
 
     let professor = { nome: "", escola: "", email: "", logado: false };
     let usuariosCadastrados = [];
@@ -999,32 +1003,30 @@
     }
 
     function renderizarRecursos() {
-      const grid = el("gridRecursos");
-      if (!grid) return;
-      grid.innerHTML = RECURSOS_ORIGINAIS.map(recurso => {
-        const ativo = Boolean(recursosSelecionados[recurso]);
-        return `
-          <button type="button" onclick="alternarRecurso('${recurso}')" class="flex items-center justify-between p-3.5 rounded-xl border text-left text-xs font-semibold transition ${ativo ? "border-[#4F46E5] bg-indigo-50 text-[#4F46E5] shadow-xs" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}">
-            <span>${recurso}</span>
-            <span class="w-5 h-5 rounded-md flex items-center justify-center text-[11px] ${ativo ? "bg-[#4F46E5] text-white" : "border border-slate-300 text-transparent"}">✓</span>
-          </button>
-        `;
-      }).join("");
-      const countEl = el("contadorRecursos");
-      if (countEl) {
-        const total = Object.values(recursosSelecionados).filter(Boolean).length;
-        countEl.textContent = `${total} selecionado(s)`;
+      const container = el("sugestoesRapidasRecursos");
+      if (!container) return;
+      container.innerHTML = SUGESTOES_ANOS_INICIAIS.map(item => `
+        <button type="button" onclick="adicionarSugestaoRecurso('${item}')" class="px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-200 hover:text-[#4F46E5] text-[11px] font-medium text-slate-700 transition">
+          + ${item}
+        </button>
+      `).join("");
+    }
+
+    function adicionarSugestaoRecurso(item) {
+      const campo = el("recursosDigitados");
+      if (!campo) return;
+      const atual = campo.value.trim();
+      if (!atual) {
+        campo.value = item;
+      } else if (!atual.toLowerCase().includes(item.toLowerCase())) {
+        campo.value = atual.replace(/[.,;]+$/, "") + ", " + item;
       }
+      if (el("erroRecursos")) el("erroRecursos").classList.add("hidden");
     }
 
-    function alternarRecurso(nome) {
-      recursosSelecionados[nome] = !recursosSelecionados[nome];
-      renderizarRecursos();
-    }
-
-    function selecionarTodosRecursos(marcar) {
-      RECURSOS_ORIGINAIS.forEach(r => { recursosSelecionados[r] = marcar; });
-      renderizarRecursos();
+    function limparCampoRecursos() {
+      const campo = el("recursosDigitados");
+      if (campo) campo.value = "";
     }
 
     function preencherExemploRapido(irParaRecursos = true) {
@@ -1038,10 +1040,9 @@
       bnccSelecionadas = new Set(["EF05CI10"]);
       renderizarListaBncc();
 
-      RECURSOS_ORIGINAIS.forEach(r => { recursosSelecionados[r] = false; });
-      recursosSelecionados["Papelão"] = true;
-      recursosSelecionados["Óculos VR"] = true;
-      renderizarRecursos();
+      if (el("recursosDigitados")) {
+        el("recursosDigitados").value = "Papelão, garrafa PET, tampinhas coloridas, tinta guache e lanterna do celular";
+      }
 
       if (irParaRecursos) {
         irParaPasso(3);
@@ -1077,7 +1078,10 @@
     }
 
     function obterDadosAulaAtual() {
-      const marcados = RECURSOS_ORIGINAIS.filter(r => recursosSelecionados[r]);
+      const textoRecursos = el("recursosDigitados") ? el("recursosDigitados").value.trim() : "";
+      const listaRecursos = textoRecursos
+        ? textoRecursos.split(/[,;\n]+/).map(r => r.trim()).filter(Boolean)
+        : ["Materiais disponíveis na sala de aula"];
       return {
         etapa: el("etapaEnsino") ? el("etapaEnsino").value : "Ensino Fundamental I",
         serie: el("serie") ? el("serie").value : "5º Ano",
@@ -1085,7 +1089,8 @@
         tema: el("tema") ? el("tema").value.trim() : "Sistema Solar",
         objetivo: el("objetivo") ? el("objetivo").value.trim() : "Compreender os conceitos fundamentais do tema.",
         quantidadeAulas: el("quantidadeAulas") ? Number(el("quantidadeAulas").value) || 1 : 1,
-        recursos: marcados.length > 0 ? marcados : ["Papelão"],
+        recursosTexto: textoRecursos || listaRecursos.join(", "),
+        recursos: listaRecursos,
         bncc: bncc_collection.filter(b => bnccSelecionadas.has(b.codigo))
       };
     }
@@ -1351,14 +1356,8 @@ ${etapasAulas}
 - **Autoavaliação:** Ficha rápida individual sobre o que aprendeu e como contribuiu com o grupo.`;
     }
 
-    function sanitizarRecursosNaoSelecionados(texto, recursosMarcados) {
-      const naoMarcados = RECURSOS_ORIGINAIS.filter(r => !recursosMarcados.includes(r));
-      let limpo = texto;
-      naoMarcados.forEach(item => {
-        const regex = new RegExp(`\\b${item.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "gi");
-        limpo = limpo.replace(regex, "recurso selecionado");
-      });
-      return limpo;
+    function sanitizarRecursosNaoSelecionados(texto) {
+      return texto;
     }
 
     function validarCodigosBnccNoTexto(texto) {
@@ -1372,6 +1371,16 @@ ${etapasAulas}
       if (!validarFormularioAula()) {
         irParaPasso(2);
         return;
+      }
+
+      const campoRecursos = el("recursosDigitados");
+      if (campoRecursos && !campoRecursos.value.trim()) {
+        if (el("erroRecursos")) el("erroRecursos").classList.remove("hidden");
+        irParaPasso(3);
+        campoRecursos.focus();
+        return;
+      } else if (el("erroRecursos")) {
+        el("erroRecursos").classList.add("hidden");
       }
 
       if (!ignorarChecagemCota && !podeGerarAulaGratuita()) {
@@ -1396,8 +1405,6 @@ ${etapasAulas}
         ? dados.bncc.map(b => `${b.codigo}: ${b.descricao}`).join("; ")
         : `Escolher APENAS dentre estes códigos válidos: ${bnccPermitida}`;
 
-      const naoSelecionados = RECURSOS_ORIGINAIS.filter(r => !dados.recursos.includes(r));
-
       let textoGerado = "";
 
       try {
@@ -1417,7 +1424,7 @@ ${etapasAulas}
             quantidadeAulas: dados.quantidadeAulas,
             recursos: dados.recursos,
             bnccPrompt,
-            naoSelecionados
+            naoSelecionados: []
           })
         });
         clearTimeout(timeoutId);
@@ -1431,7 +1438,7 @@ ${etapasAulas}
         textoGerado = gerarPlanoFallbackLocal(dados);
       }
 
-      textoGerado = sanitizarRecursosNaoSelecionados(textoGerado, dados.recursos);
+      textoGerado = sanitizarRecursosNaoSelecionados(textoGerado);
       textoGerado = validarCodigosBnccNoTexto(textoGerado);
 
       ultimoPlanoMarkdown = textoGerado;
