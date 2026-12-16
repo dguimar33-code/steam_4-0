@@ -627,9 +627,19 @@
           </ul>
         </div>
 
-        <button type="button" onclick="confirmarAssinaturaPro()" class="w-full py-3.5 px-4 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+        <a href="https://mpago.la/2SYZh5N" target="_blank" rel="noopener noreferrer" onclick="iniciarCheckoutMercadoPago()" class="block text-center w-full py-3.5 px-4 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
           Ativar Assinatura PRO • R$ 19,90/mês
-        </button>
+        </a>
+
+        <div class="pt-2 border-t border-slate-100 space-y-2">
+          <p class="text-[11px] text-slate-500 text-center">Após pagar no Mercado Pago, você será redirecionado automaticamente ou pode inserir o código recebido:</p>
+          <div class="flex gap-2">
+            <input type="text" id="inputCodigoPro" placeholder="Código de ativação PRO" class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs uppercase text-slate-900 focus:outline-none focus:border-[#4F46E5]" />
+            <button type="button" onclick="confirmarAssinaturaPro()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shrink-0">
+              Liberar
+            </button>
+          </div>
+        </div>
 
         <div id="controlesGestaoPro" class="hidden pt-3 border-t border-slate-200 flex items-center justify-between gap-2 text-xs">
           <button type="button" onclick="renovarAssinaturaPro()" class="px-3 py-1.5 rounded-lg border border-indigo-200 text-[#4F46E5] font-semibold hover:bg-indigo-50">Renovar Ciclo</button>
@@ -751,7 +761,7 @@
       { codigo: "EF08CI05", serie: "8º Ano", disciplina: "Ciências", descricao: "Propor ações coletivas para otimizar o uso de energia elétrica em sua escola e/ou comunidade, com base na seleção de equipamentos segundo critérios de sustentabilidade." },
       { codigo: "EF09CI14", serie: "9º Ano", disciplina: "Ciências", descricao: "Descrever a composição e a estrutura do Sistema Solar (Sol, planetas rochosos, planetas gigantes gasosos e corpos menores), assim como a localização do Sistema Solar na nossa Galáxia." },
       { codigo: "EM13CNT101", serie: "1ª Série EM", disciplina: "Física", descricao: "Analisar e representar, com ou sem o uso de dispositivos e de aplicativos digitais específicos, as transformações e conservações em sistemas que envolvam quantidade de matéria, de energia e de movimento." },
-      { codigo: "EM13MAT301", serie: "1ª Série EM", disciplina: "Matemática", descricao: "Resolver e elaborar problemas do cotidiano, da Matemática e de outras áreas do conhecimento, que envolvvem equações lineares simultâneas." }
+      { codigo: "EM13MAT301", serie: "1ª Série EM", disciplina: "Matemática", descricao: "Resolver e elaborar problemas do cotidiano, da Matemática e de outras áreas do conhecimento, que envolvem equações lineares simultâneas." }
     ];
 
     let bncc_collection = [...bncc_collection_inicial];
@@ -836,6 +846,19 @@
           bncc_collection = [...bncc_collection_inicial, ...customBncc];
         }
       } catch (e) {}
+
+      // Ativação automática ao retornar do Mercado Pago (?pro=ativado)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("pro") === "ativado") {
+          usageState.isPro = true;
+          usageState.statusAssinatura = "ativa";
+          registrarEventoAnalytics("assinaturas");
+          window.history.replaceState({}, document.title, window.location.pathname);
+          setTimeout(() => mostrarToast("Pagamento confirmado! STEAM 4.0 PRO ativado."), 400);
+        }
+      } catch (e) {}
+
       salvarUsageState();
       atualizarHeaderConta();
       atualizarBadgeSalvas();
@@ -1669,12 +1692,25 @@ ${etapasAulas}
       el("modalAssinatura").classList.add("hidden");
     }
 
+    function iniciarCheckoutMercadoPago() {
+      mostrarToast("Abrindo checkout seguro do Mercado Pago (R$ 19,90/mês)...");
+    }
+
     function confirmarAssinaturaPro() {
+      const codigoDigitado = (el("inputCodigoPro") ? el("inputCodigoPro").value.trim().toUpperCase() : "");
+      const CODIGOS_VALIDOS = ["STEAMPRO2026", "VIPSTEAM40", "PRO1990"];
+
+      if (!CODIGOS_VALIDOS.includes(codigoDigitado)) {
+        mostrarToast("Conclua o pagamento no Mercado Pago ou digite um código válido.");
+        return;
+      }
+
       usageState.isPro = true;
       usageState.statusAssinatura = "ativa";
       salvarUsageState();
       registrarEventoAnalytics("assinaturas");
       atualizarUIPlanos();
+      if (el("inputCodigoPro")) el("inputCodigoPro").value = "";
       fecharModalAssinatura();
       mostrarToast("Assinatura STEAM 4.0 PRO ativada!");
 
