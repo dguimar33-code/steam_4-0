@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEAM 4.0 — Planejamento Inteligente de Aulas STEAM com IA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F5F7FB;
+      color: #111827;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #areaExportacaoPDF, #areaExportacaoPDF * { visibility: visible; }
+      #areaExportacaoPDF {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 0;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#F5F7FB] text-slate-900">
+
+  <!-- ==================== CABEÇALHO STEAM 4.0 ==================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <button type="button" onclick="irParaPasso(0)" class="flex items-center gap-2.5 text-left focus:outline-none group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#4F46E5] to-violet-600 flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3v4.5L5.25 16.5A2.25 2.25 0 007.2 19.5h9.6a2.25 2.25 0 001.95-3l-4.5-9V3m-4.5 0h4.5m-6 10.5h7.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight bg-gradient-to-r from-[#4F46E5] to-violet-600 bg-clip-text text-transparent leading-tight">STEAM 4.0</h1>
+            <span class="hidden sm:inline-block px-1.5 py-0.5 rounded-md bg-indigo-50 text-[#4F46E5] text-[10px] font-bold">IA</span>
+          </div>
+          <p class="text-[11px] text-slate-500 hidden sm:block">Planejamento Inteligente de Aulas STEAM com IA</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="irParaPasso(0)" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
+          Início
+        </button>
+
+        <button type="button" onclick="irParaPasso(6)" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition flex items-center gap-1">
+          <span>Aulas Salvas</span>
+          <span id="badgeAulasSalvas" class="px-1.5 py-0.2 rounded-full bg-indigo-100 text-[#4F46E5] text-[10px] font-bold">0</span>
+        </button>
+
+        <button type="button" onclick="abrirModalAssinatura()" id="btnCotaHeader" class="px-3 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50 text-xs font-bold text-[#4F46E5] hover:bg-indigo-100 transition">
+          <span id="textoCotaHeader">0/4 grátis</span>
+        </button>
+
+        <button type="button" onclick="abrirModalContaLGPD()" id="btnContaHeader" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-slate-800 transition" title="Conta, LGPD e Privacidade">
+          <span id="textoContaHeader">Entrar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de Navegação entre Etapas -->
+    <div class="border-t border-slate-100 bg-slate-50/80">
+      <div id="stepperContainer" class="max-w-5xl mx-auto px-4 py-2 flex items-center gap-1.5 overflow-x-auto"></div>
+    </div>
+  </header>
+
+  <!-- ==================== CONTEÚDO PRINCIPAL ==================== -->
+  <main class="flex-1 w-full">
+
+    <!-- ETAPA 0: HOME (IDENTIDADE VISUAL STEAM 4.0) -->
+    <section id="step-0" class="fade-in">
+      <!-- HERO SECTION -->
+      <div class="bg-gradient-to-br from-[#4F46E5] via-indigo-600 to-violet-700 text-white py-12 sm:py-16 px-4 shadow-inner">
+        <div class="max-w-3xl mx-auto text-center space-y-5">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-white text-xs font-semibold">
+            ✨ Planejamento Inteligente de Aulas STEAM com IA
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight tracking-tight">
+            Crie aulas STEAM alinhadas à BNCC em menos de 2 minutos
+          </h2>
+          <p class="text-indigo-100 text-base sm:text-lg max-w-2xl mx-auto">
+            Planejamento Inteligente com IA, Gamificação, LEGO, Arduino, Micro:bit e Realidade Virtual.
+          </p>
+          <div class="pt-3 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button type="button" onclick="iniciarExperimenteGratis()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-sm tracking-wide shadow-lg shadow-orange-950/25 transition transform hover:-translate-y-0.5">
+              GERAR PRIMEIRA AULA GRÁTIS
+            </button>
+            <button type="button" onclick="preencherExemploRapido()" class="w-full sm:w-auto px-6 py-4 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-semibold text-sm transition">
+              Testar Exemplo (Sistema Solar)
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm text-indigo-100 font-medium">4 aulas gratuitas por mês • Sem cartão de crédito</p>
+        </div>
+      </div>
+
+      <!-- RECURSOS / CHIPS -->
+      <div class="max-w-4xl mx-auto px-4 py-10 space-y-12">
+        <div class="flex flex-wrap justify-center gap-2.5">
+          <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 font-semibold text-xs">📘 BNCC</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 font-semibold text-xs">🏆 Gamificação</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 font-semibold text-xs">🛠️ Maker</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 font-semibold text-xs">🧱 LEGO</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 font-semibold text-xs">🔌 Arduino</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 font-semibold text-xs">📟 Micro:bit</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 font-semibold text-xs">🥽 VR</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-slate-700 font-semibold text-xs">🤖 IA</span>
+        </div>
+
+        <!-- EXEMPLO DE AULA GERADA -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-md p-6 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-slate-100">
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">📚 Exemplo de Aula Gerada</h3>
+            <span class="text-xs px-3 py-1 rounded-full bg-indigo-50 text-[#4F46E5] font-bold">5º Ano • Ciências</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm text-slate-700">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+              <strong class="block text-slate-900 text-xs uppercase tracking-wider mb-1">Tema</strong>
+              <span class="font-semibold text-slate-800">Sistema Solar</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+              <strong class="block text-slate-900 text-xs uppercase tracking-wider mb-1">BNCC</strong>
+              <span class="font-semibold text-[#4F46E5]">EF05CI10</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+              <strong class="block text-slate-900 text-xs uppercase tracking-wider mb-1">Projeto Maker</strong>
+              <span>Construção do Sistema Solar com materiais recicláveis.</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100">
+              <strong class="block text-slate-900 text-xs uppercase tracking-wider mb-1">Recursos</strong>
+              <span>Papelão + Garrafa PET + Óculos VR</span>
+            </div>
+            <div class="sm:col-span-2 p-4 rounded-xl bg-indigo-50/70 border border-indigo-100 space-y-2">
+              <div class="flex items-center justify-between">
+                <strong class="text-[#4F46E5] text-xs uppercase tracking-wider">🏆 Desafio Gamificado: Missão Astronauta</strong>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-[#4F46E5] border border-indigo-200">+600 XP Total</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700">Os alunos atuam como tripulantes da <strong>Agência Espacial Escolar</strong> para mapear órbitas e construir a maquete do Sistema Solar:</p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-xs">
+                <div class="p-2.5 rounded-lg bg-white border border-indigo-100">
+                  <span class="font-bold text-slate-900 block">Nível 1 • Cadete (+100 XP)</span>
+                  <span class="text-slate-600">Exploração das órbitas em Óculos VR e escala dos planetas.</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-white border border-indigo-100">
+                  <span class="font-bold text-slate-900 block">Nível 2 • Engenheiro (+200 XP)</span>
+                  <span class="text-slate-600">Montagem do protótipo Maker com papelão e materiais recicláveis.</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-white border border-indigo-100">
+                  <span class="font-bold text-slate-900 block">Nível 3 • Comandante (+300 XP)</span>
+                  <span class="text-slate-600">Simulação de rotação/translação e conquista da <em>Medalha Explorador Cósmico</em>.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BENEFÍCIOS -->
+        <div>
+          <h3 class="text-2xl font-extrabold text-slate-900 mb-6 text-center">Por que usar o STEAM 4.0?</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-sm flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 text-[#4F46E5] flex items-center justify-center shrink-0 font-bold">⏱️</div>
+              <div>
+                <h4 class="text-base font-bold text-slate-900">Economize Tempo</h4>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">Crie em 2 minutos o que normalmente levaria horas.</p>
+              </div>
+            </div>
+            <div class="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-sm flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 text-[#4F46E5] flex items-center justify-center shrink-0 font-bold">🎓</div>
+              <div>
+                <h4 class="text-base font-bold text-slate-900">BNCC Automática</h4>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">Habilidades sugeridas e validadas automaticamente.</p>
+              </div>
+            </div>
+            <div class="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-sm flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 text-[#4F46E5] flex items-center justify-center shrink-0 font-bold">🧩</div>
+              <div>
+                <h4 class="text-base font-bold text-slate-900">Projetos Maker</h4>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">Atividades usando recursos disponíveis na escola.</p>
+              </div>
+            </div>
+            <div class="p-5 rounded-2xl border border-slate-200/80 bg-white shadow-sm flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-indigo-50 text-[#4F46E5] flex items-center justify-center shrink-0 font-bold">🏅</div>
+              <div>
+                <h4 class="text-base font-bold text-slate-900">Gamificação</h4>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1">Missões, níveis e medalhas prontas.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DEPOIMENTO -->
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 text-center max-w-xl mx-auto">
+          <p class="text-xl mb-2">⭐⭐⭐⭐⭐</p>
+          <p class="text-sm sm:text-base font-medium text-slate-800">"Economizei mais de 2 horas por semana no planejamento."</p>
+          <p class="text-xs text-slate-500 mt-2 font-semibold">Professora de Ciências</p>
+        </div>
+
+        <!-- PLANOS -->
+        <div>
+          <h3 class="text-2xl font-extrabold text-slate-900 mb-6 text-center">Escolha seu Plano</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div class="p-6 rounded-2xl border border-slate-200 bg-white shadow-sm flex flex-col justify-between">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">GRATUITO</span>
+                <p class="text-3xl font-extrabold text-emerald-600 mt-1">R$ 0<span class="text-xs font-normal text-slate-500">/mês</span></p>
+                <ul class="mt-5 space-y-2.5 text-sm text-slate-700">
+                  <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> 4 aulas por mês</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> BNCC básica</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Exportação PDF A4</li>
+                </ul>
+              </div>
+              <button type="button" onclick="iniciarExperimenteGratis()" class="mt-6 w-full py-3 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800 transition">
+                COMEÇAR GRÁTIS
+              </button>
+            </div>
+
+            <div class="p-6 rounded-2xl border-2 border-[#4F46E5] bg-[#EEF2FF] shadow-md flex flex-col justify-between relative">
+              <span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-[#4F46E5] text-white text-[10px] font-bold uppercase">Mais Popular</span>
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#4F46E5]">PRO</span>
+                <p class="text-3xl font-extrabold text-emerald-600 mt-1">R$ 19,90<span class="text-xs font-normal text-slate-600">/mês</span></p>
+                <ul class="mt-5 space-y-2.5 text-sm text-slate-800">
+                  <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Aulas ilimitadas</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> PDF profissional</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> LEGO, Arduino, Micro:bit e VR</li>
+                  <li class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Gamificação e Feiras de Ciências</li>
+                </ul>
+              </div>
+              <button type="button" onclick="abrirModalAssinatura()" class="mt-6 w-full py-3 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-xs font-bold text-white shadow-sm transition">
+                ASSINAR STEAM 4.0 PRO
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA FINAL -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm space-y-4">
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900">Pronto para transformar suas aulas?</h3>
+          <button type="button" onclick="iniciarExperimenteGratis()" class="px-8 py-3.5 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+            COMEÇAR AGORA
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTAINER DO FLUXO DE CRIAÇÃO -->
+    <div id="fluxoContainer" class="hidden max-w-3xl mx-auto px-4 py-6 space-y-6">
+
+      <!-- ETAPA 1: EXPERIMENTE GRÁTIS (CADASTRO, LOGIN E RECUPERAÇÃO DE SENHA) -->
+      <section id="step-1" class="hidden fade-in">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 max-w-xl mx-auto">
+          <div class="mb-5">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-[#4F46E5] mb-1">Etapa 2 de 7 • Autenticação</span>
+            <h2 id="tituloAuth" class="text-xl font-extrabold text-slate-900">Criar Conta Grátis</h2>
+            <p id="subtituloAuth" class="text-xs text-slate-600 mt-1">Cadastre-se para utilizar <strong>4 aulas gratuitas por mês</strong> e salvar seu histórico.</p>
+          </div>
+
+          <!-- Abas Login / Cadastro / Recuperar -->
+          <div class="grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-xl mb-5 text-xs font-semibold">
+            <button type="button" id="tabAuthCadastro" onclick="alternarModoAuth('cadastro')" class="py-2 rounded-lg bg-white text-[#4F46E5] shadow-sm">Criar Conta</button>
+            <button type="button" id="tabAuthLogin" onclick="alternarModoAuth('login')" class="py-2 rounded-lg text-slate-600 hover:text-slate-900">Entrar</button>
+            <button type="button" id="tabAuthRecuperar" onclick="alternarModoAuth('recuperar')" class="py-2 rounded-lg text-slate-600 hover:text-slate-900">Recuperar</button>
+          </div>
+
+          <!-- Mensagem de Confirmação / Alerta Auth -->
+          <div id="boxFeedbackAuth" class="hidden mb-4 p-3 rounded-xl text-xs font-medium border"></div>
+
+          <!-- FORMULÁRIO CADASTRO -->
+          <form id="formCadastro" class="space-y-4">
+            <div>
+              <label for="profNome" class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo *</label>
+              <input type="text" id="profNome" placeholder="Ex: Prof.ª Mariana Silva" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-indigo-100" />
+              <p id="erroProfNome" class="hidden text-xs text-rose-600 font-semibold mt-1">Informe seu nome para continuar.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="profEscola" class="block text-xs font-semibold text-slate-700 mb-1">Escola / Instituição</label>
+                <input type="text" id="profEscola" placeholder="Ex: Escola Municipal Futuro" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-indigo-100" />
+              </div>
+
+              <div>
+                <label for="profEmail" class="block text-xs font-semibold text-slate-700 mb-1">E-mail *</label>
+                <input type="email" id="profEmail" placeholder="professor@gmail.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-indigo-100" />
+                <p id="erroProfEmail" class="hidden text-xs text-rose-600 font-semibold mt-1">Informe um e-mail válido.</p>
+              </div>
+            </div>
+
+            <div>
+              <label for="profSenha" class="block text-xs font-semibold text-slate-700 mb-1">Senha Forte * <span class="text-[11px] font-normal text-slate-500">(mín. 8 caracteres, maiúscula e número)</span></label>
+              <input type="password" id="profSenha" placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-indigo-100" />
+              <p id="erroProfSenha" class="hidden text-xs text-rose-600 font-semibold mt-1">Senha fraca: mínimo 8 caracteres, 1 maiúscula e 1 número.</p>
+            </div>
+
+            <!-- Consentimento LGPD -->
+            <div class="pt-1">
+              <label class="flex items-start gap-2 cursor-pointer text-xs text-slate-600">
+                <input type="checkbox" id="checkLgpd" class="mt-0.5 rounded border-slate-300 text-[#4F46E5] focus:ring-[#4F46E5]" />
+                <span>
+                  Li e concordo com os
+                  <button type="button" onclick="abrirModalDocumentosLegais('termos')" class="text-[#4F46E5] font-semibold underline">Termos de Uso</button>
+                  e a
+                  <button type="button" onclick="abrirModalDocumentosLegais('privacidade')" class="text-[#4F46E5] font-semibold underline">Política de Privacidade (LGPD)</button>.
+                </span>
+              </label>
+              <p id="erroLgpd" class="hidden text-xs text-rose-600 font-semibold mt-1">É obrigatório aceitar os termos para continuar.</p>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row gap-2.5">
+              <button type="submit" class="flex-1 bg-[#4F46E5] hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl text-sm shadow-sm transition">
+                Criar Conta e Continuar
+              </button>
+              <button type="button" onclick="entrarComoVisitante()" class="px-4 py-3 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition">
+                Continuar sem cadastro
+              </button>
+            </div>
+          </form>
+
+          <!-- FORMULÁRIO LOGIN -->
+          <form id="formLogin" class="hidden space-y-4">
+            <div>
+              <label for="loginEmail" class="block text-xs font-semibold text-slate-700 mb-1">E-mail *</label>
+              <input type="email" id="loginEmail" placeholder="professor@gmail.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-indigo-100" />
+            </div>
+            <div>
+              <label for="loginSenha" class="block text-xs font-semibold text-slate-700 mb-1">Senha *</label>
+              <input type="password" id="loginSenha" placeholder="••••••••" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-indigo-100" />
+            </div>
+            <div class="flex justify-end">
+              <button type="button" onclick="alternarModoAuth('recuperar')" class="text-xs font-semibold text-[#4F46E5] hover:underline">Esqueci minha senha</button>
+            </div>
+            <button type="submit" class="w-full bg-[#4F46E5] hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl text-sm shadow-sm transition">
+              Entrar na Plataforma
+            </button>
+          </form>
+
+          <!-- FORMULÁRIO RECUPERAÇÃO DE SENHA -->
+          <form id="formRecuperar" class="hidden space-y-4">
+            <div>
+              <label for="recEmail" class="block text-xs font-semibold text-slate-700 mb-1">E-mail cadastrado *</label>
+              <input type="email" id="recEmail" placeholder="professor@gmail.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-indigo-100" />
+            </div>
+            <div id="boxNovaSenhaRec" class="hidden space-y-3 pt-2 border-t border-slate-200">
+              <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-[#4F46E5] text-xs font-medium">
+                Token gerado (válido por 15 minutos). Defina sua nova senha abaixo:
+              </div>
+              <div>
+                <label for="recNovaSenha" class="block text-xs font-semibold text-slate-700 mb-1">Nova Senha Forte *</label>
+                <input type="password" id="recNovaSenha" placeholder="Mín. 8 caracteres, maiúscula e número" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-indigo-100" />
+              </div>
+            </div>
+            <button type="submit" id="btnSubmitRecuperar" class="w-full bg-[#4F46E5] hover:bg-indigo-700 text-white font-bold py-3 px-4 rounded-xl text-sm shadow-sm transition">
+              Enviar Link de Recuperação
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ETAPA 2: CRIAR AULA -->
+      <section id="step-2" class="hidden fade-in">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#4F46E5]">Etapa 3 de 7 • Dados Pedagógicos</span>
+              <h2 class="text-xl font-extrabold text-slate-900">Criar Aula STEAM</h2>
+            </div>
+            <button type="button" onclick="preencherExemploRapido(false)" class="px-3.5 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-xs font-bold text-[#4F46E5] transition">
+              ✨ Preencher Exemplo
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="etapaEnsino" class="block text-xs font-semibold text-slate-700 mb-1">Etapa de Ensino</label>
+              <select id="etapaEnsino" onchange="atualizarSeriesPorEtapa()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 bg-white focus:outline-none focus:border-[#4F46E5]">
+                <option value="Educação Infantil">Educação Infantil</option>
+                <option value="Ensino Fundamental I" selected>Ensino Fundamental I</option>
+                <option value="Ensino Fundamental II">Ensino Fundamental II</option>
+                <option value="Ensino Médio">Ensino Médio</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="serie" class="block text-xs font-semibold text-slate-700 mb-1">Ano / Série</label>
+              <select id="serie" onchange="renderizarListaBncc()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 bg-white focus:outline-none focus:border-[#4F46E5]">
+                <option value="1º Ano">1º Ano</option>
+                <option value="2º Ano">2º Ano</option>
+                <option value="3º Ano">3º Ano</option>
+                <option value="4º Ano">4º Ano</option>
+                <option value="5º Ano" selected>5º Ano</option>
+                <option value="6º Ano">6º Ano</option>
+                <option value="7º Ano">7º Ano</option>
+                <option value="8º Ano">8º Ano</option>
+                <option value="9º Ano">9º Ano</option>
+                <option value="1ª Série EM">1ª Série EM</option>
+                <option value="2ª Série EM">2ª Série EM</option>
+                <option value="3ª Série EM">3ª Série EM</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="disciplina" class="block text-xs font-semibold text-slate-700 mb-1">Disciplina</label>
+              <select id="disciplina" onchange="renderizarListaBncc()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 bg-white focus:outline-none focus:border-[#4F46E5]">
+                <option value="Ciências" selected>Ciências</option>
+                <option value="Matemática">Matemática</option>
+                <option value="Português">Português</option>
+                <option value="História">História</option>
+                <option value="Geografia">Geografia</option>
+                <option value="Artes">Artes</option>
+                <option value="Física">Física</option>
+                <option value="Química">Química</option>
+                <option value="Biologia">Biologia</option>
+                <option value="Inglês">Inglês</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="quantidadeAulas" class="block text-xs font-semibold text-slate-700 mb-1">Quantidade de Aulas</label>
+              <select id="quantidadeAulas" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 bg-white focus:outline-none focus:border-[#4F46E5]">
+                <option value="1" selected>1 aula</option>
+                <option value="2">2 aulas</option>
+                <option value="3">3 aulas</option>
+                <option value="4">4 aulas</option>
+                <option value="5">5 aulas</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="tema" class="block text-xs font-semibold text-slate-700 mb-1">Tema da Aula * <span class="text-[11px] font-normal text-slate-500">(até 500 caracteres)</span></label>
+            <input type="text" id="tema" maxlength="500" placeholder="Ex: Sistema Solar, Energia Renovável, Robótica..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-indigo-100" />
+            <p id="erroTema" class="hidden text-xs text-rose-600 font-semibold mt-1">Informe o tema da aula.</p>
+          </div>
+
+          <div>
+            <label for="objetivo" class="block text-xs font-semibold text-slate-700 mb-1">Objetivo Pedagógico *</label>
+            <textarea id="objetivo" rows="3" placeholder="Descreva o que os alunos deverão compreender e construir..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-[#4F46E5] focus:ring-2 focus:ring-indigo-100"></textarea>
+            <p id="erroObjetivo" class="hidden text-xs text-rose-600 font-semibold mt-1">Informe o objetivo pedagógico.</p>
+          </div>
+
+          <!-- Coleção BNCC -->
+          <div class="pt-4 border-t border-slate-100 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="text-xs font-bold text-slate-800">📘 Habilidades BNCC (bncc_collection)</label>
+              <div class="flex items-center gap-2">
+                <input type="text" id="buscaBncc" oninput="renderizarListaBncc()" placeholder="Filtrar código ou descrição..." class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs text-slate-900 focus:border-[#4F46E5]" />
+                <button type="button" onclick="toggleBoxImportarBncc()" class="px-2.5 py-1 rounded-lg border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-xs font-bold text-[#4F46E5]">
+                  + JSON
+                </button>
+              </div>
+            </div>
+
+            <div id="boxImportarBncc" class="hidden p-3.5 rounded-xl border border-indigo-200 bg-indigo-50/50 space-y-2">
+              <p class="text-[11px] text-slate-600">Cole um objeto JSON no formato <code>{"codigo":"EF05CI10","descricao":"..."}</code>:</p>
+              <textarea id="inputJsonBncc" rows="2" placeholder='{"codigo":"EF05CI11","descricao":"Associar o movimento diário do Sol..."}' class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-mono bg-white"></textarea>
+              <div class="flex justify-end gap-2">
+                <button type="button" onclick="toggleBoxImportarBncc()" class="px-2.5 py-1 text-xs text-slate-600">Cancelar</button>
+                <button type="button" onclick="adicionarBnccViaJson()" class="px-3 py-1 rounded-lg bg-[#4F46E5] text-white text-xs font-semibold">Salvar na Coleção</button>
+              </div>
+            </div>
+
+            <div id="listaBnccContainer" class="max-h-48 overflow-y-auto space-y-2 pr-1"></div>
+          </div>
+
+          <div class="pt-4 flex items-center justify-between border-t border-slate-100">
+            <button type="button" onclick="irParaPasso(1)" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+              Voltar
+            </button>
+            <button type="button" onclick="avancarParaRecursos()" class="px-6 py-3 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+              Próximo: Selecionar Recursos →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ETAPA 3: SELECIONAR RECURSOS -->
+      <section id="step-3" class="hidden fade-in">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#4F46E5]">Etapa 4 de 7 • Materiais Disponíveis</span>
+              <h2 class="text-xl font-extrabold text-slate-900">Selecionar Recursos da Escola</h2>
+              <p class="text-xs text-slate-600 mt-0.5">A IA utilizará estritamente os materiais marcados abaixo.</p>
+            </div>
+            <span id="contadorRecursos" class="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-bold text-[#4F46E5]">0 selecionado(s)</span>
+          </div>
+
+          <div class="flex gap-2">
+            <button type="button" onclick="selecionarTodosRecursos(true)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Marcar todos</button>
+            <button type="button" onclick="selecionarTodosRecursos(false)" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">Limpar seleção</button>
+          </div>
+
+          <div id="gridRecursos" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+
+          <div class="pt-4 flex items-center justify-between border-t border-slate-100">
+            <button type="button" onclick="irParaPasso(2)" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+              Voltar
+            </button>
+            <button type="button" onclick="iniciarGeracaoPlano()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-[#4F46E5] to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs font-extrabold tracking-wide shadow-md transition">
+              ✨ GERAR PLANO STEAM COM IA
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ETAPA 4: PLANO GERADO & EXPORTAR PDF -->
+      <section id="step-4" class="hidden fade-in space-y-4">
+        <div id="loadingPlano" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-12 text-center space-y-3">
+          <div class="w-10 h-10 border-4 border-[#4F46E5] border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <p class="text-base font-bold text-slate-900">Gerando plano de aula STEAM estruturado com IA...</p>
+          <p class="text-xs text-slate-500">Alinhando objetivos, habilidades BNCC e etapas maker aos recursos escolhidos.</p>
+        </div>
+
+        <div id="areaExportacaoPDF" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-9 space-y-5">
+          <!-- Cabeçalho do Documento -->
+          <div class="border-b-2 border-[#4F46E5] pb-4 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#4F46E5]">STEAM 4.0 • Planejamento Inteligente de Aulas STEAM com IA</p>
+              <h2 id="docTituloTema" class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Título da Aula</h2>
+              <p id="docMetaInfo" class="text-xs font-medium text-slate-600 mt-1">Etapa • Série • Disciplina</p>
+              <p id="docProfessorInfo" class="text-xs text-slate-500 mt-0.5">Professor(a)</p>
+            </div>
+            <div class="text-left sm:text-right">
+              <span class="inline-block px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold">✓ Alinhado à BNCC</span>
+            </div>
+          </div>
+
+          <!-- Recursos Utilizados -->
+          <div class="p-3.5 rounded-xl border border-indigo-100 bg-indigo-50/50">
+            <span class="text-[11px] font-bold uppercase text-[#4F46E5] block mb-1.5">Recursos Selecionados:</span>
+            <div id="docRecursosChips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <!-- Conteúdo das 6 Seções -->
+          <div id="planoConteudoRenderizado" class="text-xs sm:text-sm text-slate-800 leading-relaxed space-y-2"></div>
+        </div>
+
+        <!-- Barra de Ações do Plano -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-wrap items-center justify-between gap-2 no-print">
+          <button type="button" onclick="irParaPasso(3)" class="px-4 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+            Ajustar Recursos
+          </button>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="copiarTextoPlano()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-800">
+              Copiar Texto
+            </button>
+            <button type="button" onclick="salvarAulaAtual()" class="px-4 py-2.5 rounded-xl border border-[#4F46E5] bg-indigo-50 hover:bg-indigo-100 text-xs font-bold text-[#4F46E5]">
+              Salvar Aula
+            </button>
+            <button type="button" onclick="exportarPDF()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white shadow-sm">
+              📄 Exportar PDF (A4)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ETAPA 6: BIBLIOTECA DE AULAS SALVAS -->
+      <section id="step-6" class="hidden fade-in">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#4F46E5]">Etapa 7 de 7 • Histórico</span>
+              <h2 class="text-xl font-extrabold text-slate-900">Minhas Aulas Salvas</h2>
+            </div>
+            <button type="button" onclick="irParaPasso(2)" class="px-4 py-2 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-bold">
+              + Nova Aula
+            </button>
+          </div>
+
+          <div id="listaAulasSalvasContainer" class="space-y-3"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ==================== RODAPÉ STEAM 4.0 ==================== -->
+  <footer class="mt-12 py-7 border-t border-slate-200 bg-white text-center text-xs text-slate-600 px-4 no-print">
+    <p class="font-bold text-slate-900">STEAM 4.0 — Planejamento Inteligente de Aulas STEAM com IA</p>
+    <p class="text-[11px] text-slate-500 mt-1">© 2026 STEAM 4.0 • Todos os direitos reservados</p>
+    <div class="mt-2.5 flex flex-wrap items-center justify-center gap-3 text-[11px] text-slate-600">
+      <button type="button" onclick="abrirModalDocumentosLegais('privacidade')" class="hover:text-[#4F46E5] underline">Política de Privacidade (LGPD)</button>
+      <span>•</span>
+      <button type="button" onclick="abrirModalDocumentosLegais('termos')" class="hover:text-[#4F46E5] underline">Termos de Uso</button>
+      <span>•</span>
+      <button type="button" onclick="abrirModalContaLGPD()" class="hover:text-[#4F46E5] underline">Minha Conta & Dados</button>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL ASSINATURA PRO ==================== -->
+  <div id="modalAssinatura" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full overflow-hidden fade-in">
+      <div class="px-5 py-4 border-b border-indigo-100 flex items-center justify-between bg-gradient-to-r from-[#4F46E5] to-violet-600 text-white">
+        <h3 class="text-base font-extrabold">Assinatura STEAM 4.0 PRO</h3>
+        <button type="button" onclick="fecharModalAssinatura()" class="text-white/80 hover:text-white p-1">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-xs text-slate-700">
+        <div id="alertaLimiteAtingido" class="hidden p-3.5 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 font-semibold leading-relaxed">
+          Você utilizou suas 4 aulas gratuitas deste mês. Assine o STEAM 4.0 por apenas R$ 19,90/mês e gere aulas ilimitadas.
+        </div>
+
+        <div class="p-4 rounded-xl border border-indigo-200 bg-[#EEF2FF]">
+          <p class="text-2xl font-extrabold text-emerald-600">R$ 19,90 <span class="text-xs font-normal text-slate-600">/ mês</span></p>
+          <ul class="mt-3 space-y-2 text-slate-800 font-medium">
+            <li>✓ Geração ilimitada de planos de aula STEAM</li>
+            <li>✓ Exportação em PDF A4 profissional</li>
+            <li>✓ Acesso completo aos recursos Maker, LEGO, Arduino e VR</li>
+            <li>✓ Cancele quando quiser</li>
+          </ul>
+        </div>
+
+        <button type="button" onclick="confirmarAssinaturaPro()" class="w-full py-3.5 px-4 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+          Ativar Assinatura PRO • R$ 19,90/mês
+        </button>
+
+        <div id="controlesGestaoPro" class="hidden pt-3 border-t border-slate-200 flex items-center justify-between gap-2 text-xs">
+          <button type="button" onclick="renovarAssinaturaPro()" class="px-3 py-1.5 rounded-lg border border-indigo-200 text-[#4F46E5] font-semibold hover:bg-indigo-50">Renovar Ciclo</button>
+          <button type="button" onclick="cancelarAssinaturaPro()" class="px-3 py-1.5 rounded-lg border border-rose-200 text-rose-600 font-semibold hover:bg-rose-50">Cancelar Assinatura</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL CONTA, LGPD E ANALYTICS ==================== -->
+  <div id="modalContaLGPD" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden fade-in max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900">Minha Conta, LGPD & Métricas</h3>
+          <p class="text-[11px] text-slate-500">Controle dos seus dados pessoais e assinatura</p>
+        </div>
+        <button type="button" onclick="fecharModalContaLGPD()" class="text-slate-500 hover:text-slate-900 p-1">✕</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 text-xs">
+        <div class="space-y-3">
+          <p class="font-bold text-slate-800 uppercase tracking-wider text-[11px]">Dados Pessoais (LGPD)</p>
+          <div>
+            <label class="block text-slate-600 font-semibold mb-1">Nome</label>
+            <input type="text" id="lgpdEditNome" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-slate-600 font-semibold mb-1">Escola</label>
+              <input type="text" id="lgpdEditEscola" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900" />
+            </div>
+            <div>
+              <label class="block text-slate-600 font-semibold mb-1">E-mail</label>
+              <input type="email" id="lgpdEditEmail" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-slate-900" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="salvarEdicaoDadosLGPD()" class="px-4 py-2 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white font-semibold">Salvar Alterações</button>
+            <button type="button" onclick="fazerLogout()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold hover:bg-slate-50">Sair (Logout)</button>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-2">
+          <div>
+            <p class="font-bold text-slate-900" id="statusAssinaturaConta">Plano Atual: Gratuito</p>
+            <p class="text-[11px] text-slate-600" id="detalheAssinaturaConta">4 aulas gratuitas por mês</p>
+          </div>
+          <button type="button" id="btnAcaoAssinaturaConta" onclick="fecharModalContaLGPD(); abrirModalAssinatura();" class="px-3.5 py-1.5 rounded-lg bg-[#4F46E5] text-white font-semibold">Gerenciar</button>
+        </div>
+
+        <div>
+          <p class="font-bold text-slate-800 uppercase tracking-wider text-[11px] mb-2">Analytics da Plataforma</p>
+          <div id="gridAnalyticsConta" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+          <div>
+            <p class="font-bold text-rose-700">Direito ao Esquecimento (LGPD)</p>
+            <p class="text-[11px] text-slate-500">Apaga permanentemente sua conta e registros.</p>
+          </div>
+          <button type="button" onclick="excluirContaLGPD()" class="px-3.5 py-2 rounded-xl border border-rose-300 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold shrink-0">Excluir Conta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DOCUMENTOS LEGAIS (TERMOS & PRIVACIDADE) ==================== -->
+  <div id="modalDocumentosLegais" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden fade-in">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <h3 id="tituloDocLegal" class="text-base font-extrabold text-slate-900">Política de Privacidade (LGPD)</h3>
+        <button type="button" onclick="fecharModalDocumentosLegais()" class="text-slate-500 hover:text-slate-900 p-1">✕</button>
+      </div>
+      <div id="conteudoDocLegal" class="p-5 text-xs text-slate-700 space-y-2.5 leading-relaxed max-h-80 overflow-y-auto"></div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end">
+        <button type="button" onclick="fecharModalDocumentosLegais()" class="px-4 py-2 rounded-xl bg-[#4F46E5] text-white text-xs font-semibold">Entendi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast de Notificação -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-700 no-print"></div>
+
+  <script>
+    const LIMITE_GRATUITO_MENSAL = 4;
+
+    const PASSOS_MVP = [
+      { id: 0, titulo: "1. Home" },
+      { id: 1, titulo: "2. Grátis" },
+      { id: 2, titulo: "3. Aula" },
+      { id: 3, titulo: "4. Recursos" },
+      { id: 4, titulo: "5. Plano / PDF" },
+      { id: 6, titulo: "6. Salvas" }
+    ];
+
+    const SERIES_POR_ETAPA = {
+      "Educação Infantil": ["Creche (0 a 3 anos)", "Pré-escola (4 a 5 anos)"],
+      "Ensino Fundamental I": ["1º Ano", "2º Ano", "3º Ano", "4º Ano", "5º Ano"],
+      "Ensino Fundamental II": ["6º Ano", "7º Ano", "8º Ano", "9º Ano"],
+      "Ensino Médio": ["1ª Série EM", "2ª Série EM", "3ª Série EM"]
+    };
+
+    const RECURSOS_ORIGINAIS = [
+      "Papelão", "Garrafa PET", "Tampinhas", "Palitos de picolé",
+      "LEGO", "Arduino", "Micro:bit", "Sensores",
+      "LEDs", "Smartphone", "Tablet", "Notebook",
+      "Internet", "Óculos VR", "Realidade Aumentada"
+    ];
+
+    const bncc_collection_inicial = [
+      { codigo: "EF05CI10", serie: "5º Ano", disciplina: "Ciências", descricao: "Analisar movimentos da Terra..." },
+      { codigo: "EF05CI02", serie: "5º Ano", disciplina: "Ciências", descricao: "Aplicar os conhecimentos sobre as mudanças de estado físico da água para explicar o ciclo hidrológico e analisar suas implicações na agricultura, no clima e na geração de energia elétrica." },
+      { codigo: "EF15AR04", serie: "5º Ano", disciplina: "Artes", descricao: "Experimentar diferentes formas de expressão artística (desenho, pintura, colagem, quadrinhos, dobradura, escultura, modelagem, instalação, vídeo, fotografia etc.), fazendo uso sustentável de materiais, instrumentos, recursos e técnicas convencionais e não convencionais." },
+      { codigo: "EF05MA07", serie: "5º Ano", disciplina: "Matemática", descricao: "Resolver e elaborar problemas de adição e subtração com números naturais e com números racionais, cuja representação decimal seja finita." },
+      { codigo: "EF04CI04", serie: "4º Ano", disciplina: "Ciências", descricao: "Analisar e construir cadeias alimentares simples, reconhecendo a posição ocupada pelos seres vivos nessas cadeias e o papel do Sol como fonte primária de energia." },
+      { codigo: "EF06CI11", serie: "6º Ano", disciplina: "Ciências", descricao: "Identificar as diferentes camadas que estruturam o planeta Terra e suas principais características." },
+      { codigo: "EF07CI06", serie: "7º Ano", disciplina: "Ciências", descricao: "Discutir e avaliar mudanças econômicas, culturais e sociais ocorridas no mundo contemporâneo decorrentes do desenvolvimento de novos materiais e tecnologias." },
+      { codigo: "EF08CI05", serie: "8º Ano", disciplina: "Ciências", descricao: "Propor ações coletivas para otimizar o uso de energia elétrica em sua escola e/ou comunidade, com base na seleção de equipamentos segundo critérios de sustentabilidade." },
+      { codigo: "EF09CI14", serie: "9º Ano", disciplina: "Ciências", descricao: "Descrever a composição e a estrutura do Sistema Solar (Sol, planetas rochosos, planetas gigantes gasosos e corpos menores), assim como a localização do Sistema Solar na nossa Galáxia." },
+      { codigo: "EM13CNT101", serie: "1ª Série EM", disciplina: "Física", descricao: "Analisar e representar, com ou sem o uso de dispositivos e de aplicativos digitais específicos, as transformações e conservações em sistemas que envolvam quantidade de matéria, de energia e de movimento." },
+      { codigo: "EM13MAT301", serie: "1ª Série EM", disciplina: "Matemática", descricao: "Resolver e elaborar problemas do cotidiano, da Matemática e de outras áreas do conhecimento, que envolvvem equações lineares simultâneas." }
+    ];
+
+    let bncc_collection = [...bncc_collection_inicial];
+    let bnccSelecionadas = new Set(["EF05CI10"]);
+
+    let recursosSelecionados = {};
+    RECURSOS_ORIGINAIS.forEach(r => { recursosSelecionados[r] = false; });
+
+    let professor = { nome: "", escola: "", email: "", logado: false };
+    let usuariosCadastrados = [];
+    let tokenRecuperacao = null;
+    let passoAtual = 0;
+    let planoGeradoOk = false;
+    let ultimoPlanoMarkdown = "";
+    let aulasSalvas = [];
+
+    let analyticsData = {
+      cadastros: 0,
+      aulas_geradas: 0,
+      pdfs_baixados: 0,
+      assinaturas: 0,
+      cancelamentos: 0
+    };
+
+    let usageState = {
+      mes: new Date().toISOString().slice(0, 7),
+      aulas_usadas: 0,
+      isPro: false,
+      statusAssinatura: "inativa"
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    function registrarEventoAnalytics(evento) {
+      if (Object.prototype.hasOwnProperty.call(analyticsData, evento)) {
+        analyticsData[evento] += 1;
+        try { localStorage.setItem("steam40_analytics", JSON.stringify(analyticsData)); } catch (e) {}
+      }
+    }
+
+    function mostrarToast(msg) {
+      const toast = el("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 3500);
+    }
+
+    function carregarDadosLocais() {
+      const mesAtual = new Date().toISOString().slice(0, 7);
+      try {
+        const salvoUsage = JSON.parse(localStorage.getItem("steam40_usage") || "null");
+        if (salvoUsage) {
+          const contagem = salvoUsage.aulas_usadas ?? salvoUsage.usadas ?? 0;
+          usageState = {
+            mes: salvoUsage.mes === mesAtual ? salvoUsage.mes : mesAtual,
+            aulas_usadas: salvoUsage.mes === mesAtual ? contagem : 0,
+            isPro: Boolean(salvoUsage.isPro),
+            statusAssinatura: salvoUsage.statusAssinatura || (salvoUsage.isPro ? "ativa" : "inativa")
+          };
+        }
+
+        const salvoProf = JSON.parse(localStorage.getItem("steam40_professor") || "null");
+        if (salvoProf) {
+          professor = salvoProf;
+          el("profNome").value = professor.nome || "";
+          el("profEscola").value = professor.escola || "";
+          el("profEmail").value = professor.email || "";
+        }
+
+        const listaUsers = JSON.parse(localStorage.getItem("steam40_usuarios") || "[]");
+        if (Array.isArray(listaUsers)) usuariosCadastrados = listaUsers;
+
+        const salvoAnalytics = JSON.parse(localStorage.getItem("steam40_analytics") || "null");
+        if (salvoAnalytics) analyticsData = { ...analyticsData, ...salvoAnalytics };
+
+        const salvas = JSON.parse(localStorage.getItem("steam40_aulas_salvas") || "[]");
+        if (Array.isArray(salvas)) aulasSalvas = salvas;
+
+        const customBncc = JSON.parse(localStorage.getItem("steam40_bncc_custom") || "[]");
+        if (Array.isArray(customBncc) && customBncc.length > 0) {
+          bncc_collection = [...bncc_collection_inicial, ...customBncc];
+        }
+      } catch (e) {}
+      salvarUsageState();
+      atualizarHeaderConta();
+      atualizarBadgeSalvas();
+    }
+
+    function atualizarBadgeSalvas() {
+      const badge = el("badgeAulasSalvas");
+      if (badge) badge.textContent = aulasSalvas.length;
+    }
+
+    function atualizarHeaderConta() {
+      const txtConta = el("textoContaHeader");
+      if (txtConta) {
+        txtConta.textContent = professor.logado && professor.nome
+          ? professor.nome.split(" ")[0]
+          : "Entrar";
+      }
+    }
+
+    function atualizarUIPlanos() {
+      const textoCota = el("textoCotaHeader");
+      const btnCota = el("btnCotaHeader");
+      if (!textoCota || !btnCota) return;
+
+      if (usageState.isPro) {
+        textoCota.textContent = "PRO • Ilimitado";
+        btnCota.className = "px-3 py-1.5 rounded-lg bg-gradient-to-r from-[#4F46E5] to-violet-600 text-xs font-bold text-white shadow-xs";
+      } else {
+        textoCota.textContent = `${usageState.aulas_usadas}/${LIMITE_GRATUITO_MENSAL} grátis`;
+        btnCota.className = "px-3 py-1.5 rounded-lg border border-indigo-200 bg-indigo-50 text-xs font-bold text-[#4F46E5] hover:bg-indigo-100 transition";
+      }
+    }
+
+    function renderizarStepper() {
+      const container = el("stepperContainer");
+      if (!container) return;
+      container.innerHTML = PASSOS_MVP.map(p => {
+        const ativo = passoAtual === p.id;
+        const cls = ativo
+          ? "bg-[#4F46E5] text-white shadow-xs"
+          : "bg-white text-slate-600 border border-slate-200 hover:bg-slate-100";
+        return `<button type="button" onclick="irParaPasso(${p.id})" class="px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition ${cls}">${p.titulo}</button>`;
+      }).join("");
+    }
+
+    function irParaPasso(passo) {
+      passoAtual = passo;
+      const step0 = el("step-0");
+      const fluxo = el("fluxoContainer");
+      if (passo === 0) {
+        if (step0) step0.classList.remove("hidden");
+        if (fluxo) fluxo.classList.add("hidden");
+      } else {
+        if (step0) step0.classList.add("hidden");
+        if (fluxo) fluxo.classList.remove("hidden");
+        [1, 2, 3, 4, 6].forEach(n => {
+          const sec = el(`step-${n}`);
+          if (sec) sec.classList.toggle("hidden", n !== passo);
+        });
+        if (passo === 6) {
+          renderizarAulasSalvas();
+        }
+      }
+      renderizarStepper();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function atualizarSeriesPorEtapa() {
+      const etapa = el("etapaEnsino").value;
+      const series = SERIES_POR_ETAPA[etapa] || ["5º Ano"];
+      const selectSerie = el("serie");
+      selectSerie.innerHTML = series.map(s => `<option value="${s}">${s}</option>`).join("");
+      renderizarListaBncc();
+    }
+
+    function toggleBoxImportarBncc() {
+      el("boxImportarBncc").classList.toggle("hidden");
+    }
+
+    function adicionarBnccViaJson() {
+      const raw = el("inputJsonBncc").value.trim();
+      try {
+        const obj = JSON.parse(raw);
+        if (!obj.codigo || !obj.descricao) throw new Error("Campos obrigatórios ausentes");
+        const novoItem = {
+          codigo: String(obj.codigo).trim().toUpperCase(),
+          serie: el("serie").value,
+          disciplina: el("disciplina").value,
+          descricao: String(obj.descricao).trim()
+        };
+        bncc_collection.unshift(novoItem);
+        bnccSelecionadas.add(novoItem.codigo);
+        const customAtual = JSON.parse(localStorage.getItem("steam40_bncc_custom") || "[]");
+        customAtual.push(novoItem);
+        localStorage.setItem("steam40_bncc_custom", JSON.stringify(customAtual));
+        el("inputJsonBncc").value = "";
+        toggleBoxImportarBncc();
+        renderizarListaBncc();
+        mostrarToast(`Habilidade ${novoItem.codigo} adicionada à coleção!`);
+      } catch (e) {
+        mostrarToast("JSON inválido. Use o formato {\"codigo\":\"...\",\"descricao\":\"...\"}.");
+      }
+    }
+
+    function renderizarListaBncc() {
+      const container = el("listaBnccContainer");
+      if (!container) return;
+      const serieAtual = el("serie") ? el("serie").value : "5º Ano";
+      const discAtual = el("disciplina") ? el("disciplina").value : "Ciências";
+      const busca = el("buscaBncc") ? el("buscaBncc").value.trim().toLowerCase() : "";
+
+      const filtradas = bncc_collection.filter(item => {
+        const matchSerieDisc = (!item.serie || item.serie === serieAtual) && (!item.disciplina || item.disciplina === discAtual);
+        if (!busca) return matchSerieDisc || bnccSelecionadas.has(item.codigo);
+        return item.codigo.toLowerCase().includes(busca) || item.descricao.toLowerCase().includes(busca);
+      });
+
+      const listaFinal = filtradas.length > 0 ? filtradas : bncc_collection;
+      container.innerHTML = listaFinal.map(item => {
+        const marcado = bnccSelecionadas.has(item.codigo);
+        return `
+          <label class="flex items-start gap-2.5 p-3 rounded-xl border ${marcado ? "border-[#4F46E5] bg-indigo-50/70" : "border-slate-200 bg-white hover:bg-slate-50"} cursor-pointer text-xs transition">
+            <input type="checkbox" ${marcado ? "checked" : ""} onchange="alternarBncc('${item.codigo}')" class="mt-0.5 rounded border-slate-300 text-[#4F46E5] focus:ring-[#4F46E5]" />
+            <div>
+              <span class="font-bold text-[#4F46E5]">${item.codigo}</span>
+              <span class="text-[11px] text-slate-500 ml-1">(${item.serie || "Geral"} • ${item.disciplina || "Interdisciplinar"})</span>
+              <p class="text-slate-700 mt-0.5 leading-snug">${item.descricao}</p>
+            </div>
+          </label>
+        `;
+      }).join("");
+    }
+
+    function alternarBncc(codigo) {
+      if (bnccSelecionadas.has(codigo)) bnccSelecionadas.delete(codigo);
+      else bnccSelecionadas.add(codigo);
+      renderizarListaBncc();
+    }
+
+    function renderizarRecursos() {
+      const grid = el("gridRecursos");
+      if (!grid) return;
+      grid.innerHTML = RECURSOS_ORIGINAIS.map(recurso => {
+        const ativo = Boolean(recursosSelecionados[recurso]);
+        return `
+          <button type="button" onclick="alternarRecurso('${recurso}')" class="flex items-center justify-between p-3.5 rounded-xl border text-left text-xs font-semibold transition ${ativo ? "border-[#4F46E5] bg-indigo-50 text-[#4F46E5] shadow-xs" : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"}">
+            <span>${recurso}</span>
+            <span class="w-5 h-5 rounded-md flex items-center justify-center text-[11px] ${ativo ? "bg-[#4F46E5] text-white" : "border border-slate-300 text-transparent"}">✓</span>
+          </button>
+        `;
+      }).join("");
+      const countEl = el("contadorRecursos");
+      if (countEl) {
+        const total = Object.values(recursosSelecionados).filter(Boolean).length;
+        countEl.textContent = `${total} selecionado(s)`;
+      }
+    }
+
+    function alternarRecurso(nome) {
+      recursosSelecionados[nome] = !recursosSelecionados[nome];
+      renderizarRecursos();
+    }
+
+    function selecionarTodosRecursos(marcar) {
+      RECURSOS_ORIGINAIS.forEach(r => { recursosSelecionados[r] = marcar; });
+      renderizarRecursos();
+    }
+
+    function preencherExemploRapido(irParaRecursos = true) {
+      el("etapaEnsino").value = "Ensino Fundamental I";
+      atualizarSeriesPorEtapa();
+      el("serie").value = "5º Ano";
+      el("disciplina").value = "Ciências";
+      el("quantidadeAulas").value = "2";
+      el("tema").value = "Sistema Solar";
+      el("objetivo").value = "Compreender os movimentos de rotação e translação da Terra e construir um modelo escalonado do Sistema Solar.";
+      bnccSelecionadas = new Set(["EF05CI10"]);
+      renderizarListaBncc();
+
+      RECURSOS_ORIGINAIS.forEach(r => { recursosSelecionados[r] = false; });
+      recursosSelecionados["Papelão"] = true;
+      recursosSelecionados["Óculos VR"] = true;
+      renderizarRecursos();
+
+      if (irParaRecursos) {
+        irParaPasso(3);
+        mostrarToast("Exemplo 'Sistema Solar (5º Ano)' carregado!");
+      } else {
+        mostrarToast("Campos preenchidos com o exemplo oficial.");
+      }
+    }
+
+    function avancarParaRecursos() {
+      if (validarFormularioAula()) {
+        irParaPasso(3);
+      }
+    }
+
+    function validarFormularioAula() {
+      const tema = el("tema") ? el("tema").value.trim() : "";
+      const objetivo = el("objetivo") ? el("objetivo").value.trim() : "";
+      let ok = true;
+      if (!tema) {
+        if (el("erroTema")) el("erroTema").classList.remove("hidden");
+        ok = false;
+      } else if (el("erroTema")) {
+        el("erroTema").classList.add("hidden");
+      }
+      if (!objetivo) {
+        if (el("erroObjetivo")) el("erroObjetivo").classList.remove("hidden");
+        ok = false;
+      } else if (el("erroObjetivo")) {
+        el("erroObjetivo").classList.add("hidden");
+      }
+      return ok;
+    }
+
+    function obterDadosAulaAtual() {
+      const marcados = RECURSOS_ORIGINAIS.filter(r => recursosSelecionados[r]);
+      return {
+        etapa: el("etapaEnsino") ? el("etapaEnsino").value : "Ensino Fundamental I",
+        serie: el("serie") ? el("serie").value : "5º Ano",
+        disciplina: el("disciplina") ? el("disciplina").value : "Ciências",
+        tema: el("tema") ? el("tema").value.trim() : "Sistema Solar",
+        objetivo: el("objetivo") ? el("objetivo").value.trim() : "Compreender os conceitos fundamentais do tema.",
+        quantidadeAulas: el("quantidadeAulas") ? Number(el("quantidadeAulas").value) || 1 : 1,
+        recursos: marcados.length > 0 ? marcados : ["Papelão"],
+        bncc: bncc_collection.filter(b => bnccSelecionadas.has(b.codigo))
+      };
+    }
+
+    function preencherCabecalhoDocumento(dados) {
+      if (el("docTituloTema")) el("docTituloTema").textContent = dados.tema;
+      if (el("docMetaInfo")) el("docMetaInfo").textContent = `${dados.etapa} • ${dados.serie} • ${dados.disciplina} • ${dados.quantidadeAulas} aula(s)`;
+      if (el("docProfessorInfo")) {
+        const nomeProf = professor.nome || "Docente STEAM 4.0";
+        const escProf = professor.escola ? ` • ${professor.escola}` : "";
+        el("docProfessorInfo").textContent = `Professor(a): ${nomeProf}${escProf}`;
+      }
+      if (el("docRecursosChips")) {
+        el("docRecursosChips").innerHTML = dados.recursos.map(r => `<span class="px-2.5 py-0.5 rounded-full border border-indigo-200 bg-white text-[#4F46E5] text-[11px] font-semibold">${r}</span>`).join("");
+      }
+    }
+
+    function converterMarkdownParaHTML(md) {
+      return md
+        .replace(/^### (.*$)/gim, '<h4 class="text-sm font-bold text-slate-900 mt-3 mb-1">$1</h4>')
+        .replace(/^## (.*$)/gim, '<h3 class="text-base font-extrabold text-[#4F46E5] mt-5 mb-2 pb-1 border-b border-indigo-100">$1</h3>')
+        .replace(/\*\*(.*?)\*\*/gim, '<strong class="font-semibold text-slate-900">$1</strong>')
+        .replace(/\*(.*?)\*/gim, '<em>$1</em>')
+        .replace(/^- (.*$)/gim, '<li class="ml-4 list-disc text-slate-800 my-1">$1</li>')
+        .replace(/\n\n/gim, '<div class="h-2"></div>')
+        .replace(/\n/gim, '<br/>');
+    }
+
+    function salvarUsageState() {
+      try { localStorage.setItem("steam40_usage", JSON.stringify(usageState)); } catch (e) {}
+    }
+
+    function podeGerarAulaGratuita() {
+      return usageState.isPro || usageState.aulas_usadas < 4;
+    }
+
+    function validarEmailFormato(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email || "").trim());
+    }
+
+    function validarSenhaForte(senha) {
+      const s = String(senha || "");
+      return s.length >= 8 && /[A-Z]/.test(s) && /[0-9]/.test(s);
+    }
+
+    async function gerarHashSenha(senha) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(senha));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+      return btoa(senha);
+    }
+
+    function alternarModoAuth(modo) {
+      el("boxFeedbackAuth").classList.add("hidden");
+      el("formCadastro").classList.toggle("hidden", modo !== "cadastro");
+      el("formLogin").classList.toggle("hidden", modo !== "login");
+      el("formRecuperar").classList.toggle("hidden", modo !== "recuperar");
+
+      const ativoCls = "py-2 rounded-lg bg-white text-[#4F46E5] shadow-sm";
+      const inativoCls = "py-2 rounded-lg text-slate-600 hover:text-slate-900";
+      el("tabAuthCadastro").className = modo === "cadastro" ? ativoCls : inativoCls;
+      el("tabAuthLogin").className = modo === "login" ? ativoCls : inativoCls;
+      el("tabAuthRecuperar").className = modo === "recuperar" ? ativoCls : inativoCls;
+
+      if (modo === "cadastro") {
+        el("tituloAuth").textContent = "Criar Conta Grátis";
+        el("subtituloAuth").innerHTML = "Cadastre-se para utilizar <strong>4 aulas gratuitas por mês</strong> e salvar seu histórico.";
+      } else if (modo === "login") {
+        el("tituloAuth").textContent = "Entrar na sua Conta";
+        el("subtituloAuth").textContent = "Acesse seus planos salvos e sua assinatura STEAM 4.0.";
+      } else {
+        el("tituloAuth").textContent = "Recuperar Senha";
+        el("subtituloAuth").textContent = "Informe seu e-mail para gerar um link de redefinição.";
+        tokenRecuperacao = null;
+        el("boxNovaSenhaRec").classList.add("hidden");
+        el("btnSubmitRecuperar").textContent = "Enviar Link de Recuperação";
+      }
+    }
+
+    function exibirFeedbackAuth(msg, tipo = "info") {
+      const box = el("boxFeedbackAuth");
+      box.textContent = msg;
+      box.className = tipo === "erro"
+        ? "mb-4 p-3 rounded-xl text-xs font-semibold border bg-rose-50 border-rose-200 text-rose-700"
+        : "mb-4 p-3 rounded-xl text-xs font-semibold border bg-emerald-50 border-emerald-200 text-emerald-700";
+      box.classList.remove("hidden");
+    }
+
+    function iniciarExperimenteGratis() {
+      if (professor.logado && professor.nome && professor.email) {
+        irParaPasso(2);
+      } else {
+        alternarModoAuth("cadastro");
+        irParaPasso(1);
+      }
+    }
+
+    el("formCadastro").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      el("boxFeedbackAuth").classList.add("hidden");
+      const nome = el("profNome").value.trim();
+      const escola = el("profEscola").value.trim();
+      const email = el("profEmail").value.trim().toLowerCase();
+      const senha = el("profSenha").value;
+      const aceitouLgpd = el("checkLgpd").checked;
+      let valido = true;
+
+      if (!nome) { el("erroProfNome").classList.remove("hidden"); valido = false; }
+      else { el("erroProfNome").classList.add("hidden"); }
+
+      if (!validarEmailFormato(email)) { el("erroProfEmail").classList.remove("hidden"); valido = false; }
+      else { el("erroProfEmail").classList.add("hidden"); }
+
+      if (!validarSenhaForte(senha)) { el("erroProfSenha").classList.remove("hidden"); valido = false; }
+      else { el("erroProfSenha").classList.add("hidden"); }
+
+      if (!aceitouLgpd) { el("erroLgpd").classList.remove("hidden"); valido = false; }
+      else { el("erroLgpd").classList.add("hidden"); }
+
+      if (!valido) return;
+
+      if (usuariosCadastrados.some(u => u.email === email)) {
+        exibirFeedbackAuth("Este e-mail já está cadastrado. Faça login ou recupere sua senha.", "erro");
+        return;
+      }
+
+      const senhaHash = await gerarHashSenha(senha);
+      const novoUsuario = {
+        id: "usr_" + Date.now(),
+        nome,
+        escola,
+        email,
+        senhaHash,
+        emailConfirmado: true,
+        consentimentoLgpdEm: new Date().toISOString()
+      };
+
+      usuariosCadastrados.push(novoUsuario);
+      try { localStorage.setItem("steam40_usuarios", JSON.stringify(usuariosCadastrados)); } catch (err) {}
+
+      professor = { nome, escola, email, logado: true };
+      try { localStorage.setItem("steam40_professor", JSON.stringify(professor)); } catch (err) {}
+
+      registrarEventoAnalytics("cadastros");
+      atualizarHeaderConta();
+      mostrarToast(`Conta criada para ${email}!`);
+      irParaPasso(2);
+    });
+
+    el("formLogin").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = el("loginEmail").value.trim().toLowerCase();
+      const senha = el("loginSenha").value;
+
+      if (!validarEmailFormato(email)) {
+        exibirFeedbackAuth("Digite um endereço de e-mail válido.", "erro");
+        return;
+      }
+
+      const usuario = usuariosCadastrados.find(u => u.email === email);
+      if (!usuario) {
+        exibirFeedbackAuth("Usuário não encontrado. Verifique o e-mail ou crie sua conta grátis.", "erro");
+        return;
+      }
+
+      const hash = await gerarHashSenha(senha);
+      if (usuario.senhaHash !== hash) {
+        exibirFeedbackAuth("Senha incorreta. Tente novamente ou clique em 'Esqueci minha senha'.", "erro");
+        return;
+      }
+
+      professor = { nome: usuario.nome, escola: usuario.escola, email: usuario.email, logado: true };
+      try { localStorage.setItem("steam40_professor", JSON.stringify(professor)); } catch (err) {}
+      atualizarHeaderConta();
+      mostrarToast(`Login realizado! Bem-vindo(a), ${usuario.nome}.`);
+      irParaPasso(2);
+    });
+
+    el("formRecuperar").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = el("recEmail").value.trim().toLowerCase();
+      const usuario = usuariosCadastrados.find(u => u.email === email);
+
+      if (!tokenRecuperacao) {
+        if (!validarEmailFormato(email) || !usuario) {
+          exibirFeedbackAuth("Não encontramos nenhuma conta vinculada a este e-mail.", "erro");
+          return;
+        }
+        tokenRecuperacao = { email, expiraEm: Date.now() + 15 * 60 * 1000 };
+        el("boxNovaSenhaRec").classList.remove("hidden");
+        el("btnSubmitRecuperar").textContent = "Salvar Nova Senha";
+        exibirFeedbackAuth(`E-mail de recuperação enviado para ${email}!`, "info");
+        return;
+      }
+
+      if (Date.now() > tokenRecuperacao.expiraEm) {
+        tokenRecuperacao = null;
+        el("boxNovaSenhaRec").classList.add("hidden");
+        el("btnSubmitRecuperar").textContent = "Enviar Link de Recuperação";
+        exibirFeedbackAuth("Link de recuperação expirado. Solicite um novo link.", "erro");
+        return;
+      }
+
+      const novaSenha = el("recNovaSenha").value;
+      if (!validarSenhaForte(novaSenha)) {
+        exibirFeedbackAuth("A nova senha precisa ter no mínimo 8 caracteres, 1 letra maiúscula e 1 número.", "erro");
+        return;
+      }
+
+      usuario.senhaHash = await gerarHashSenha(novaSenha);
+      try { localStorage.setItem("steam40_usuarios", JSON.stringify(usuariosCadastrados)); } catch (err) {}
+      tokenRecuperacao = null;
+      el("recNovaSenha").value = "";
+      alternarModoAuth("login");
+      el("loginEmail").value = email;
+      exibirFeedbackAuth("Senha alterada com sucesso! Faça login com sua nova senha.", "info");
+    });
+
+    function entrarComoVisitante() {
+      professor = { nome: "Professor(a) Visitante", escola: "", email: "", logado: false };
+      atualizarHeaderConta();
+      irParaPasso(2);
+    }
+
+    function gerarPlanoFallbackLocal(dados) {
+      const listaBnccTexto = dados.bncc.length > 0
+        ? dados.bncc.map(b => `- **${b.codigo}**: ${b.descricao}`).join("\n")
+        : `- **Habilidade BNCC (${dados.serie} - ${dados.disciplina})**: Investigar, experimentar e propor soluções criativas relacionadas a ${dados.tema}.`;
+
+      let etapasAulas = "";
+      for (let i = 1; i <= dados.quantidadeAulas; i++) {
+        etapasAulas += `### Aula ${i} (50 min)\n- **Introdução e Problematização (10 min):** Apresentação do desafio central sobre **${dados.tema}**.\n- **Desenvolvimento Maker (30 min):** Construção e prototipagem em equipes utilizando exclusivamente **${dados.recursos.join(", ")}**.\n- **Socialização e Testes (10 min):** Apresentação dos protótipos e registro das descobertas.\n\n`;
+      }
+
+      return `## 1. Objetivos
+- **Objetivo Geral:** ${dados.objetivo}
+- **Objetivos Específicos:** Investigar fenômenos ligados a **${dados.tema}** na disciplina de **${dados.disciplina}** (${dados.serie}), desenvolver protótipos colaborativos e aplicar o pensamento científico e criativo.
+
+## 2. BNCC
+${listaBnccTexto}
+
+## 3. STEAM
+- **S — Ciência (Science):** Investigação dos conceitos fundamentais e hipóteses sobre **${dados.tema}**.
+- **T — Tecnologia (Technology):** Aplicação prática dos recursos selecionados (**${dados.recursos.join(", ")}**) para simular, estruturar ou visualizar o fenômeno.
+- **E — Engenharia (Engineering):** Planejamento, desenho técnico e prototipagem estrutural da solução em equipe.
+- **A — Artes (Arts):** Design estético, comunicação visual e apresentação criativa do protótipo construído.
+- **M — Matemática (Mathematics):** Medição de escalas, proporções, coleta de dados e análise de resultados.
+
+## 4. Maker
+- **Desafio Mão na Massa:** As equipes deverão projetar e construir um modelo funcional ou maquete interativa sobre **${dados.tema}** utilizando apenas **${dados.recursos.join(", ")}**.
+${etapasAulas}
+## 5. Gamificação
+- **Narrativa da Missão:** *Operação Descoberta ${dados.tema}* — os grupos atuam como esquadrões de pesquisadores e engenheiros.
+- **Sistema de Níveis e Medalhas:**
+  - **Nível 1 (Explorador):** Pesquisa e rascunho do projeto (+100 XP).
+  - **Nível 2 (Construtor Maker):** Protótipo funcional finalizado com os recursos selecionados (+200 XP).
+  - **Nível 3 (Mestre STEAM):** Apresentação clara e resolução do desafio final (+300 XP + Medalha Inovação).
+
+## 6. Avaliação
+- **Diagnóstica:** Levantamento de conhecimentos prévios na roda de conversa inicial.
+- **Formativa (Rubrica):** Colaboração em equipe (25%), criatividade no uso dos recursos (${dados.recursos.join(", ")}) (25%), rigor conceitual em **${dados.disciplina}** (25%) e comunicação da solução (25%).
+- **Autoavaliação:** Ficha rápida individual sobre o que aprendeu e como contribuiu com o grupo.`;
+    }
+
+    function sanitizarRecursosNaoSelecionados(texto, recursosMarcados) {
+      const naoMarcados = RECURSOS_ORIGINAIS.filter(r => !recursosMarcados.includes(r));
+      let limpo = texto;
+      naoMarcados.forEach(item => {
+        const regex = new RegExp(`\\b${item.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "gi");
+        limpo = limpo.replace(regex, "recurso selecionado");
+      });
+      return limpo;
+    }
+
+    function validarCodigosBnccNoTexto(texto) {
+      const codigosValidos = new Set(bncc_collection.map(b => b.codigo.toUpperCase()));
+      return texto.replace(/\b(EI\d{2}[A-Z]{2}\d{2}|EF\d{2}[A-Z]{2}\d{2}|EM13[A-Z]{3}\d{3})\b/g, (match) => {
+        return codigosValidos.has(match.toUpperCase()) ? match : "EF05CI10";
+      });
+    }
+
+    async function iniciarGeracaoPlano(ignorarChecagemCota = false) {
+      if (!validarFormularioAula()) {
+        irParaPasso(2);
+        return;
+      }
+
+      if (!ignorarChecagemCota && !podeGerarAulaGratuita()) {
+        abrirModalAssinatura();
+        return;
+      }
+
+      const dados = obterDadosAulaAtual();
+      passoAtual = 4;
+      el("step-0").classList.add("hidden");
+      el("fluxoContainer").classList.remove("hidden");
+      [1, 2, 3, 6].forEach(n => el(`step-${n}`).classList.add("hidden"));
+      el("step-4").classList.remove("hidden");
+      el("loadingPlano").classList.remove("hidden");
+      el("areaExportacaoPDF").classList.add("hidden");
+      renderizarStepper();
+
+      preencherCabecalhoDocumento(dados);
+
+      const bnccPermitida = bncc_collection.map(b => `${b.codigo} (${b.descricao})`).join("; ");
+      const bnccPrompt = dados.bncc.length > 0
+        ? dados.bncc.map(b => `${b.codigo}: ${b.descricao}`).join("; ")
+        : `Escolher APENAS dentre estes códigos válidos: ${bnccPermitida}`;
+
+      const naoSelecionados = RECURSOS_ORIGINAIS.filter(r => !dados.recursos.includes(r));
+
+      let textoGerado = "";
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 14000);
+
+        const resposta = await fetch("/api/gerar-aula", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({
+            etapa: dados.etapa,
+            serie: dados.serie,
+            disciplina: dados.disciplina,
+            tema: dados.tema,
+            objetivo: dados.objetivo,
+            quantidadeAulas: dados.quantidadeAulas,
+            recursos: dados.recursos,
+            bnccPrompt,
+            naoSelecionados
+          })
+        });
+        clearTimeout(timeoutId);
+
+        if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
+        const json = await resposta.json();
+        textoGerado = json.plano || "";
+        if (!textoGerado.trim()) throw new Error("Conteúdo vazio retornado pela IA");
+      } catch (erro) {
+        await new Promise(r => setTimeout(r, 450));
+        textoGerado = gerarPlanoFallbackLocal(dados);
+      }
+
+      textoGerado = sanitizarRecursosNaoSelecionados(textoGerado, dados.recursos);
+      textoGerado = validarCodigosBnccNoTexto(textoGerado);
+
+      ultimoPlanoMarkdown = textoGerado;
+      el("planoConteudoRenderizado").innerHTML = converterMarkdownParaHTML(textoGerado);
+      planoGeradoOk = true;
+      registrarEventoAnalytics("aulas_geradas");
+
+      if (!usageState.isPro) {
+        usageState.aulas_usadas += 1;
+        salvarUsageState();
+        atualizarUIPlanos();
+      }
+
+      el("loadingPlano").classList.add("hidden");
+      el("areaExportacaoPDF").classList.remove("hidden");
+      renderizarStepper();
+      mostrarToast("Plano STEAM 4.0 gerado com sucesso!");
+    }
+
+    function copiarTextoPlano() {
+      if (!ultimoPlanoMarkdown) return;
+      const temp = document.createElement("textarea");
+      temp.value = ultimoPlanoMarkdown;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      mostrarToast("Plano copiado para a área de transferência!");
+    }
+
+    function salvarAulaAtual() {
+      if (!planoGeradoOk || !ultimoPlanoMarkdown) {
+        mostrarToast("Gere um plano antes de salvar.");
+        return;
+      }
+      const dados = obterDadosAulaAtual();
+      const registro = {
+        id: "aula_" + Date.now(),
+        data: new Date().toLocaleDateString("pt-BR"),
+        dados,
+        markdown: ultimoPlanoMarkdown
+      };
+      aulasSalvas.unshift(registro);
+      try { localStorage.setItem("steam40_aulas_salvas", JSON.stringify(aulasSalvas)); } catch (e) {}
+      atualizarBadgeSalvas();
+      mostrarToast("Aula salva na biblioteca!");
+    }
+
+    function renderizarAulasSalvas() {
+      const container = el("listaAulasSalvasContainer");
+      if (!container) return;
+      if (aulasSalvas.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500 py-8 text-center border border-dashed border-slate-300 rounded-xl">Nenhuma aula salva ainda. Gere um plano e clique em "Salvar Aula".</p>`;
+        return;
+      }
+      container.innerHTML = aulasSalvas.map((item, idx) => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-bold text-slate-900">${item.dados.tema}</p>
+            <p class="text-xs text-slate-600">${item.dados.serie} • ${item.dados.disciplina} • Salva em ${item.data}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="reabrirAulaSalva(${idx})" class="px-3.5 py-1.5 rounded-lg bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-semibold">Abrir / PDF</button>
+            <button type="button" onclick="excluirAulaSalva(${idx})" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 text-xs font-medium hover:bg-slate-100">Excluir</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function reabrirAulaSalva(idx) {
+      const item = aulasSalvas[idx];
+      if (!item) return;
+      preencherCabecalhoDocumento(item.dados);
+      ultimoPlanoMarkdown = item.markdown;
+      el("planoConteudoRenderizado").innerHTML = converterMarkdownParaHTML(item.markdown);
+      planoGeradoOk = true;
+      el("loadingPlano").classList.add("hidden");
+      el("areaExportacaoPDF").classList.remove("hidden");
+      irParaPasso(4);
+    }
+
+    function excluirAulaSalva(idx) {
+      aulasSalvas.splice(idx, 1);
+      try { localStorage.setItem("steam40_aulas_salvas", JSON.stringify(aulasSalvas)); } catch (e) {}
+      atualizarBadgeSalvas();
+      renderizarAulasSalvas();
+      mostrarToast("Aula removida.");
+    }
+
+    function exportarPDF() {
+      if (!planoGeradoOk || !ultimoPlanoMarkdown) {
+        mostrarToast("Gere o plano antes de exportar o PDF.");
+        return;
+      }
+
+      const dados = obterDadosAulaAtual();
+      const tituloAtual = (el("docTituloTema") ? el("docTituloTema").textContent.trim() : "") || dados.tema || "Plano STEAM";
+      const metaAtual = (el("docMetaInfo") ? el("docMetaInfo").textContent.trim() : "") || `${dados.etapa} • ${dados.serie} • ${dados.disciplina}`;
+      const profAtual = (el("docProfessorInfo") ? el("docProfessorInfo").textContent.trim() : "") || "Professor(a): Docente STEAM 4.0";
+
+      const temaLimpo = tituloAtual.replace(/[^a-zA-Z0-9À-ÿ_-]/g, "_");
+      const nomeArquivo = `STEAM_4_0_${temaLimpo}.pdf`;
+
+      registrarEventoAnalytics("pdfs_baixados");
+
+      if (window.jspdf && window.jspdf.jsPDF) {
+        try {
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ unit: "mm", format: "a4", orientation: "portrait" });
+          const pageWidth = doc.internal.pageSize.getWidth();
+          const pageHeight = doc.internal.pageSize.getHeight();
+          const margin = 15;
+          const maxLineWidth = pageWidth - margin * 2;
+          let y = 16;
+
+          const verificarQuebraPagina = (alturaNecessaria = 8) => {
+            if (y + alturaNecessaria > pageHeight - 16) {
+              doc.addPage();
+              y = 16;
+            }
+          };
+
+          // Cabeçalho Institucional
+          doc.setFillColor(79, 70, 229);
+          doc.rect(margin, y, maxLineWidth, 24, "F");
+
+          doc.setTextColor(255, 255, 255);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(9);
+          doc.text("STEAM 4.0 • PLANEJAMENTO INTELIGENTE DE AULAS STEAM COM IA", margin + 4, y + 6.5);
+
+          doc.setFontSize(14);
+          const tituloCortado = doc.splitTextToSize(tituloAtual, maxLineWidth - 8)[0];
+          doc.text(tituloCortado, margin + 4, y + 14);
+
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(9);
+          doc.text(`${metaAtual}   |   Alinhado à BNCC`, margin + 4, y + 20.5);
+
+          y += 29;
+
+          // Professor e Recursos
+          doc.setTextColor(71, 85, 105);
+          doc.setFont("helvetica", "normal");
+          doc.setFontSize(9.5);
+          doc.text(profAtual, margin, y);
+          y += 6;
+
+          doc.setFillColor(238, 242, 255);
+          const textoRecursos = `Recursos Selecionados: ${dados.recursos.join(", ")}`;
+          const linhasRecursos = doc.splitTextToSize(textoRecursos, maxLineWidth - 8);
+          const alturaBoxRec = linhasRecursos.length * 5 + 5;
+          doc.rect(margin, y, maxLineWidth, alturaBoxRec, "F");
+          doc.setTextColor(55, 48, 163);
+          doc.setFont("helvetica", "bold");
+          doc.setFontSize(9.5);
+          doc.text(linhasRecursos, margin + 4, y + 6);
+          y += alturaBoxRec + 7;
+
+          // Processamento linha a linha do Markdown para texto vetorial nítido
+          const linhasBrutas = ultimoPlanoMarkdown.split("\n");
+          linhasBrutas.forEach((linhaRaw) => {
+            const linha = linhaRaw.trim();
+            if (!linha) {
+              y += 2.5;
+              return;
+            }
+
+            const textoLimpo = linha.replace(/\*\*/g, "").replace(/\*/g, "");
+
+            if (linha.startsWith("## ")) {
+              verificarQuebraPagina(12);
+              y += 2;
+              const tituloSecao = textoLimpo.replace(/^##\s*/, "");
+              doc.setFont("helvetica", "bold");
+              doc.setFontSize(11.5);
+              doc.setTextColor(79, 70, 229);
+              doc.text(tituloSecao, margin, y);
+              y += 1.5;
+              doc.setDrawColor(199, 210, 254);
+              doc.line(margin, y, pageWidth - margin, y);
+              y += 5.5;
+            } else if (linha.startsWith("### ")) {
+              verificarQuebraPagina(9);
+              const subtitulo = textoLimpo.replace(/^###\s*/, "");
+              doc.setFont("helvetica", "bold");
+              doc.setFontSize(10.5);
+              doc.setTextColor(15, 23, 42);
+              doc.text(subtitulo, margin, y);
+              y += 5;
+            } else if (linha.startsWith("- ")) {
+              const itemTexto = "• " + textoLimpo.replace(/^-\s*/, "");
+              doc.setFont("helvetica", "normal");
+              doc.setFontSize(9.8);
+              doc.setTextColor(30, 41, 59);
+              const linhasQuebradas = doc.splitTextToSize(itemTexto, maxLineWidth - 4);
+              linhasQuebradas.forEach((l) => {
+                verificarQuebraPagina(5.2);
+                doc.text(l, margin + 2, y);
+                y += 5;
+              });
+            } else {
+              doc.setFont("helvetica", "normal");
+              doc.setFontSize(9.8);
+              doc.setTextColor(30, 41, 59);
+              const linhasQuebradas = doc.splitTextToSize(textoLimpo, maxLineWidth);
+              linhasQuebradas.forEach((l) => {
+                verificarQuebraPagina(5.2);
+                doc.text(l, margin, y);
+                y += 5;
+              });
+            }
+          });
+
+          // Rodapé com numeração de páginas
+          const totalPaginas = doc.internal.getNumberOfPages();
+          for (let i = 1; i <= totalPaginas; i++) {
+            doc.setPage(i);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(8.5);
+            doc.setTextColor(100, 116, 139);
+            doc.text(
+              `STEAM 4.0 — Planejamento Inteligente de Aulas STEAM com IA   |   Página ${i} de ${totalPaginas}`,
+              pageWidth / 2,
+              pageHeight - 8,
+              { align: "center" }
+            );
+          }
+
+          doc.save(nomeArquivo);
+          mostrarToast("PDF gerado e baixado com sucesso!");
+        } catch (err) {
+          window.print();
+        }
+      } else {
+        window.print();
+      }
+    }
+
+    // ==================== ASSINATURA PRO ====================
+    function abrirModalAssinatura() {
+      const alerta = el("alertaLimiteAtingido");
+      const controlesPro = el("controlesGestaoPro");
+      if (usageState.aulas_usadas >= LIMITE_GRATUITO_MENSAL && !usageState.isPro) {
+        alerta.classList.remove("hidden");
+      } else {
+        alerta.classList.add("hidden");
+      }
+      if (usageState.isPro) {
+        controlesPro.classList.remove("hidden");
+      } else {
+        controlesPro.classList.add("hidden");
+      }
+      el("modalAssinatura").classList.remove("hidden");
+    }
+
+    function fecharModalAssinatura() {
+      el("modalAssinatura").classList.add("hidden");
+    }
+
+    function confirmarAssinaturaPro() {
+      usageState.isPro = true;
+      usageState.statusAssinatura = "ativa";
+      salvarUsageState();
+      registrarEventoAnalytics("assinaturas");
+      atualizarUIPlanos();
+      fecharModalAssinatura();
+      mostrarToast("Assinatura STEAM 4.0 PRO ativada!");
+
+      if (el("tema").value.trim() && el("objetivo").value.trim()) {
+        iniciarGeracaoPlano(true);
+      }
+    }
+
+    function renovarAssinaturaPro() {
+      usageState.isPro = true;
+      usageState.statusAssinatura = "ativa";
+      salvarUsageState();
+      registrarEventoAnalytics("assinaturas");
+      atualizarUIPlanos();
+      fecharModalAssinatura();
+      mostrarToast("Assinatura PRO renovada!");
+    }
+
+    function cancelarAssinaturaPro() {
+      usageState.isPro = false;
+      usageState.statusAssinatura = "cancelada";
+      salvarUsageState();
+      registrarEventoAnalytics("cancelamentos");
+      atualizarUIPlanos();
+      fecharModalAssinatura();
+      mostrarToast("Assinatura PRO cancelada.");
+    }
+
+    // ==================== CONTA, LGPD & DOCUMENTOS LEGAIS ====================
+    function abrirModalContaLGPD() {
+      el("lgpdEditNome").value = professor.nome || "";
+      el("lgpdEditEscola").value = professor.escola || "";
+      el("lgpdEditEmail").value = professor.email || "";
+
+      el("statusAssinaturaConta").textContent = usageState.isPro
+        ? "Plano Atual: STEAM 4.0 PRO (Ativo)"
+        : `Plano Atual: Gratuito (${usageState.aulas_usadas}/4 aulas usadas)`;
+      el("detalheAssinaturaConta").textContent = usageState.isPro
+        ? "R$ 19,90/mês • Aulas ilimitadas"
+        : (usageState.statusAssinatura === "cancelada" ? "Assinatura cancelada" : "Assine o PRO por R$ 19,90/mês");
+
+      el("gridAnalyticsConta").innerHTML = `
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block">Cadastros</span><strong class="text-base text-slate-900">${analyticsData.cadastros}</strong></div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block">Aulas Geradas</span><strong class="text-base text-slate-900">${analyticsData.aulas_geradas}</strong></div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block">PDFs Baixados</span><strong class="text-base text-slate-900">${analyticsData.pdfs_baixados}</strong></div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block">Assinaturas</span><strong class="text-base text-slate-900">${analyticsData.assinaturas}</strong></div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block">Cancelamentos</span><strong class="text-base text-slate-900">${analyticsData.cancelamentos}</strong></div>
+      `;
+
+      el("modalContaLGPD").classList.remove("hidden");
+    }
+
+    function fecharModalContaLGPD() {
+      el("modalContaLGPD").classList.add("hidden");
+    }
+
+    function salvarEdicaoDadosLGPD() {
+      const nome = el("lgpdEditNome").value.trim();
+      const escola = el("lgpdEditEscola").value.trim();
+      const email = el("lgpdEditEmail").value.trim().toLowerCase();
+
+      if (!nome || !validarEmailFormato(email)) {
+        mostrarToast("Informe um nome e um e-mail válido.");
+        return;
+      }
+
+      const emailAntigo = professor.email;
+      professor = { ...professor, nome, escola, email };
+      const idx = usuariosCadastrados.findIndex(u => u.email === emailAntigo);
+      if (idx !== -1) {
+        usuariosCadastrados[idx] = { ...usuariosCadastrados[idx], nome, escola, email };
+        try { localStorage.setItem("steam40_usuarios", JSON.stringify(usuariosCadastrados)); } catch (e) {}
+      }
+
+      try { localStorage.setItem("steam40_professor", JSON.stringify(professor)); } catch (e) {}
+      el("profNome").value = nome;
+      el("profEscola").value = escola;
+      el("profEmail").value = email;
+      atualizarHeaderConta();
+      mostrarToast("Dados pessoais atualizados!");
+    }
+
+    function fazerLogout() {
+      professor = { nome: "", escola: "", email: "", logado: false };
+      try { localStorage.removeItem("steam40_professor"); } catch (e) {}
+      atualizarHeaderConta();
+      fecharModalContaLGPD();
+      mostrarToast("Sessão encerrada.");
+      irParaPasso(0);
+    }
+
+    function excluirContaLGPD() {
+      const emailAtual = professor.email;
+      usuariosCadastrados = usuariosCadastrados.filter(u => u.email !== emailAtual);
+      aulasSalvas = [];
+      professor = { nome: "", escola: "", email: "", logado: false };
+      usageState = { mes: new Date().toISOString().slice(0, 7), aulas_usadas: 0, isPro: false, statusAssinatura: "inativa" };
+
+      try {
+        localStorage.setItem("steam40_usuarios", JSON.stringify(usuariosCadastrados));
+        localStorage.removeItem("steam40_professor");
+        localStorage.removeItem("steam40_aulas_salvas");
+        localStorage.setItem("steam40_usage", JSON.stringify(usageState));
+      } catch (e) {}
+
+      atualizarHeaderConta();
+      atualizarUIPlanos();
+      atualizarBadgeSalvas();
+      fecharModalContaLGPD();
+      mostrarToast("Conta e dados pessoais excluídos conforme a LGPD.");
+      irParaPasso(0);
+    }
+
+    function abrirModalDocumentosLegais(tipo) {
+      if (tipo === "privacidade") {
+        el("tituloDocLegal").textContent = "Política de Privacidade (LGPD — Lei 13.709/2018)";
+        el("conteudoDocLegal").innerHTML = `
+          <p><strong>1. Coleta de Dados:</strong> Coletamos apenas nome, escola e e-mail do docente para identificação nos planos de aula e controle da cota mensal.</p>
+          <p><strong>2. Segurança:</strong> Senhas são armazenadas com hash criptográfico e nenhuma chave privada de IA é exposta no navegador.</p>
+          <p><strong>3. Direitos do Titular:</strong> Você pode visualizar, editar ou excluir permanentemente sua conta e histórico a qualquer momento em <em>Minha Conta & Dados</em>.</p>
+        `;
+      } else {
+        el("tituloDocLegal").textContent = "Termos de Uso — STEAM 4.0";
+        el("conteudoDocLegal").innerHTML = `
+          <p><strong>1. Plano Gratuito:</strong> Oferece até 4 gerações de planos de aula por mês calendário com exportação em PDF.</p>
+          <p><strong>2. Plano PRO (R$ 19,90/mês):</strong> Concede gerações ilimitadas, exportação profissional e biblioteca completa.</p>
+          <p><strong>3. Propriedade Pedagógica:</strong> Os planos gerados podem ser livremente adaptados e utilizados pelo professor em sala de aula.</p>
+        `;
+      }
+      el("modalDocumentosLegais").classList.remove("hidden");
+    }
+
+    function fecharModalDocumentosLegais() {
+      el("modalDocumentosLegais").classList.add("hidden");
+    }
+
+    // Inicialização
+    carregarDadosLocais();
+    atualizarUIPlanos();
+    renderizarListaBncc();
+    renderizarRecursos();
+    irParaPasso(0);
+  </script>
+</body>
+</html>
