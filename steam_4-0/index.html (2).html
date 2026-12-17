@@ -1,9 +1,636 @@
-<!-- ... existing code ... -->
-        <!-- Lista Exclusiva de Feedbacks -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STEAM 4.0 — Planejamento Inteligente de Aulas STEAM com IA</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonte Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- jsPDF para exportação vetorial A4 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #F5F7FB; }
+    .fade-in { animation: fadeIn 0.25s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 999px; }
+  </style>
+</head>
+<body class="text-slate-900 min-h-screen flex flex-col">
+
+  <!-- ========================================================= -->
+  <!-- CABEÇALHO SUPERIOR FIXO                                   -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Logo -->
+      <button type="button" onclick="irParaEtapa('home')" class="flex items-center gap-2.5 text-left">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#4F46E5] to-violet-600 text-white flex items-center justify-center shadow-sm font-black text-lg">
+          S4
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-extrabold text-slate-900 text-base tracking-tight">STEAM 4.0</span>
+            <span class="px-1.5 py-0.5 text-[10px] font-bold rounded bg-indigo-100 text-[#4F46E5]">IA</span>
+          </div>
+          <p class="text-[11px] text-slate-500 hidden sm:block">Planejamento Inteligente de Aulas STEAM</p>
+        </div>
+      </button>
+
+      <!-- Ações do Cabeçalho -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="irParaEtapa('home')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200">
+          Início
+        </button>
+        <button type="button" onclick="irParaEtapa('salvas')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-slate-100 border border-slate-200 flex items-center gap-1.5">
+          Aulas Salvas <span id="badgeQtdSalvas" class="px-1.5 py-0.2 rounded-full bg-indigo-100 text-[#4F46E5] text-[10px] font-bold">0</span>
+        </button>
+        <button type="button" onclick="abrirModalFeedback()" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200">
+          💬 Feedback
+        </button>
+        <button type="button" id="btnStatusPlano" onclick="abrirModalAssinatura()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#EEF2FF] text-[#4F46E5] border border-indigo-200 hover:bg-indigo-100">
+          0/4 grátis
+        </button>
+        <button type="button" id="btnContaHeader" onclick="acaoBotaoConta()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white hover:bg-slate-800">
+          Entrar
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegação Rápida por Etapas -->
+    <div class="max-w-6xl mx-auto px-4 pb-2.5 overflow-x-auto">
+      <div class="flex items-center gap-1.5 min-w-max">
+        <button type="button" data-nav="home" onclick="irParaEtapa('home')" class="nav-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition">1. Home</button>
+        <button type="button" data-nav="auth" onclick="irParaEtapa('auth')" class="nav-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition">2. Conta</button>
+        <button type="button" data-nav="aula" onclick="irParaEtapa('aula')" class="nav-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition">3. Aula &amp; BNCC</button>
+        <button type="button" data-nav="recursos" onclick="irParaEtapa('recursos')" class="nav-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition">4. Recursos</button>
+        <button type="button" data-nav="plano" onclick="irParaEtapa('plano')" class="nav-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition">5. Plano / PDF</button>
+        <button type="button" data-nav="salvas" onclick="irParaEtapa('salvas')" class="nav-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition">6. Salvas</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- CONTEÚDO PRINCIPAL                                        -->
+  <!-- ========================================================= -->
+  <main class="flex-1 w-full">
+
+    <!-- ==================== ETAPA 1: HOME ==================== -->
+    <section id="sec-home" class="fade-in">
+      <!-- Hero Banner -->
+      <div class="bg-gradient-to-br from-[#4F46E5] via-indigo-600 to-violet-700 text-white">
+        <div class="max-w-5xl mx-auto px-4 py-14 sm:py-20 text-center space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-semibold">
+            ✨ Educação Infantil ao Ensino Médio • Alinhado à BNCC
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+            Crie aulas STEAM dinâmicas<br class="hidden sm:inline" /> em menos de 2 minutos
+          </h1>
+          <p class="text-indigo-100 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed">
+            Aulas com gancho de 60 segundos, gamificação, sugestões de sites/jogos, material pronto para imprimir e alinhamento real à BNCC usando os materiais que você tem na sala.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button type="button" onclick="irParaEtapa('aula')" class="px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-sm shadow-lg transition">
+              GERAR PRIMEIRA AULA GRÁTIS
+            </button>
+            <button type="button" onclick="carregarExemploRapido('rochas')" class="px-5 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-sm transition">
+              Testar Exemplo (Rochas + Minecraft)
+            </button>
+          </div>
+          <p class="text-xs text-indigo-200 font-medium">
+            4 aulas gratuitas por mês • Sem cartão de crédito • Acesso imediato sem cadastro obrigatório
+          </p>
+        </div>
+      </div>
+
+      <!-- Chips -->
+      <div class="max-w-5xl mx-auto px-4 pt-8 pb-4 flex flex-wrap items-center justify-center gap-2">
+        <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">📘 BNCC Filtrada</span>
+        <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">⚡ Gancho 60s</span>
+        <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">🏆 Gamificação</span>
+        <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">⛏️ Minecraft Education</span>
+        <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">🎲 Jogos &amp; Wordwall</span>
+        <span class="px-3 py-1 rounded-full bg-white border border-slate-200 text-xs font-semibold text-slate-700 shadow-sm">✂️ Material Pronto</span>
+      </div>
+
+      <!-- Card Exemplo -->
+      <div class="max-w-4xl mx-auto px-4 py-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-extrabold text-lg text-slate-900">📚 Exemplo de Aula Gerada</h2>
+            <span class="px-3 py-1 rounded-full bg-[#EEF2FF] text-[#4F46E5] text-xs font-bold">1º Ano • Alfabetização &amp; Rochas</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-[11px] font-bold text-slate-500 uppercase">Tema &amp; BNCC</span>
+              <p class="font-bold text-slate-900 mt-0.5">Rochas e Minerais • <span class="text-[#4F46E5]">EF06CI12</span></p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span class="text-[11px] font-bold text-slate-500 uppercase">Recurso Informado</span>
+              <p class="font-bold text-slate-900 mt-0.5">Computadores + Minecraft Education</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="carregarExemploRapido('alfabetizacao')" class="px-4 py-2 rounded-xl bg-[#EEF2FF] text-[#4F46E5] font-bold text-xs hover:bg-indigo-100">
+              Ver Exemplo: Alfabetização (Cartas + Jogos)
+            </button>
+            <button type="button" onclick="carregarExemploRapido('sistema_solar')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs hover:bg-slate-200">
+              Ver Exemplo: Sistema Solar (5º Ano)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Benefícios -->
+      <div class="max-w-5xl mx-auto px-4 py-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+          <div class="text-2xl">⏱️</div>
+          <h3 class="font-bold text-slate-900">Economize Horas</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Saia do papel em branco e receba o roteiro cronometrado pronto em segundos.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+          <div class="text-2xl">🎯</div>
+          <h3 class="font-bold text-slate-900">Atenção dos Alunos</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Gancho de 60 segundos e micro-missões para prender crianças e jovens.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+          <div class="text-2xl">📘</div>
+          <h3 class="font-bold text-slate-900">BNCC Explicada</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Habilidades filtradas pela sua turma mostrando exatamente o que está sendo trabalhado.</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm space-y-2">
+          <div class="text-2xl">🖨️</div>
+          <h3 class="font-bold text-slate-900">Material &amp; PDF A4</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Receba cartões, baralho silábico, fichas e exporte PDF profissional limpo.</p>
+        </div>
+      </div>
+
+      <!-- Planos -->
+      <div class="max-w-4xl mx-auto px-4 py-10">
+        <div class="text-center mb-8 space-y-1">
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Planos Simples para Professores</h2>
+          <p class="text-sm text-slate-600">Comece de graça e faça upgrade para o Plano Anual quando quiser aulas ilimitadas.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Gratuito -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex flex-col justify-between space-y-5">
+            <div class="space-y-3">
+              <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">GRATUITO</span>
+              <div>
+                <span class="text-3xl font-black text-slate-900">R$ 0</span>
+                <span class="text-slate-500 text-sm">/mês</span>
+              </div>
+              <ul class="space-y-2 text-xs text-slate-700">
+                <li>✓ 4 aulas gratuitas por mês</li>
+                <li>✓ Alinhamento BNCC automático</li>
+                <li>✓ Gancho 60s + Roteiro Dinâmico</li>
+                <li>✓ Exportação PDF A4 limpo</li>
+              </ul>
+            </div>
+            <button type="button" onclick="irParaEtapa('aula')" class="w-full py-3 rounded-xl border border-slate-300 text-slate-800 font-bold text-sm hover:bg-slate-50">
+              Começar Grátis
+            </button>
+          </div>
+          <!-- PRO Anual -->
+          <div class="bg-gradient-to-br from-[#4F46E5] to-violet-700 text-white rounded-2xl p-6 shadow-lg flex flex-col justify-between space-y-5 relative overflow-hidden">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-full bg-white/20 text-white text-xs font-bold">PRO ANUAL</span>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold">MELHOR VALOR</span>
+              </div>
+              <div>
+                <span class="text-3xl font-black">R$ 149,90</span>
+                <span class="text-indigo-200 text-sm">/ano</span>
+                <p class="text-xs text-emerald-300 font-semibold mt-1">Equivale a apenas R$ 12,49/mês</p>
+              </div>
+              <ul class="space-y-2 text-xs text-indigo-100">
+                <li>✓ Aulas ILIMITADAS o ano letivo inteiro</li>
+                <li>✓ Sugestões de Sites, Jogos &amp; Minecraft Education</li>
+                <li>✓ Material pronto para imprimir (cartas, fichas, quiz)</li>
+                <li>✓ PDF A4 profissional + Histórico salvo</li>
+              </ul>
+            </div>
+            <button type="button" onclick="abrirModalAssinatura()" class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-sm shadow">
+              ASSINAR STEAM 4.0 PRO ANUAL
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banner Feedback -->
+      <div class="max-w-4xl mx-auto px-4 pb-12">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 class="font-bold text-emerald-950 text-sm">💡 Tem alguma ideia para melhorar o STEAM 4.0?</h3>
+            <p class="text-xs text-emerald-800">Sugira novos jogos, matérias ou recursos para ajudar mais professores.</p>
+          </div>
+          <button type="button" onclick="abrirModalFeedback()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">
+            Enviar Sugestão
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ETAPA 2: CONTA ==================== -->
+    <section id="sec-auth" class="hidden fade-in max-w-lg mx-auto px-4 py-8">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+        <div>
+          <span class="text-[11px] font-bold text-[#4F46E5] uppercase tracking-wider">Conta &amp; Histórico</span>
+          <h2 class="text-2xl font-black text-slate-900 mt-0.5">Acesse sua Conta</h2>
+          <p class="text-xs text-slate-500 mt-1">Salve seu nome de professor(a) e escola para sair automaticamente nos PDFs.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100">
+          <button type="button" id="tabAuthCriar" onclick="alternarAbaAuth('criar')" class="py-2 rounded-lg text-xs font-bold bg-white text-[#4F46E5] shadow-sm">Criar Conta</button>
+          <button type="button" id="tabAuthEntrar" onclick="alternarAbaAuth('entrar')" class="py-2 rounded-lg text-xs font-bold text-slate-600">Entrar</button>
+        </div>
+
+        <form id="formAuthCriar" onsubmit="handleCriarConta(event)" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nome do Professor(a) *</label>
+            <input type="text" id="authNome" required placeholder="Ex: Prof.ª Mariana Silva" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Escola / Instituição</label>
+              <input type="text" id="authEscola" placeholder="Ex: Escola Futuro" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">E-mail *</label>
+              <input type="email" id="authEmail" required placeholder="professor@gmail.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Senha *</label>
+            <input type="password" id="authSenha" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+          </div>
+          <label class="flex items-start gap-2 text-xs text-slate-600">
+            <input type="checkbox" id="authLgpd" required class="mt-0.5 accent-[#4F46E5]" />
+            <span>Concordo com os Termos de Uso e Política de Privacidade (LGPD).</span>
+          </label>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button type="submit" class="flex-1 py-3 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white font-bold text-sm">
+              Salvar e Continuar
+            </button>
+            <button type="button" onclick="irParaEtapa('aula')" class="px-4 py-3 rounded-xl border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50">
+              Pular
+            </button>
+          </div>
+        </form>
+
+        <form id="formAuthEntrar" onsubmit="handleEntrarConta(event)" class="hidden space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">E-mail *</label>
+            <input type="email" id="loginEmail" required placeholder="professor@gmail.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Senha *</label>
+            <input type="password" id="loginSenha" required placeholder="Sua senha" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white font-bold text-sm">
+            Entrar
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== ETAPA 3: CRIAR AULA & BNCC ==================== -->
+    <section id="sec-aula" class="hidden fade-in max-w-4xl mx-auto px-4 py-8">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="text-[11px] font-bold text-[#4F46E5] uppercase tracking-wider">Etapa 3 • Dados da Aula</span>
+          <h2 class="text-2xl font-black text-slate-900 mt-0.5">Configure sua Aula STEAM</h2>
+          <p class="text-xs text-slate-500 mt-1">A BNCC será filtrada automaticamente de acordo com o segmento e a disciplina escolhidos.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Etapa de Ensino *</label>
+            <select id="inputEtapa" onchange="aoMudarEtapa()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F46E5]">
+              <option value="Educação Infantil">Educação Infantil</option>
+              <option value="Ensino Fundamental I" selected>Ensino Fundamental I</option>
+              <option value="Ensino Fundamental II">Ensino Fundamental II</option>
+              <option value="Ensino Médio">Ensino Médio</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Ano / Série *</label>
+            <select id="inputSerie" onchange="renderizarListaBNCC()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F46E5]"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Disciplina *</label>
+            <select id="inputDisciplina" onchange="renderizarListaBNCC()" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F46E5]">
+              <option value="Português">Português</option>
+              <option value="Ciências">Ciências</option>
+              <option value="Matemática">Matemática</option>
+              <option value="História">História</option>
+              <option value="Geografia">Geografia</option>
+              <option value="Artes">Artes</option>
+              <option value="Interdisciplinar">Interdisciplinar</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Qtd. de Aulas</label>
+            <select id="inputQtdAulas" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F46E5]">
+              <option value="1">1 aula (50 min)</option>
+              <option value="2" selected>2 aulas (100 min)</option>
+              <option value="3">3 aulas</option>
+              <option value="4">4 aulas</option>
+              <option value="5">5 aulas</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tema / Assunto da Aula *</label>
+            <input type="text" id="inputTema" placeholder="Ex: Rochas e Minerais, Alfabetização, Sistema Solar..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Objetivo Pedagógico *</label>
+            <input type="text" id="inputObjetivo" placeholder="Ex: Ajudar os alunos na formação de palavras..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+          </div>
+        </div>
+
+        <!-- Seleção BNCC Filtrada -->
+        <div class="space-y-2.5 pt-2 border-t border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">📘 Habilidades BNCC (Filtradas pela Turma &amp; Matéria)</h3>
+              <p class="text-[11px] text-slate-500">Se não marcar nenhuma, a IA selecionará a habilidade mais adequada automaticamente.</p>
+            </div>
+            <input type="text" id="filtroTextoBncc" oninput="renderizarListaBNCC()" placeholder="Filtrar código ou texto..." class="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+          </div>
+          <div id="listaBnccContainer" class="max-h-56 overflow-y-auto custom-scroll space-y-2 pr-1"></div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-200">
+          <button type="button" onclick="irParaEtapa('home')" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-50">
+            ← Voltar
+          </button>
+          <button type="button" onclick="avancarParaRecursos()" class="px-6 py-3 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white font-extrabold text-sm shadow-sm">
+            Próximo: Informar Recursos →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ETAPA 4: RECURSOS LIVRES ==================== -->
+    <section id="sec-recursos" class="hidden fade-in max-w-3xl mx-auto px-4 py-8">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="text-[11px] font-bold text-[#4F46E5] uppercase tracking-wider">Etapa 4 • Realidade da Sala de Aula</span>
+          <h2 class="text-2xl font-black text-slate-900 mt-0.5">Quais recursos você tem disponíveis?</h2>
+          <p class="text-xs text-slate-500 mt-1">
+            Escreva livremente o que existe na sua escola ou sala (ex.: <em>"Temos computadores para algo gamificado e papel cartão para criar cartas"</em>). A aula será criada usando apenas isso!
+          </p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Materiais e Recursos Disponíveis *</label>
+          <textarea id="inputRecursosTexto" rows="5" placeholder="Ex: Temos computadores com internet e quero algo gamificado; também temos papel cartão, tesoura sem ponta e lápis de cor." class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#4F46E5] leading-relaxed"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <span>Sem materiais extras na sala hoje?</span>
+          <button type="button" onclick="usarRecursosBasicos()" class="px-3 py-1.5 rounded-lg bg-[#EEF2FF] text-[#4F46E5] font-bold hover:bg-indigo-100">
+            ✨ Usar apenas Papel, Lápis, Quadro e Dinâmica Corporal
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-slate-200">
+          <button type="button" onclick="irParaEtapa('aula')" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-50">
+            ← Voltar
+          </button>
+          <button type="button" id="btnGerarPlano" onclick="iniciarGeracaoPlano()" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#4F46E5] to-violet-600 hover:opacity-95 text-white font-extrabold text-sm shadow-md flex items-center gap-2">
+            ✨ GERAR PLANO STEAM COM IA
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ETAPA 5: PLANO GERADO / PDF ==================== -->
+    <section id="sec-plano" class="hidden fade-in max-w-4xl mx-auto px-4 py-8 space-y-4">
+      <!-- Barra de Ações -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="irParaEtapa('recursos')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50">
+          ← Editar Recursos
+        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="copiarPlanoTexto()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50">
+            📋 Copiar Texto
+          </button>
+          <button type="button" onclick="salvarAulaAtual()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">
+            💾 Salvar Aula
+          </button>
+          <button type="button" onclick="exportarPDF()" class="px-4 py-2 rounded-xl bg-[#4F46E5] hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm">
+            ⬇️ Baixar PDF A4
+          </button>
+        </div>
+      </div>
+
+      <!-- Loading -->
+      <div id="boxCarregando" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-3">
+        <div class="w-10 h-10 border-4 border-indigo-200 border-t-[#4F46E5] rounded-full animate-spin mx-auto"></div>
+        <h3 class="font-extrabold text-slate-900 text-base">Montando seu plano STEAM personalizado...</h3>
+        <p class="text-xs text-slate-500">Alinhando à BNCC, selecionando sites/jogos e criando material prático para a turma.</p>
+      </div>
+
+      <!-- Cartão do Plano -->
+      <article id="cardPlanoRenderizado" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-10 space-y-6">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b-2 border-[#4F46E5] pb-4">
+          <div>
+            <p class="text-[11px] font-extrabold text-[#4F46E5] uppercase tracking-wider">STEAM 4.0 • Planejamento Inteligente de Aulas</p>
+            <h2 id="planoTitulo" class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">—</h2>
+            <p id="planoMeta" class="text-xs text-slate-600 mt-1 font-medium">—</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+            ✓ Alinhado à BNCC
+          </span>
+        </div>
+
+        <div id="planoConteudoHtml" class="space-y-6 text-sm text-slate-800 leading-relaxed"></div>
+      </article>
+
+      <!-- Sugerir melhoria após o plano -->
+      <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <span class="text-xs text-slate-700 font-medium">Essa aula te ajudou? Conte como podemos deixar o STEAM 4.0 ainda melhor.</span>
+        <button type="button" onclick="abrirModalFeedback()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold text-slate-800 hover:bg-slate-50">
+          💬 Enviar Feedback
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== ETAPA 6: AULAS SALVAS ==================== -->
+    <section id="sec-salvas" class="hidden fade-in max-w-4xl mx-auto px-4 py-8 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-black text-slate-900">Minhas Aulas Salvas</h2>
+          <p class="text-xs text-slate-500">Reabra ou baixe em PDF novamente sempre que precisar.</p>
+        </div>
+        <button type="button" onclick="irParaEtapa('aula')" class="px-4 py-2.5 rounded-xl bg-[#4F46E5] text-white font-bold text-xs hover:bg-indigo-700">
+          + Nova Aula
+        </button>
+      </div>
+      <div id="listaAulasSalvas" class="space-y-3"></div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- RODAPÉ COM ACESSO AO ADMIN                                -->
+  <!-- ========================================================= -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-6 text-center space-y-2">
+      <p class="text-xs font-bold text-slate-800">STEAM 4.0 — Planejamento Inteligente de Aulas STEAM com IA</p>
+      <p class="text-[11px] text-slate-500">© 2026 STEAM 4.0 • Todos os direitos reservados</p>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-[11px] text-slate-600 pt-1">
+        <button type="button" onclick="abrirModalFeedback()" class="hover:underline font-semibold">Enviar Feedback</button>
+        <span>•</span>
+        <button type="button" onclick="abrirModalAssinatura()" class="hover:underline font-semibold">Plano PRO Anual</button>
+        <span>•</span>
+        <button type="button" onclick="abrirModalAdmin()" class="hover:underline font-semibold text-slate-700">🔒 Área Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: ASSINATURA PRO ANUAL (MERCADO PAGO)                -->
+  <!-- ========================================================= -->
+  <div id="modalAssinatura" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-slate-200">
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-[#EEF2FF] text-[#4F46E5] text-[10px] font-extrabold uppercase">STEAM 4.0 PRO Anual</span>
+          <h3 class="text-xl font-black text-slate-900 mt-1">Aulas ilimitadas o ano todo</h3>
+        </div>
+        <button type="button" onclick="fecharModal('modalAssinatura')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+
+      <p id="msgLimiteCota" class="text-xs text-slate-600 leading-relaxed">
+        Assine o plano anual por apenas <strong>R$ 149,90/ano</strong> (equivalente a <strong>R$ 12,49/mês</strong>) e gere planos ilimitados com materiais prontos e PDF profissional.
+      </p>
+
+      <div id="blocoCheckoutPro" class="space-y-3">
+        <a id="linkMercadoPago" href="https://mpago.la/2SYZh5N" target="_blank" rel="noopener noreferrer"
+           class="block w-full text-center py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-sm shadow">
+          Ativar Assinatura PRO • R$ 149,90/ano
+        </a>
+
+        <div class="pt-2 border-t border-slate-200 space-y-2">
+          <label class="block text-[11px] font-bold text-slate-600">Já pagou ou tem um código VIP de ativação?</label>
+          <div class="flex gap-2">
+            <input type="text" id="inputCodigoVip" placeholder="Digite seu código" class="flex-1 rounded-lg border border-slate-300 px-3 py-2 text-xs uppercase focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+            <button type="button" onclick="validarCodigoVip()" class="px-3.5 py-2 rounded-lg bg-slate-900 text-white font-bold text-xs hover:bg-slate-800">
+              Ativar
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="blocoJaPro" class="hidden space-y-3">
+        <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+          ✓ Seu acesso <strong>STEAM 4.0 PRO Anual</strong> está ativo com aulas ilimitadas!
+        </div>
+        <button type="button" onclick="cancelarProLocal()" class="w-full py-2.5 rounded-xl border border-rose-200 text-rose-600 font-bold text-xs hover:bg-rose-50">
+          Voltar para o modo de teste (Gratuito)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: FEEDBACK & MELHORIAS                               -->
+  <!-- ========================================================= -->
+  <div id="modalFeedback" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-slate-200">
+      <div class="flex items-start justify-between">
+        <div>
+          <h3 class="text-lg font-black text-slate-900">💬 Feedback &amp; Sugestões</h3>
+          <p class="text-xs text-slate-500">Ajude a melhorar o STEAM 4.0 para todos os professores.</p>
+        </div>
+        <button type="button" onclick="fecharModal('modalFeedback')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+
+      <form onsubmit="enviarFeedback(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Categoria</label>
+          <select id="fbCategoria" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs">
+            <option value="Novo Recurso / Jogo">Novo Recurso / Jogo</option>
+            <option value="BNCC / Conteúdo">BNCC / Conteúdo</option>
+            <option value="Ideia Pedagógica">Ideia Pedagógica</option>
+            <option value="Relatar Problema">Relatar Problema</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Avaliação</label>
+          <div id="estrelasFeedback" class="flex items-center gap-1.5">
+            <button type="button" onclick="definirNotaFeedback(1)" class="text-2xl">⭐</button>
+            <button type="button" onclick="definirNotaFeedback(2)" class="text-2xl">⭐</button>
+            <button type="button" onclick="definirNotaFeedback(3)" class="text-2xl">⭐</button>
+            <button type="button" onclick="definirNotaFeedback(4)" class="text-2xl">⭐</button>
+            <button type="button" onclick="definirNotaFeedback(5)" class="text-2xl">⭐</button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Seu Nome (opcional)</label>
+          <input type="text" id="fbAutor" placeholder="Prof.ª Ana" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Sua Sugestão ou Problema *</label>
+          <textarea id="fbMensagem" rows="3" required placeholder="Conte o que podemos melhorar ou qual jogo/tema você gostaria de ver..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow">
+          Enviar Feedback
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL: ÁREA DO ADMINISTRADOR (SENHA: ADMIN40)             -->
+  <!-- ========================================================= -->
+  <div id="modalAdmin" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto custom-scroll p-6 space-y-5 shadow-2xl border border-slate-200">
+      <div class="flex items-start justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="text-lg font-black text-slate-900">🔒 Centro de Controle do Administrador</h3>
+          <p class="text-xs text-slate-500">Monitore métricas, feedbacks dos professores e erros técnicos do sistema.</p>
+        </div>
+        <button type="button" onclick="fecharModal('modalAdmin')" class="text-slate-400 hover:text-slate-700 font-bold text-lg">✕</button>
+      </div>
+
+      <!-- Login Admin -->
+      <div id="adminLoginBox" class="max-w-sm mx-auto py-6 space-y-3 text-center">
+        <p class="text-xs text-slate-600">Digite a senha de administrador para acessar o painel.</p>
+        <input type="password" id="inputSenhaAdmin" placeholder="Senha Admin" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-center focus:outline-none focus:ring-2 focus:ring-[#4F46E5]" />
+        <button type="button" onclick="autenticarAdmin()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">
+          Entrar no Painel
+        </button>
+      </div>
+
+      <!-- Painel Admin Autenticado -->
+      <div id="adminConteudoBox" class="hidden space-y-5">
+        <div id="adminMetricasGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5"></div>
+
+        <!-- E-mail destino -->
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-slate-700">E-mail para receber feedbacks:</span>
+          <div class="flex gap-2 flex-1 sm:flex-initial">
+            <input type="email" id="adminEmailDestino" class="rounded-lg border border-slate-300 bg-white px-2.5 py-1 text-xs flex-1" />
+            <button type="button" onclick="salvarEmailAdmin()" class="px-3 py-1 rounded-lg bg-[#4F46E5] text-white font-bold text-xs">Salvar</button>
+          </div>
+        </div>
+
+        <!-- Lista de Feedbacks -->
         <div class="space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-bold text-slate-800 uppercase tracking-wider text-[11px]">
-              Feedbacks & Sugestões de Melhoria (<span id="adminContadorFeedbacks">0</span>)
+              Feedbacks &amp; Sugestões (<span id="adminContadorFeedbacks">0</span>)
             </span>
             <div class="flex flex-wrap items-center gap-2">
               <select id="adminFiltroStatusFb" onchange="renderizarPainelAdmin()" class="rounded-lg border border-slate-300 bg-white px-2 py-1 text-[11px] text-slate-800">
@@ -16,15 +643,15 @@
                 📋 Copiar Relatório
               </button>
               <button type="button" onclick="baixarFeedbacksCSV()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px]">
-                ⬇️ Baixar Planilha (CSV)
+                ⬇️ Baixar CSV
               </button>
             </div>
           </div>
-          <div id="adminListaFeedbacksContainer" class="max-h-60 overflow-y-auto space-y-2"></div>
+          <div id="adminListaFeedbacksContainer" class="max-h-60 overflow-y-auto custom-scroll space-y-2"></div>
         </div>
 
-        <!-- Monitoramento de Erros Técnicos do Sistema -->
-        <div class="space-y-2.5 pt-2 border-t border-slate-200">
+        <!-- Log de Erros -->
+        <div class="space-y-2.5 pt-3 border-t border-slate-200">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-bold text-rose-700 uppercase tracking-wider text-[11px]">
               🐞 Log de Erros Técnicos (<span id="adminContadorErros">0</span>)
@@ -33,19 +660,77 @@
               Limpar Logs
             </button>
           </div>
-          <div id="adminListaErrosContainer" class="max-h-40 overflow-y-auto space-y-1.5"></div>
+          <div id="adminListaErrosContainer" class="max-h-40 overflow-y-auto custom-scroll space-y-1.5"></div>
         </div>
 
-        <!-- Códigos de Ativação PRO -->
-<!-- ... existing code ... -->
+        <!-- Códigos VIP -->
+        <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-950">
+          <strong>Códigos VIP de Ativação PRO (PIX manual):</strong> <code>STEAMPRO2026</code> ou <code>PRO1990</code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toastMsg" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-xl"></div>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT COMPLETO E SEGURO                              -->
+  <!-- ========================================================= -->
+  <script>
+    const LINK_MERCADO_PAGO = "https://mpago.la/2SYZh5N";
+    const SENHA_ADMIN_PADRAO = "ADMIN40";
+    const CODIGOS_VIP_VALIDOS = ["STEAMPRO2026", "PRO1990"];
+    const COTA_GRATIS = 4;
+
+    // Séries por Etapa
+    const SERIES_POR_ETAPA = {
+      "Educação Infantil": ["Creche (0 a 3 anos)", "Pré-escola (4 a 5 anos)"],
+      "Ensino Fundamental I": ["1º Ano", "2º Ano", "3º Ano", "4º Ano", "5º Ano"],
+      "Ensino Fundamental II": ["6º Ano", "7º Ano", "8º Ano", "9º Ano"],
+      "Ensino Médio": ["1ª Série EM", "2ª Série EM", "3ª Série EM"]
+    };
+
+    // Base BNCC Real (Infantil ao Médio)
+    const BNCC_COLLECTION = [
+      // Infantil
+      { etapa: "Educação Infantil", serie: "Pré-escola (4 a 5 anos)", disciplina: "Interdisciplinar", codigo: "EI03ET02", objeto: "Exploração sensorial e materiais", descricao: "Observar e descrever mudanças em diferentes materiais, resultantes de ações sobre eles." },
+      { etapa: "Educação Infantil", serie: "Pré-escola (4 a 5 anos)", disciplina: "Artes", codigo: "EI03TS02", objeto: "Expressão visual e motora", descricao: "Expressar-se livremente por meio de desenho, pintura, colagem, dobradura e escultura." },
+      // Fund I
+      { etapa: "Ensino Fundamental I", serie: "1º Ano", disciplina: "Português", codigo: "EF01LP02", objeto: "Correspondência fonema-grafema e formação de palavras", descricao: "Escrever, espontaneamente ou por ditado, palavras e frases de forma alfabética." },
+      { etapa: "Ensino Fundamental I", serie: "1º Ano", disciplina: "Português", codigo: "EF01LP08", objeto: "Construção do sistema alfabético e da ortografia", descricao: "Relacionar elementos sonoros (sílabas, fonemas, partes de palavras) com sua representação escrita." },
+      { etapa: "Ensino Fundamental I", serie: "2º Ano", disciplina: "Português", codigo: "EF02LP02", objeto: "Segmentação e formação de palavras", descricao: "Segmentar palavras em sílabas e remover e substituir sílabas iniciais, mediais ou finais para criar novas palavras." },
+      { etapa: "Ensino Fundamental I", serie: "2º Ano", disciplina: "Ciências", codigo: "EF02CI02", objeto: "Propriedades dos materiais", descricao: "Propor o uso de diferentes materiais para a construção de objetos de uso cotidiano." },
+      { etapa: "Ensino Fundamental I", serie: "3º Ano", disciplina: "Ciências", codigo: "EF03CI09", objeto: "Características da Terra e solo", descricao: "Comparar diferentes amostras de solo do entorno da escola com base em características como cor, textura e permeabilidade." },
+      { etapa: "Ensino Fundamental I", serie: "4º Ano", disciplina: "Ciências", codigo: "EF04CI01", objeto: "Misturas e transformações", descricao: "Identificar misturas na vida diária, com base em suas propriedades físicas observáveis." },
+      { etapa: "Ensino Fundamental I", serie: "5º Ano", disciplina: "Ciências", codigo: "EF05CI10", objeto: "Constelações e movimentos da Terra", descricao: "Identificar algumas constelações no céu e associar o movimento de rotação e translação da Terra." },
+      { etapa: "Ensino Fundamental I", serie: "5º Ano", disciplina: "Matemática", codigo: "EF05MA03", objeto: "Frações e partes do inteiro", descricao: "Identificar e representar frações (menores e maiores que a unidade), associando-as ao resultado de uma divisão." },
+      // Fund II
+      { etapa: "Ensino Fundamental II", serie: "6º Ano", disciplina: "Ciências", codigo: "EF06CI12", objeto: "Tipos de rochas e fósseis", descricao: "Identificar diferentes tipos de rocha (ígneas, sedimentares e metamórficas), relacionando a formação de fósseis a rochas sedimentares." },
+      { etapa: "Ensino Fundamental II", serie: "7º Ano", disciplina: "Ciências", codigo: "EF07CI07", objeto: "Ecossistemas brasileiros", descricao: "Caracterizar os principais ecossistemas brasileiros quanto à paisagem, à quantidade de água, ao tipo de solo e à disponibilidade de luz solar." },
+      { etapa: "Ensino Fundamental II", serie: "8º Ano", disciplina: "Ciências", codigo: "EF08CI01", objeto: "Fontes e tipos de energia", descricao: "Identificar e classificar diferentes fontes (renováveis e não renováveis) e tipos de energia utilizados em residências ou cidades." },
+      // Médio
+      { etapa: "Ensino Médio", serie: "1ª Série EM", disciplina: "Ciências", codigo: "EM13CNT301", objeto: "Investigação científica", descricao: "Construir questões, elaborar hipóteses, previsões e estimativas e empregar instrumentos de medição." },
+      { etapa: "Ensino Médio", serie: "2ª Série EM", disciplina: "Matemática", codigo: "EM13MAT301", objeto: "Resolução de problemas com funções", descricao: "Resolver e elaborar problemas do cotidiano com equações, sistemas e funções lineares ou quadráticas." }
+    ];
+
+    // Estado Global
+    let usuarioAtual = null;
+    let isPro = false;
+    let aulasUsadas = 0;
     let aulasSalvas = [];
     let feedbacksSistema = [];
     let logsErrosSistema = [];
     let notaFeedbackAtual = 5;
     let adminAutenticado = false;
     let adminEmailConfig = "dguimar33@gmail.com";
-    const SENHA_ADMIN_PADRAO = "ADMIN40";
+    let analyticsData = { cadastros: 0, aulas_geradas: 0, pdfs_baixados: 0 };
+    let planoAtual = null;
+    let bnccSelecionadas = [];
 
+    const el = (id) => document.getElementById(id);
+
+    // Log de Erros Automático
     function registrarErroSistema(origem, mensagem) {
       const novoErro = {
         id: "err_" + Date.now(),
@@ -59,105 +744,638 @@
       try { localStorage.setItem("steam40_logs_erros", JSON.stringify(logsErrosSistema)); } catch (e) {}
     }
 
-    window.addEventListener("error", (ev) => {
-      registrarErroSistema("JavaScript", ev.message || "Falha de execução");
+    window.addEventListener("error", (ev) => registrarErroSistema("JavaScript", ev.message || "Falha de execução"));
+    window.addEventListener("unhandledrejection", (ev) => {
+      registrarErroSistema("Async/API", ev.reason ? (ev.reason.message || String(ev.reason)) : "Promessa rejeitada");
     });
 
-    window.addEventListener("unhandledrejection", (ev) => {
-      const motivo = ev.reason ? (ev.reason.message || String(ev.reason)) : "Promessa rejeitada";
-      registrarErroSistema("Async/API", motivo);
-    });
-<!-- ... existing code ... -->
+    // Toast
+    let toastTimer = null;
+    function mostrarToast(msg) {
+      const t = el("toastMsg");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add("hidden"), 3200);
+    }
+
+    // Persistência Local
+    function carregarDadosLocais() {
+      try {
+        usuarioAtual = JSON.parse(localStorage.getItem("steam40_usuario") || "null");
+        isPro = localStorage.getItem("steam40_is_pro") === "true";
+        aulasUsadas = parseInt(localStorage.getItem("steam40_aulas_usadas") || "0", 10);
+        const salvas = JSON.parse(localStorage.getItem("steam40_aulas_salvas") || "[]");
+        if (Array.isArray(salvas)) aulasSalvas = salvas;
         const fbs = JSON.parse(localStorage.getItem("steam40_feedbacks") || "[]");
         if (Array.isArray(fbs)) feedbacksSistema = fbs;
-
         const errs = JSON.parse(localStorage.getItem("steam40_logs_erros") || "[]");
         if (Array.isArray(errs)) logsErrosSistema = errs;
+        const savedEmail = localStorage.getItem("steam40_admin_email");
+        if (savedEmail) adminEmailConfig = savedEmail;
+        const savedAn = JSON.parse(localStorage.getItem("steam40_analytics") || "null");
+        if (savedAn) analyticsData = { ...analyticsData, ...savedAn };
+      } catch (e) {
+        registrarErroSistema("Storage", e.message);
+      }
 
-        const savedAdminEmail = localStorage.getItem("steam40_admin_email");
-        if (savedAdminEmail) adminEmailConfig = savedAdminEmail;
-<!-- ... existing code ... -->
-      const novoFeedback = {
+      // Retorno automático do Mercado Pago (?pro=ativado)
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("pro") === "ativado") {
+        isPro = true;
+        try { localStorage.setItem("steam40_is_pro", "true"); } catch (e) {}
+        mostrarToast("Assinatura STEAM 4.0 PRO Anual ativada com sucesso!");
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+    }
+
+    function salvarAnalytics() {
+      try { localStorage.setItem("steam40_analytics", JSON.stringify(analyticsData)); } catch (e) {}
+    }
+
+    function atualizarHeader() {
+      el("badgeQtdSalvas").textContent = aulasSalvas.length;
+      const btnPlano = el("btnStatusPlano");
+      if (isPro) {
+        btnPlano.textContent = "PRO • Ilimitado";
+        btnPlano.className = "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-gradient-to-r from-[#4F46E5] to-violet-600 text-white shadow-sm";
+      } else {
+        btnPlano.textContent = `${aulasUsadas}/${COTA_GRATIS} grátis`;
+        btnPlano.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-[#EEF2FF] text-[#4F46E5] border border-indigo-200 hover:bg-indigo-100";
+      }
+      el("btnContaHeader").textContent = usuarioAtual ? usuarioAtual.nome.split(" ")[0] : "Entrar";
+    }
+
+    // Navegação
+    function irParaEtapa(nome) {
+      ["home", "auth", "aula", "recursos", "plano", "salvas"].forEach((id) => {
+        el(`sec-${id}`).classList.toggle("hidden", id !== nome);
+      });
+      document.querySelectorAll(".nav-pill").forEach((pill) => {
+        const ativo = pill.dataset.nav === nome;
+        pill.className = ativo
+          ? "nav-pill px-2.5 py-1 rounded-lg text-[11px] font-bold border bg-[#4F46E5] text-white border-[#4F46E5]"
+          : "nav-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold border bg-white text-slate-600 border-slate-200 hover:bg-slate-50";
+      });
+      if (nome === "salvas") renderizarAulasSalvas();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function acaoBotaoConta() { irParaEtapa("auth"); }
+
+    // Auth
+    function alternarAbaAuth(aba) {
+      const criar = aba === "criar";
+      el("formAuthCriar").classList.toggle("hidden", !criar);
+      el("formAuthEntrar").classList.toggle("hidden", criar);
+      el("tabAuthCriar").className = criar ? "py-2 rounded-lg text-xs font-bold bg-white text-[#4F46E5] shadow-sm" : "py-2 rounded-lg text-xs font-bold text-slate-600";
+      el("tabAuthEntrar").className = !criar ? "py-2 rounded-lg text-xs font-bold bg-white text-[#4F46E5] shadow-sm" : "py-2 rounded-lg text-xs font-bold text-slate-600";
+    }
+
+    function handleCriarConta(e) {
+      e.preventDefault();
+      usuarioAtual = {
+        nome: el("authNome").value.trim(),
+        escola: el("authEscola").value.trim(),
+        email: el("authEmail").value.trim()
+      };
+      analyticsData.cadastros++;
+      salvarAnalytics();
+      try { localStorage.setItem("steam40_usuario", JSON.stringify(usuarioAtual)); } catch (err) {}
+      atualizarHeader();
+      mostrarToast("Conta salva! Vamos criar sua aula.");
+      irParaEtapa("aula");
+    }
+
+    function handleEntrarConta(e) {
+      e.preventDefault();
+      const email = el("loginEmail").value.trim();
+      usuarioAtual = { nome: email.split("@")[0], escola: "", email };
+      try { localStorage.setItem("steam40_usuario", JSON.stringify(usuarioAtual)); } catch (err) {}
+      atualizarHeader();
+      mostrarToast("Bem-vindo(a) de volta!");
+      irParaEtapa("aula");
+    }
+
+    // Etapa & Séries & BNCC
+    function aoMudarEtapa() {
+      const etapa = el("inputEtapa").value;
+      const sel = el("inputSerie");
+      sel.innerHTML = (SERIES_POR_ETAPA[etapa] || []).map((s) => `<option value="${s}">${s}</option>`).join("");
+      bnccSelecionadas = [];
+      renderizarListaBNCC();
+    }
+
+    function renderizarListaBNCC() {
+      const etapa = el("inputEtapa").value;
+      const serie = el("inputSerie").value;
+      const disciplina = el("inputDisciplina").value;
+      const busca = (el("filtroTextoBncc").value || "").toLowerCase();
+
+      const filtradas = BNCC_COLLECTION.filter((b) => {
+        const mesmoSegmento = b.etapa === etapa && b.serie === serie;
+        const mesmaDisc = disciplina === "Interdisciplinar" || b.disciplina === disciplina || b.disciplina === "Interdisciplinar";
+        const bateBusca = !busca || b.codigo.toLowerCase().includes(busca) || b.descricao.toLowerCase().includes(busca);
+        return mesmoSegmento && mesmaDisc && bateBusca;
+      });
+
+      const container = el("listaBnccContainer");
+      if (filtradas.length === 0) {
+        container.innerHTML = `<div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-300 text-xs text-slate-600">Nenhuma habilidade pré-cadastrada para <strong>${serie} • ${disciplina}</strong>. Pode continuar normalmente: a IA escolherá a habilidade exata da BNCC pelo tema da aula!</div>`;
+        return;
+      }
+
+      container.innerHTML = filtradas.map((b) => {
+        const checked = bnccSelecionadas.includes(b.codigo) ? "checked" : "";
+        return `
+          <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 hover:bg-indigo-50/40 cursor-pointer">
+            <input type="checkbox" ${checked} onchange="toggleBncc('${b.codigo}')" class="mt-1 accent-[#4F46E5]" />
+            <div class="text-xs">
+              <div class="font-extrabold text-[#4F46E5]">${b.codigo} <span class="font-semibold text-slate-500">• ${b.objeto}</span></div>
+              <p class="text-slate-700 mt-0.5">${b.descricao}</p>
+            </div>
+          </label>
+        `;
+      }).join("");
+    }
+
+    function toggleBncc(codigo) {
+      if (bnccSelecionadas.includes(codigo)) {
+        bnccSelecionadas = bnccSelecionadas.filter((c) => c !== codigo);
+      } else {
+        bnccSelecionadas.push(codigo);
+      }
+    }
+
+    function avancarParaRecursos() {
+      if (!el("inputTema").value.trim()) {
+        mostrarToast("Digite o tema da aula para continuar.");
+        el("inputTema").focus();
+        return;
+      }
+      if (!el("inputObjetivo").value.trim()) {
+        el("inputObjetivo").value = `Compreender e aplicar ${el("inputTema").value.trim()} de forma prática e dinâmica.`;
+      }
+      irParaEtapa("recursos");
+    }
+
+    function usarRecursosBasicos() {
+      el("inputRecursosTexto").value = "Folha de papel, lápis, quadro branco e dinâmica corporal em grupo.";
+    }
+
+    // Exemplos Rápidos
+    function carregarExemploRapido(tipo) {
+      if (tipo === "rochas") {
+        el("inputEtapa").value = "Ensino Fundamental II";
+        aoMudarEtapa();
+        el("inputSerie").value = "6º Ano";
+        el("inputDisciplina").value = "Ciências";
+        renderizarListaBNCC();
+        el("inputTema").value = "Rochas e Minerais";
+        el("inputObjetivo").value = "Identificar rochas ígneas, sedimentares e metamórficas de forma prática.";
+        el("inputRecursosTexto").value = "Computadores com Minecraft Education e papel para registro em equipe.";
+      } else if (tipo === "alfabetizacao") {
+        el("inputEtapa").value = "Ensino Fundamental I";
+        aoMudarEtapa();
+        el("inputSerie").value = "1º Ano";
+        el("inputDisciplina").value = "Português";
+        renderizarListaBNCC();
+        el("inputTema").value = "Alfabetização e Formação de Palavras";
+        el("inputObjetivo").value = "Ajudar os alunos na formação de palavras usando jogos e cartas silábicas.";
+        el("inputRecursosTexto").value = "Computadores com jogos gamificados e papel cartão para criar cartas com sílabas.";
+      } else {
+        el("inputEtapa").value = "Ensino Fundamental I";
+        aoMudarEtapa();
+        el("inputSerie").value = "5º Ano";
+        el("inputDisciplina").value = "Ciências";
+        renderizarListaBNCC();
+        el("inputTema").value = "Sistema Solar";
+        el("inputObjetivo").value = "Compreender os movimentos de rotação e translação da Terra.";
+        el("inputRecursosTexto").value = "Papelão, garrafa PET reciclável, tinta guache e celular/tablet.";
+      }
+      iniciarGeracaoPlano();
+    }
+
+    // Curadoria Inteligente por Assunto (Rochas -> Minecraft, Alfabetização -> Cartas/Wordwall, etc.)
+    function gerarCuradoriaInteligente(dados) {
+      const texto = `${dados.tema} ${dados.objetivo} ${dados.recursos}`.toLowerCase();
+      if (texto.includes("rocha") || texto.includes("mineral") || texto.includes("solo") || texto.includes("vulc")) {
+        return {
+          bncc: { codigo: "EF06CI12", objeto: "Tipos de rochas e formação de fósseis", descricao: "Identificar diferentes tipos de rocha (ígneas, sedimentares e metamórficas) e relacionar sua formação ao ciclo geológico." },
+          sites: [
+            { nome: "Minecraft Education — Lições de Geologia & Rochas", url: "https://education.minecraft.net/en-us/resources/science-subject-kit", desc: "Missão no mundo de blocos coletando Granito, Basalto, Obsidiana, Calcário e Mármore para montar um Museu Geológico." },
+            { nome: "Wordwall — Classificação de Rochas", url: "https://wordwall.net/pt-br/community/rochas", desc: "Jogos rápidos de ligar colunas e quiz gamificado para revisão nos computadores." },
+            { nome: "Nova Escola — Planos de Ciências", url: `https://novaescola.org.br/busca?q=${encodeURIComponent(dados.tema)}`, desc: "Roteiros visuais complementares alinhados à BNCC." }
+          ],
+          material: `CARTÕES DE MISSÃO GEOLÓGICA (Imprimir ou escrever no quadro):
+• Carta 1 — Rocha Ígnea (Basalto / Granito / Obsidiana): Nasce do resfriamento da lava/magma. Desafio no Minecraft: encontre 3 blocos em áreas de caverna ou lava.
+• Carta 2 — Rocha Sedimentar (Calcário / Arenito): Formada por camadas ao longo de milhões de anos. Desafio: monte uma parede em camadas com placas identificadoras.
+• Carta 3 — Rocha Metamórfica (Mármore / Ardósia): Transformada por pressão e calor. Desafio: construa uma galeria comparando a rocha original com a transformada.`
+        };
+      }
+      if (texto.includes("alfabetiza") || texto.includes("palavra") || texto.includes("sílaba") || texto.includes("silaba") || texto.includes("leitura")) {
+        return {
+          bncc: { codigo: "EF01LP02", objeto: "Correspondência fonema-grafema e formação de palavras", descricao: "Escrever, espontaneamente ou por ditado, palavras e frases relacionando sons e letras." },
+          sites: [
+            { nome: "Wordwall — Formação de Palavras e Sílabas", url: "https://wordwall.net/pt-br/community/forma%C3%A7%C3%A3o%20de%20palavras", desc: "Jogos interativos de arrastar sílabas, roleta e anagramas prontos para os computadores." },
+            { nome: "Escola Games — Língua Portuguesa", url: "https://www.escolagames.com.br/jogos/lingua-portuguesa", desc: "Plataforma brasileira gratuita com jogos gamificados de alfabetização e separação silábica." },
+            { nome: "Canva Educação — Cartões Ilustrados", url: "https://www.canva.com/pt_br/educacao/", desc: "Baixe moldes visuais prontos para imprimir no papel cartão." }
+          ],
+          material: `BARALHO SILÁBICO PARA RECORTAR NO PAPEL CARTÃO:
+• Sílabas Azuis (Iniciais): BO • CA • PA • MA • SA • LA • PI • TO
+• Sílabas Amarelas (Finais): LA • SA • TO • CO • PA • MA • NA • TA
+• Missão em Duplas: Sorteie 1 carta azul + 1 carta amarela, forme a palavra real, leia em voz alta e marque +100 XP! (Ex.: BO+LA, CA+SA, PA+TO, MA+LA, SA+PO)`
+        };
+      }
+      return {
+        bncc: BNCC_COLLECTION.find((b) => bnccSelecionadas.includes(b.codigo))
+          || BNCC_COLLECTION.find((b) => b.etapa === dados.etapa && b.serie === dados.serie)
+          || { codigo: "EF05CI10", objeto: "Investigação Científica e Prática STEAM", descricao: `Desenvolver investigação prática e construção de soluções criativas sobre ${dados.tema}.` },
+        sites: [
+          { nome: "Wordwall — Jogos Educativos", url: `https://wordwall.net/pt-br/community/${encodeURIComponent(dados.tema)}`, desc: "Quizzes, roletas e jogos gamificados prontos para projetar ou usar em computadores." },
+          { nome: "PhET Simulações Interativas", url: "https://phet.colorado.edu/pt_BR/", desc: "Simulações gratuitas de Ciências e Matemática para exploração visual." },
+          { nome: "Nova Escola — Planos BNCC", url: `https://novaescola.org.br/busca?q=${encodeURIComponent(dados.tema)}`, desc: "Ideias extras e atividades visuais alinhadas à BNCC." }
+        ],
+        material: `CARTÕES DE DESAFIO RÁPIDO (Imprimir ou escrever no quadro):
+• Cartão 1 — Detetive Visual: Observe uma imagem ou exemplo de "${dados.tema}" e liste 2 perguntas curiosas em 3 minutos.
+• Cartão 2 — Mão na Massa: Use (${dados.recursos}) para representar ou resolver o desafio principal da aula.
+• Cartão 3 — Pitch de 1 Minuto: Apresente a descoberta da equipe para a turma valendo +300 XP.`
+      };
+    }
+
+    // Geração do Plano
+    async function iniciarGeracaoPlano() {
+      if (!isPro && aulasUsadas >= COTA_GRATIS) {
+        el("msgLimiteCota").textContent = "Você utilizou suas 4 aulas gratuitas deste mês. Assine o STEAM 4.0 PRO Anual (R$ 149,90/ano) e gere aulas ilimitadas.";
+        abrirModalAssinatura();
+        return;
+      }
+
+      const dados = {
+        etapa: el("inputEtapa").value,
+        serie: el("inputSerie").value,
+        disciplina: el("inputDisciplina").value,
+        qtdAulas: el("inputQtdAulas").value,
+        tema: el("inputTema").value.trim() || "Rochas e Minerais",
+        objetivo: el("inputObjetivo").value.trim() || "Aprender de forma prática e gamificada.",
+        recursos: el("inputRecursosTexto").value.trim() || "Papel, lápis e quadro branco."
+      };
+
+      irParaEtapa("plano");
+      el("boxCarregando").classList.remove("hidden");
+      el("cardPlanoRenderizado").classList.add("hidden");
+
+      const curadoria = gerarCuradoriaInteligente(dados);
+      let textoGerado = "";
+
+      try {
+        const resp = await fetch("/api/gerar-aula", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            ...dados,
+            quantidadeAulas: dados.qtdAulas,
+            recursos: [dados.recursos],
+            bnccPrompt: `${curadoria.bncc.codigo} - ${curadoria.bncc.descricao}`,
+            naoSelecionados: []
+          })
+        });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const json = await resp.json();
+        textoGerado = json.plano || "";
+      } catch (erro) {
+        registrarErroSistema("API Gerar Aula", erro.message || "Falha ao conectar em /api/gerar-aula (usado modo local)");
+        await new Promise((r) => setTimeout(r, 400));
+      }
+
+      planoAtual = {
+        id: "aula_" + Date.now(),
+        data: new Date().toLocaleDateString("pt-BR"),
+        ...dados,
+        curadoria,
+        textoExtraIA: textoGerado
+      };
+
+      if (!isPro) {
+        aulasUsadas++;
+        try { localStorage.setItem("steam40_aulas_usadas", String(aulasUsadas)); } catch (e) {}
+      }
+      analyticsData.aulas_geradas++;
+      salvarAnalytics();
+      atualizarHeader();
+
+      renderizarPlano(planoAtual);
+      el("boxCarregando").classList.add("hidden");
+      el("cardPlanoRenderizado").classList.remove("hidden");
+    }
+
+    function renderizarPlano(p) {
+      el("planoTitulo").textContent = p.tema;
+      el("planoMeta").textContent = `${p.etapa} • ${p.serie} • ${p.disciplina} • ${p.qtdAulas} aula(s) • Prof.: ${usuarioAtual ? usuarioAtual.nome : "Docente STEAM 4.0"}`;
+
+      const sitesHtml = p.curadoria.sites.map((s) => `
+        <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="block p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-[#4F46E5] transition">
+          <div class="font-bold text-[#4F46E5] text-xs">${s.nome} ↗</div>
+          <p class="text-[11px] text-slate-600 mt-0.5">${s.desc}</p>
+        </a>
+      `).join("");
+
+      el("planoConteudoHtml").innerHTML = `
+        <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs">
+          <strong class="text-[#4F46E5] uppercase">Recursos Informados pelo Professor:</strong>
+          <span class="text-slate-800 ml-1">${p.recursos}</span>
+        </div>
+
+        <section class="space-y-2">
+          <h3 class="text-base font-extrabold text-[#4F46E5] border-b border-slate-200 pb-1">1. Gancho de 60 Segundos (Prenda a Atenção no 1º Minuto)</h3>
+          <p>Comece sem abrir o livro ou copiar no quadro! Lance um desafio relâmpago sobre <strong>${p.tema}</strong>: <em>"Vocês têm 60 segundos para descobrir um mistério sobre ${p.tema} usando os recursos de hoje!"</em></p>
+          <p><strong>Objetivo:</strong> ${p.objetivo}</p>
+        </section>
+
+        <section class="space-y-2">
+          <h3 class="text-base font-extrabold text-[#4F46E5] border-b border-slate-200 pb-1">2. BNCC na Prática (O que está sendo trabalhado)</h3>
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs space-y-1">
+            <div class="font-extrabold text-emerald-900">${p.curadoria.bncc.codigo} — ${p.curadoria.bncc.objeto}</div>
+            <p class="text-emerald-800">${p.curadoria.bncc.descricao}</p>
+          </div>
+        </section>
+
+        <section class="space-y-2.5">
+          <h3 class="text-base font-extrabold text-[#4F46E5] border-b border-slate-200 pb-1">3. Sites, Jogos e Figuras Recomendados</h3>
+          <div class="grid sm:grid-cols-2 gap-2.5">${sitesHtml}</div>
+        </section>
+
+        <section class="space-y-2">
+          <h3 class="text-base font-extrabold text-[#4F46E5] border-b border-slate-200 pb-1">4. Material Específico Pronto para Aplicar</h3>
+          <pre class="whitespace-pre-wrap font-sans text-xs bg-amber-50 border border-amber-200 rounded-xl p-4 text-amber-950 leading-relaxed">${p.curadoria.material}</pre>
+        </section>
+
+        <section class="space-y-2">
+          <h3 class="text-base font-extrabold text-[#4F46E5] border-b border-slate-200 pb-1">5. Roteiro Mão na Massa &amp; Gamificação (50 min)</h3>
+          <ul class="space-y-1.5 text-xs list-disc pl-5">
+            <li><strong>0–5 min (Gancho 60s + Mistério):</strong> Desafio visual rápido para fisgar a atenção da turma.</li>
+            <li><strong>5–15 min (Exploração +100 XP):</strong> Duplas analisam o desafio usando ${p.recursos}.</li>
+            <li><strong>15–40 min (Arena Prática +200 XP):</strong> Execução da missão principal e criação do material da aula.</li>
+            <li><strong>40–50 min (Show de 1 Minuto +300 XP):</strong> Cada grupo mostra sua descoberta em 60 segundos!</li>
+          </ul>
+        </section>
+
+        <section class="space-y-2">
+          <h3 class="text-base font-extrabold text-[#4F46E5] border-b border-slate-200 pb-1">6. Avaliação</h3>
+          <p class="text-xs"><strong>Observação Ativa:</strong> Participação, raciocínio investigativo e colaboração durante as micro-missões.<br/><strong>Check-out Rápido (2 min finais):</strong> Cada aluno resume em 1 frase o que aprendeu hoje sobre ${p.tema}.</p>
+        </section>
+      `;
+    }
+
+    // Limpeza de emojis para PDF A4 100% nítido
+    function limparParaPDF(str) {
+      return String(str || "")
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "")
+        .replace(/[^\x20-\x7E\xA0-\xFF•–—]/g, "")
+        .trim();
+    }
+
+    function exportarPDF() {
+      if (!planoAtual) return;
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: "mm", format: "a4" });
+      let y = 18;
+      const margem = 15;
+      const largura = 180;
+
+      doc.setFillColor(79, 70, 229);
+      doc.rect(0, 0, 210, 28, "F");
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(15);
+      doc.text(limparParaPDF("STEAM 4.0 - Plano de Aula"), margem, 12);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(10);
+      doc.text(limparParaPDF(`${planoAtual.tema} | ${planoAtual.serie} - ${planoAtual.disciplina}`), margem, 20);
+
+      y = 38;
+      doc.setTextColor(30, 41, 59);
+      const blocos = [
+        { t: "Recursos Informados", c: planoAtual.recursos },
+        { t: "1. Objetivo e Gancho de 60 Segundos", c: `${planoAtual.objetivo}. Comece a aula com uma pergunta-misterio ou imagem impactante sobre ${planoAtual.tema}.` },
+        { t: `2. BNCC - ${planoAtual.curadoria.bncc.codigo}`, c: `${planoAtual.curadoria.bncc.objeto}: ${planoAtual.curadoria.bncc.descricao}` },
+        { t: "3. Sites e Jogos Recomendados", c: planoAtual.curadoria.sites.map((s) => `${s.nome} (${s.url})`).join("\n") },
+        { t: "4. Material Especifico da Aula", c: planoAtual.curadoria.material },
+        { t: "5. Roteiro Dinamico & Gamificacao", c: "0-5 min: Gancho 60s | 5-15 min: Exploracao (+100 XP) | 15-40 min: Pratica (+200 XP) | 40-50 min: Show de 1 Minuto (+300 XP)." }
+      ];
+
+      blocos.forEach((b) => {
+        if (y > 260) { doc.addPage(); y = 20; }
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(11);
+        doc.setTextColor(79, 70, 229);
+        doc.text(limparParaPDF(b.t), margem, y);
+        y += 6;
+        doc.setFont("helvetica", "normal");
+        doc.setFontSize(9.5);
+        doc.setTextColor(51, 65, 85);
+        const linhas = doc.splitTextToSize(limparParaPDF(b.c), largura);
+        doc.text(linhas, margem, y);
+        y += linhas.length * 4.8 + 6;
+      });
+
+      const nomeArquivo = `STEAM_4_0_${planoAtual.tema.replace(/[^a-z0-9]/gi, "_")}.pdf`;
+      doc.save(nomeArquivo);
+      analyticsData.pdfs_baixados++;
+      salvarAnalytics();
+      mostrarToast("PDF A4 baixado com sucesso!");
+    }
+
+    function copiarPlanoTexto() {
+      if (!planoAtual) return;
+      const texto = `STEAM 4.0 - ${planoAtual.tema} (${planoAtual.serie} • ${planoAtual.disciplina})\nBNCC: ${planoAtual.curadoria.bncc.codigo}\nRecursos: ${planoAtual.recursos}\n\n${planoAtual.curadoria.material}`;
+      const ta = document.createElement("textarea");
+      ta.value = texto;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      mostrarToast("Texto copiado para a área de transferência!");
+    }
+
+    // Salvas
+    function salvarAulaAtual() {
+      if (!planoAtual) return;
+      if (!aulasSalvas.some((a) => a.id === planoAtual.id)) {
+        aulasSalvas.unshift(planoAtual);
+        try { localStorage.setItem("steam40_aulas_salvas", JSON.stringify(aulasSalvas)); } catch (e) {}
+        atualizarHeader();
+      }
+      mostrarToast("Aula salva no seu histórico!");
+    }
+
+    function renderizarAulasSalvas() {
+      const c = el("listaAulasSalvas");
+      if (aulasSalvas.length === 0) {
+        c.innerHTML = `<div class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-xs text-slate-500">Nenhuma aula salva ainda. Gere uma aula e clique em <strong>Salvar Aula</strong>.</div>`;
+        return;
+      }
+      c.innerHTML = aulasSalvas.map((a, idx) => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h4 class="font-extrabold text-slate-900 text-sm">${a.tema}</h4>
+            <p class="text-[11px] text-slate-500">${a.serie} • ${a.disciplina} • ${a.data}</p>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="reabrirAula(${idx})" class="px-3 py-1.5 rounded-lg bg-[#EEF2FF] text-[#4F46E5] font-bold text-xs">Abrir</button>
+            <button type="button" onclick="excluirAula(${idx})" class="px-3 py-1.5 rounded-lg border border-rose-200 text-rose-600 font-bold text-xs">Excluir</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function reabrirAula(idx) {
+      planoAtual = aulasSalvas[idx];
+      renderizarPlano(planoAtual);
+      irParaEtapa("plano");
+    }
+
+    function excluirAula(idx) {
+      aulasSalvas.splice(idx, 1);
+      try { localStorage.setItem("steam40_aulas_salvas", JSON.stringify(aulasSalvas)); } catch (e) {}
+      atualizarHeader();
+      renderizarAulasSalvas();
+    }
+
+    // Modais
+    function fecharModal(id) { el(id).classList.add("hidden"); }
+
+    function abrirModalAssinatura() {
+      el("linkMercadoPago").href = LINK_MERCADO_PAGO;
+      el("blocoCheckoutPro").classList.toggle("hidden", isPro);
+      el("blocoJaPro").classList.toggle("hidden", !isPro);
+      el("modalAssinatura").classList.remove("hidden");
+    }
+
+    function validarCodigoVip() {
+      const cod = el("inputCodigoVip").value.trim().toUpperCase();
+      if (CODIGOS_VIP_VALIDOS.includes(cod)) {
+        isPro = true;
+        try { localStorage.setItem("steam40_is_pro", "true"); } catch (e) {}
+        atualizarHeader();
+        fecharModal("modalAssinatura");
+        mostrarToast("Plano PRO Anual ativado com sucesso!");
+      } else {
+        mostrarToast("Código VIP inválido.");
+      }
+    }
+
+    function cancelarProLocal() {
+      isPro = false;
+      try { localStorage.setItem("steam40_is_pro", "false"); } catch (e) {}
+      atualizarHeader();
+      fecharModal("modalAssinatura");
+      mostrarToast("Modo gratuito restaurado para testes.");
+    }
+
+    // Feedback
+    function abrirModalFeedback() {
+      definirNotaFeedback(5);
+      el("modalFeedback").classList.remove("hidden");
+    }
+
+    function definirNotaFeedback(n) {
+      notaFeedbackAtual = n;
+      const botoes = el("estrelasFeedback").querySelectorAll("button");
+      botoes.forEach((b, i) => { b.style.opacity = i < n ? "1" : "0.3"; });
+    }
+
+    function enviarFeedback(e) {
+      e.preventDefault();
+      const novo = {
         id: "fb_" + Date.now(),
         data: new Date().toLocaleDateString("pt-BR"),
         hora: new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }),
-        autor,
-        categoria,
+        autor: el("fbAutor").value.trim() || (usuarioAtual ? usuarioAtual.nome : "Professor(a)"),
+        categoria: el("fbCategoria").value,
         nota: notaFeedbackAtual,
-        mensagem,
-        status: "Pendente",
-        notaAdmin: ""
+        mensagem: el("fbMensagem").value.trim(),
+        status: "Pendente"
       };
-<!-- ... existing code ... -->
+      feedbacksSistema.unshift(novo);
+      try { localStorage.setItem("steam40_feedbacks", JSON.stringify(feedbacksSistema)); } catch (err) {}
+      el("fbMensagem").value = "";
+      fecharModal("modalFeedback");
+      mostrarToast("Obrigado pelo seu feedback!");
+    }
+
+    // Admin
+    function abrirModalAdmin() {
+      el("adminLoginBox").classList.toggle("hidden", adminAutenticado);
+      el("adminConteudoBox").classList.toggle("hidden", !adminAutenticado);
+      if (adminAutenticado) renderizarPainelAdmin();
+      el("modalAdmin").classList.remove("hidden");
+    }
+
+    function autenticarAdmin() {
+      if (el("inputSenhaAdmin").value.trim() === SENHA_ADMIN_PADRAO) {
+        adminAutenticado = true;
+        el("adminLoginBox").classList.add("hidden");
+        el("adminConteudoBox").classList.remove("hidden");
+        renderizarPainelAdmin();
+      } else {
+        mostrarToast("Senha de administrador incorreta.");
+      }
+    }
+
+    function salvarEmailAdmin() {
+      adminEmailConfig = el("adminEmailDestino").value.trim();
+      try { localStorage.setItem("steam40_admin_email", adminEmailConfig); } catch (e) {}
+      mostrarToast("E-mail do administrador salvo.");
+    }
+
     function renderizarPainelAdmin() {
-      if (el("adminEmailDestino")) el("adminEmailDestino").value = adminEmailConfig;
-      if (el("adminContadorFeedbacks")) el("adminContadorFeedbacks").textContent = feedbacksSistema.length;
-      if (el("adminContadorErros")) el("adminContadorErros").textContent = logsErrosSistema.length;
+      el("adminEmailDestino").value = adminEmailConfig;
+      el("adminContadorFeedbacks").textContent = feedbacksSistema.length;
+      el("adminContadorErros").textContent = logsErrosSistema.length;
 
-      if (el("adminMetricasGrid")) {
-        el("adminMetricasGrid").innerHTML = `
-          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block text-[10px]">Cadastros</span><strong class="text-base text-slate-900">${analyticsData.cadastros}</strong></div>
-          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block text-[10px]">Aulas Geradas</span><strong class="text-base text-slate-900">${analyticsData.aulas_geradas}</strong></div>
-          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block text-[10px]">PDFs Baixados</span><strong class="text-base text-slate-900">${analyticsData.pdfs_baixados}</strong></div>
-          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block text-[10px]">Feedbacks</span><strong class="text-base text-emerald-900">${feedbacksSistema.length}</strong></div>
-          <div class="p-2.5 rounded-xl ${logsErrosSistema.length > 0 ? 'bg-rose-50 border-rose-200' : 'bg-slate-50 border-slate-200'}"><span class="${logsErrosSistema.length > 0 ? 'text-rose-700' : 'text-slate-500'} block text-[10px]">Erros/Logs</span><strong class="text-base ${logsErrosSistema.length > 0 ? 'text-rose-900' : 'text-slate-900'}">${logsErrosSistema.length}</strong></div>
-        `;
-      }
+      el("adminMetricasGrid").innerHTML = `
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block text-[10px]">Cadastros</span><strong class="text-base text-slate-900">${analyticsData.cadastros}</strong></div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block text-[10px]">Aulas Geradas</span><strong class="text-base text-slate-900">${analyticsData.aulas_geradas}</strong></div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block text-[10px]">PDFs Baixados</span><strong class="text-base text-slate-900">${analyticsData.pdfs_baixados}</strong></div>
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200"><span class="text-slate-500 block text-[10px]">Feedbacks</span><strong class="text-base text-emerald-800">${feedbacksSistema.length}</strong></div>
+        <div class="p-2.5 rounded-xl ${logsErrosSistema.length > 0 ? "bg-rose-50 border-rose-200" : "bg-slate-50 border-slate-200"}"><span class="${logsErrosSistema.length > 0 ? "text-rose-700" : "text-slate-500"} block text-[10px]">Erros/Logs</span><strong class="text-base ${logsErrosSistema.length > 0 ? "text-rose-900" : "text-slate-900"}">${logsErrosSistema.length}</strong></div>
+      `;
 
-      const container = el("adminListaFeedbacksContainer");
-      if (container) {
-        const filtro = el("adminFiltroStatusFb") ? el("adminFiltroStatusFb").value : "todos";
-        const filtrados = feedbacksSistema
-          .map((f, originalIdx) => ({ ...f, originalIdx, status: f.status || "Pendente" }))
-          .filter(f => filtro === "todos" || f.status === filtro);
+      const filtro = el("adminFiltroStatusFb").value;
+      const filtrados = feedbacksSistema
+        .map((f, originalIdx) => ({ ...f, originalIdx, status: f.status || "Pendente" }))
+        .filter((f) => filtro === "todos" || f.status === filtro);
 
-        if (filtrados.length === 0) {
-          container.innerHTML = `<p class="text-[11px] text-slate-500 text-center py-5 border border-dashed border-slate-200 rounded-xl">Nenhum feedback encontrado para este filtro.</p>`;
-        } else {
-          container.innerHTML = filtrados.map((f) => {
-            const corStatus = f.status === "Resolvido"
-              ? "bg-emerald-100 text-emerald-800 border-emerald-200"
-              : (f.status === "Em Análise" ? "bg-amber-100 text-amber-800 border-amber-200" : "bg-slate-100 text-slate-700 border-slate-200");
-            return `
-              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <span class="px-2 py-0.5 rounded bg-indigo-100 text-[#4F46E5] text-[10px] font-bold">${f.categoria}</span>
-                  <div class="flex items-center gap-2">
-                    <select onchange="atualizarStatusFeedbackAdmin(${f.originalIdx}, this.value)" class="rounded-md border px-1.5 py-0.5 text-[10px] font-bold ${corStatus}">
-                      <option value="Pendente" ${f.status === "Pendente" ? "selected" : ""}>Pendente</option>
-                      <option value="Em Análise" ${f.status === "Em Análise" ? "selected" : ""}>Em Análise</option>
-                      <option value="Resolvido" ${f.status === "Resolvido" ? "selected" : ""}>Resolvido</option>
-                    </select>
-                    <span class="text-[10px] text-slate-500 font-semibold">⭐ ${f.nota}/5 • ${f.data}</span>
-                    <button type="button" onclick="excluirFeedbackAdmin(${f.originalIdx})" class="text-[10px] text-rose-600 hover:underline font-bold">Excluir</button>
-                  </div>
-                </div>
-                <p class="text-xs text-slate-900 leading-snug font-medium">${f.mensagem}</p>
-                <div class="flex items-center justify-between text-[10px] text-slate-500">
-                  <span>Enviado por: <strong>${f.autor}</strong></span>
-                  <span>${f.hora || ""}</span>
-                </div>
+      el("adminListaFeedbacksContainer").innerHTML = filtrados.length === 0
+        ? `<p class="text-[11px] text-slate-500 text-center py-4 border border-dashed border-slate-200 rounded-xl">Nenhum feedback encontrado para este filtro.</p>`
+        : filtrados.map((f) => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded bg-indigo-100 text-[#4F46E5] text-[10px] font-bold">${f.categoria}</span>
+              <div class="flex items-center gap-2">
+                <select onchange="atualizarStatusFeedbackAdmin(${f.originalIdx}, this.value)" class="rounded border border-slate-300 bg-white px-1.5 py-0.5 text-[10px] font-bold">
+                  <option value="Pendente" ${f.status === "Pendente" ? "selected" : ""}>Pendente</option>
+                  <option value="Em Análise" ${f.status === "Em Análise" ? "selected" : ""}>Em Análise</option>
+                  <option value="Resolvido" ${f.status === "Resolvido" ? "selected" : ""}>Resolvido</option>
+                </select>
+                <span class="text-[10px] text-slate-500 font-semibold">⭐ ${f.nota}/5</span>
+                <button type="button" onclick="excluirFeedbackAdmin(${f.originalIdx})" class="text-[10px] text-rose-600 font-bold hover:underline">Excluir</button>
               </div>
-            `;
-          }).join("");
-        }
-      }
-
-      const errosContainer = el("adminListaErrosContainer");
-      if (errosContainer) {
-        if (logsErrosSistema.length === 0) {
-          errosContainer.innerHTML = `<p class="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl py-3 px-3 text-center font-medium">✓ Nenhum erro técnico registrado. Sistema operando normalmente.</p>`;
-        } else {
-          errosContainer.innerHTML = logsErrosSistema.map((err) => `
-            <div class="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-[11px] text-rose-900 flex items-start justify-between gap-2">
-              <div>
-                <span class="font-bold">[${err.origem}]</span> ${err.mensagem}
-              </div>
-              <span class="text-[10px] text-rose-700 shrink-0">${err.data} ${err.hora}</span>
             </div>
-          `).join("");
-        }
-      }
+            <p class="text-xs text-slate-900 font-medium">${f.mensagem}</p>
+            <div class="text-[10px] text-slate-500">Por: <strong>${f.autor}</strong> • ${f.data} ${f.hora || ""}</div>
+          </div>
+        `).join("");
+
+      el("adminListaErrosContainer").innerHTML = logsErrosSistema.length === 0
+        ? `<p class="text-[11px] text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl py-2.5 px-3 text-center font-medium">✓ Nenhum erro técnico registrado. Sistema operando normalmente.</p>`
+        : logsErrosSistema.map((err) => `
+          <div class="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-[11px] text-rose-900 flex items-start justify-between gap-2">
+            <div><span class="font-bold">[${err.origem}]</span> ${err.mensagem}</div>
+            <span class="text-[10px] text-rose-700 shrink-0">${err.data} ${err.hora}</span>
+          </div>
+        `).join("");
     }
 
     function atualizarStatusFeedbackAdmin(idx, novoStatus) {
@@ -168,16 +1386,50 @@
       mostrarToast(`Status alterado para "${novoStatus}".`);
     }
 
+    function excluirFeedbackAdmin(idx) {
+      feedbacksSistema.splice(idx, 1);
+      try { localStorage.setItem("steam40_feedbacks", JSON.stringify(feedbacksSistema)); } catch (e) {}
+      renderizarPainelAdmin();
+    }
+
     function limparLogsErroAdmin() {
       logsErrosSistema = [];
       try { localStorage.removeItem("steam40_logs_erros"); } catch (e) {}
       renderizarPainelAdmin();
       mostrarToast("Logs de erro limpos.");
     }
-<!-- ... existing code ... -->
-      } catch (erro) {
-        registrarErroSistema("API Gerar Aula", erro.message || "Falha ao conectar em /api/gerar-aula (usado modo local)");
-        await new Promise(r => setTimeout(r, 450));
-        textoGerado = gerarPlanoFallbackLocal(dados);
-      }
-<!-- ... existing code ... -->
+
+    function exportarFeedbacksTexto() {
+      const txt = feedbacksSistema.map((f) => `[${f.status || "Pendente"}] ${f.data} - ${f.categoria} (${f.nota}/5) - ${f.autor}: ${f.mensagem}`).join("\n");
+      const ta = document.createElement("textarea");
+      ta.value = txt || "Sem feedbacks registrados.";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      mostrarToast("Relatório copiado!");
+    }
+
+    function baixarFeedbacksCSV() {
+      const linhas = ["Data,Categoria,Nota,Status,Autor,Mensagem"];
+      feedbacksSistema.forEach((f) => {
+        linhas.push(`"${f.data}","${f.categoria}","${f.nota}","${f.status || "Pendente"}","${f.autor}","${String(f.mensagem).replace(/"/g, '""')}"`);
+      });
+      const blob = new Blob([linhas.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "feedbacks_steam_4_0.csv";
+      a.click();
+      mostrarToast("Planilha CSV baixada!");
+    }
+
+    // Inicialização
+    window.addEventListener("DOMContentLoaded", () => {
+      carregarDadosLocais();
+      aoMudarEtapa();
+      atualizarHeader();
+      irParaEtapa("home");
+    });
+  </script>
+</body>
+</html>
